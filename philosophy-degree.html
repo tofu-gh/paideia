@@ -33,7 +33,6 @@
       <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto" aria-label="Primary Navigation">
         <a href="https://tofu-gh.github.io/paideia/" class="px-2.5 py-1.5 rounded-md text-xs font-mono-code text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors whitespace-nowrap">← Hub</a>
         <button type="button" data-tab="curriculum" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Curriculum</button>
-        <button type="button" data-tab="paths" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Sample Paths</button>
         <button type="button" data-tab="mypath" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">My Path</button>
         <button type="button" data-tab="about" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">About</button>
               <button type="button" id="sync-open-btn" class="px-2.5 py-1.5 rounded-md border border-zinc-700 bg-zinc-800/80 text-xs font-mono-code text-zinc-300 hover:bg-zinc-700 transition-colors whitespace-nowrap">Sync: Local</button>
@@ -85,24 +84,7 @@
         </div>
       </div>
 
-      <div id="active-path-banner" class="hidden flex items-center justify-between gap-4 bg-[#262018] border border-[#453928] text-[#d1b892] rounded-xl px-4 py-3 text-sm">
-        <div>
-          <span class="font-semibold">Active Sample Path:</span>
-          <span id="active-path-name"></span>
-        </div>
-        <button type="button" id="clear-path-btn" class="text-xs font-semibold underline hover:text-[#d1b892]">Show All 11 Parts</button>
-      </div>
-
       <div id="modules-container" class="space-y-4"></div>
-    </section>
-
-    <!-- TAB 2: SAMPLE PATHS -->
-    <section id="view-paths" class="tab-view hidden space-y-6">
-      <div class="max-w-2xl">
-        <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-2">Sample Paths</h2>
-        <p class="text-zinc-400 text-sm sm:text-base">Pick a sequence tailored to how you want to pair Philosophy with your Literature and Gnosticism tracks.</p>
-      </div>
-      <div id="paths-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
     <!-- TAB 3: MY PATH -->
@@ -304,36 +286,11 @@
       }
     ];
 
-    const SAMPLE_PATHS = [
-      {
-        id: 'full-ba',
-        name: 'Complete Philosophy Publics B.A.',
-        modules: ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'],
-        badge: 'All 11 Parts',
-        summary: 'Work through the entire 11-section Philosophy Publics arc from Ancient Greece through Continental thought to the Capstone.'
-      },
-      {
-        id: 'lit-theory-bridge',
-        name: 'The Literature & Theory Bridge',
-        modules: ['I', 'IV', 'V', 'VI', 'VIII', 'X'],
-        badge: '6 Parts · Pairs with Literature',
-        summary: 'Focuses on Modern Philosophy, Existentialism, French Theory (Baudrillard, Derrida, Foucault), and Feminist Philosophy.'
-      },
-      {
-        id: 'gnostic-metaphysics',
-        name: 'The Ancient & Esoteric Metaphysics Path',
-        modules: ['I', 'II', 'III', 'V', 'IX', 'X'],
-        badge: '6 Parts · Pairs with Gnosticism',
-        summary: 'Connects Plato, Plotinus, Medieval negative theology, Yale Death/Soul lectures, and Heidegger/Sledge directly to your Gnosticism track.'
-      }
-    ];
-
     const STORAGE_KEY = 'open_philosophy_degree_v1';
     let state = {
       activeTab: 'curriculum',
       filter: 'all',
       mpFilter: 'remaining',
-      activePathId: null,
       expanded: { 'I': true, 'II': true },
       completed: {}
     };
@@ -432,16 +389,7 @@
 
     function renderCurriculum() {
       const container = document.getElementById('modules-container');
-      const activePath = SAMPLE_PATHS.find(p => p.id === state.activePathId);
-      const banner = document.getElementById('active-path-banner');
-      if (activePath) {
-        banner.classList.remove('hidden');
-        document.getElementById('active-path-name').textContent = `${activePath.name} (${activePath.modules.join(' → ')})`;
-      } else {
-        banner.classList.add('hidden');
-      }
-
-      const visibleModules = MODULES.filter(m => !activePath || activePath.modules.includes(m.id));
+      const visibleModules = MODULES;
       container.innerHTML = visibleModules.map(mod => {
         const filteredResources = mod.resources.filter(r => state.filter === 'all' || r.type === state.filter);
         if (state.filter !== 'all' && filteredResources.length === 0) return '';
@@ -494,23 +442,6 @@
       }).join('');
     }
 
-    function renderPaths() {
-      const container = document.getElementById('paths-container');
-      container.innerHTML = SAMPLE_PATHS.map(p => `
-        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
-          <div>
-            <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#262018] text-[#d1b892] border border-[#453928] mb-3">${p.badge}</span>
-            <h3 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">${p.name}</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-3">${p.summary}</p>
-            <p class="font-mono-code text-xs text-zinc-500">Sequence: Part ${p.modules.join(' → Part ')}</p>
-          </div>
-          <button type="button" data-select-path="${p.id}" class="w-full py-2 px-4 rounded-lg bg-[#5c4d38] text-white text-sm font-medium hover:bg-[#6e5c44] transition-colors">
-            Load This Path in Curriculum
-          </button>
-        </div>
-      `).join('');
-    }
-
     function renderMyPath() {
       const listEl = document.getElementById('mypath-list');
       const all = getAllResources();
@@ -551,7 +482,6 @@
       renderTabs();
       renderFilters();
       renderCurriculum();
-      renderPaths();
       renderMyPath();
       updateProgressUI();
     }
@@ -613,17 +543,6 @@
         MODULES.forEach(m => { state.expanded[m.id] = false; });
         saveState();
         renderCurriculum();
-        return;
-      }
-
-      const pathBtn = e.target.closest('[data-select-path]');
-      if (pathBtn) {
-        state.activePathId = pathBtn.dataset.selectPath;
-        const p = SAMPLE_PATHS.find(x => x.id === state.activePathId);
-        if (p) p.modules.forEach(id => { state.expanded[id] = true; });
-        state.activeTab = 'curriculum';
-        saveState();
-        renderAll();
         return;
       }
 

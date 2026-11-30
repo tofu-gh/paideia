@@ -32,7 +32,6 @@
       <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto" aria-label="Primary Navigation">
         <a href="https://tofu-gh.github.io/paideia/" class="px-2.5 py-1.5 rounded-md text-xs font-mono-code text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors whitespace-nowrap">← Hub</a>
         <button type="button" data-tab="curriculum" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Curriculum</button>
-        <button type="button" data-tab="paths" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Sample Paths</button>
         <button type="button" data-tab="mypath" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">My Path</button>
         <button type="button" data-tab="about" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">About</button>
         <button type="button" id="sync-open-btn" class="px-2.5 py-1.5 rounded-md border border-zinc-700 bg-zinc-800/80 text-xs font-mono-code text-zinc-300 hover:bg-zinc-700 transition-colors whitespace-nowrap">Sync: Local</button>
@@ -81,24 +80,7 @@
         </div>
       </div>
 
-      <div id="active-path-banner" class="hidden flex items-center justify-between gap-4 bg-[#291a1a] border border-[#472e2e] text-[#f0dcdc] rounded-xl px-4 py-3 text-sm">
-        <div>
-          <span class="font-semibold">Active Sample Path:</span>
-          <span id="active-path-name"></span>
-        </div>
-        <button type="button" id="clear-path-btn" class="text-xs font-semibold underline hover:text-white">Show All 6 Parts</button>
-      </div>
-
       <div id="modules-container" class="space-y-4"></div>
-    </section>
-
-    <!-- TAB 2: SAMPLE PATHS -->
-    <section id="view-paths" class="tab-view hidden space-y-6">
-      <div class="max-w-2xl">
-        <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-2">Sample Paths</h2>
-        <p class="text-zinc-400 text-sm sm:text-base">Follow the complete six-Part sequence from scratch, or focus specifically on academic reading and archival research.</p>
-      </div>
-      <div id="paths-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
     <!-- TAB 3: MY PATH -->
@@ -264,29 +246,11 @@
       }
     ];
 
-    const SAMPLE_PATHS = [
-      {
-        id: 'complete',
-        name: 'Complete French Sequence',
-        modules: ['I', 'II', 'III', 'IV', 'V', 'VI'],
-        badge: 'All 6 Parts',
-        summary: 'Start from zero in Part I and build steadily to reading peer-reviewed French journals, BnF Gallica archives, and Laval BCNH editions.'
-      },
-      {
-        id: 'reading-fast',
-        name: 'Academic Reading Fast Track',
-        modules: ['I', 'III', 'IV', 'VI'],
-        badge: '4 Parts · Scholarly Focus',
-        summary: 'Focuses on grammar recognition, French for Reading, and direct engagement with Érudit, Persée, and BCNH commentaries.'
-      }
-    ];
-
     const STORAGE_KEY = 'open_french_degree_v1';
     let state = {
       activeTab: 'curriculum',
       filter: 'all',
       mpFilter: 'remaining',
-      activePathId: null,
       expanded: { 'I': true, 'II': true },
       completed: {}
     };
@@ -372,16 +336,7 @@
 
     function renderCurriculum() {
       const container = document.getElementById('modules-container');
-      const activePath = SAMPLE_PATHS.find(p => p.id === state.activePathId);
-      const banner = document.getElementById('active-path-banner');
-      if (activePath) {
-        banner.classList.remove('hidden');
-        document.getElementById('active-path-name').textContent = `${activePath.name} (${activePath.modules.join(' → ')})`;
-      } else {
-        banner.classList.add('hidden');
-      }
-
-      const visibleModules = MODULES.filter(m => !activePath || activePath.modules.includes(m.id));
+      const visibleModules = MODULES;
       container.innerHTML = visibleModules.map(mod => {
         const filteredResources = mod.resources.filter(r => state.filter === 'all' || r.type === state.filter);
         if (state.filter !== 'all' && filteredResources.length === 0) return '';
@@ -434,23 +389,6 @@
       }).join('');
     }
 
-    function renderPaths() {
-      const container = document.getElementById('paths-container');
-      container.innerHTML = SAMPLE_PATHS.map(p => `
-        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
-          <div>
-            <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#291a1a] text-[#d6a6a3] border border-[#472e2e] mb-3">${p.badge}</span>
-            <h3 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">${p.name}</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-3">${p.summary}</p>
-            <p class="font-mono-code text-xs text-zinc-500">Sequence: Part ${p.modules.join(' → Part ')}</p>
-          </div>
-          <button type="button" data-select-path="${p.id}" class="w-full py-2 px-4 rounded-lg bg-[#5e3b3a] text-white text-sm font-medium hover:bg-[#734a48] transition-colors">
-            Load This Path in Curriculum
-          </button>
-        </div>
-      `).join('');
-    }
-
     function renderMyPath() {
       const listEl = document.getElementById('mypath-list');
       const all = getAllResources();
@@ -488,7 +426,6 @@
       renderTabs();
       renderFilters();
       renderCurriculum();
-      renderPaths();
       renderMyPath();
       updateProgressUI();
     }
@@ -506,17 +443,6 @@
       if (toggleMod) { const id = toggleMod.dataset.toggleMod; state.expanded[id] = !state.expanded[id]; saveState(); renderCurriculum(); return; }
       if (e.target.closest('#expand-all-btn')) { MODULES.forEach(m => { state.expanded[m.id] = true; }); saveState(); renderCurriculum(); return; }
       if (e.target.closest('#collapse-all-btn')) { MODULES.forEach(m => { state.expanded[m.id] = false; }); saveState(); renderCurriculum(); return; }
-      const pathBtn = e.target.closest('[data-select-path]');
-      if (pathBtn) {
-        state.activePathId = pathBtn.dataset.selectPath;
-        const p = SAMPLE_PATHS.find(x => x.id === state.activePathId);
-        if (p) p.modules.forEach(id => { state.expanded[id] = true; });
-        state.activeTab = 'curriculum';
-        saveState();
-        renderAll();
-        return;
-      }
-      if (e.target.closest('#clear-path-btn')) { state.activePathId = null; renderCurriculum(); return; }
       if (e.target.closest('#reset-trigger-btn')) { document.getElementById('reset-confirm-box').classList.remove('hidden'); return; }
       if (e.target.closest('#reset-cancel-btn')) { document.getElementById('reset-confirm-box').classList.add('hidden'); return; }
       if (e.target.closest('#reset-confirm-btn')) { state.completed = {}; saveState(); document.getElementById('reset-confirm-box').classList.add('hidden'); renderAll(); }
