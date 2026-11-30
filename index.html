@@ -184,12 +184,11 @@
         <h2 class="font-serif-display text-xl font-semibold text-zinc-100">Notes workflow</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-zinc-300">
           <li><strong>Capture with Neo.</strong> Write the source title, page or passage, and date on each page. Export a page image or PDF from your Neo app.</li>
-          <li><strong>Intake in Notion.</strong> Attach the original and record the title, track, source locator, and languages. Use Inbox, Needs review, and Verified as statuses.</li>
-          <li><strong>Transcribe or translate in Claude.</strong> Provide the exported page and the source and target languages. Keep the transcription and translation in separate fields in Notion.</li>
+          <li><strong>Stage in Obsidian.</strong> Put the original export in <code>Paideia/Inbox</code> in your current vault. Include the title, track, source locator, and target language when you want a translation.</li>
+          <li><strong>Transcribe or translate in Claude.</strong> Provide the exported page and the source and target languages. Keep the transcription and any translation in separate sections of the source note in <code>Paideia/Sources</code>.</li>
           <li><strong>Verify and file.</strong> Compare the output with the original, check quotations and page references, and link any concept notes back to the verified capture.</li>
         </ol>
         <div class="flex flex-wrap items-center gap-3 text-sm">
-          <a href="https://www.notion.so/" class="text-zinc-200 underline">Open Notion</a>
           <a href="https://claude.ai/" class="text-zinc-200 underline">Open Claude</a>
           <button type="button" data-copy-target="core-claude-prompt" class="copy-prompt-btn px-2.5 py-1 rounded-md bg-zinc-200 text-zinc-950 text-xs font-semibold">Copy Prompt</button>
         </div>
@@ -440,15 +439,14 @@
           { id: 'a-pre-4', unit: 'Setup', track: 'French', title: 'Start Lingvist French Vocabulary Drills', readings: 'Daily French vocabulary bridge', words: 0, url: 'https://lingvist.com/course/learn-french-online/', defaultDone: true },
           { id: 'a-pre-5', unit: 'Setup', track: 'French', title: 'Select & acquire A1/A2 French textbook', readings: 'Complete French All-in-One, Grammaire progressive (A1), or French for Reading', words: 0, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
           { id: 'a-pre-6', unit: 'Setup', track: 'Core', title: 'Test-print 1 sheet of 4-up 3×5 Ncode cards', readings: 'Test at 100% Actual Size before bulk printing', words: 0, url: 'https://drive.google.com/drive/folders/1J7ahEqSzyBYwduAJSrQme3iRyJkCU12J', defaultDone: false },
-          { id: 'a-core-notion', unit: 'Intake', track: 'Core', title: 'Set up the Notion notes inbox', readings: 'Add fields for the original, source locator, track, languages, transcription, translation, and review status.', words: 0, url: 'https://www.notion.so/', defaultDone: false },
-          { id: 'a-core-claude', unit: 'Test capture', track: 'Core', title: 'Process one Neo smartpen page end to end', readings: 'Attach it in Notion, transcribe or translate it in Claude, then verify against the original.', words: 0, url: 'https://claude.ai/', defaultDone: false }
+          { id: 'a-core-claude', unit: 'Test capture', track: 'Core', title: 'Process one Neo smartpen page end to end', readings: 'Stage it in Paideia/Inbox, transcribe or translate it in Claude, then verify against the original before filing the source note.', words: 0, url: 'https://claude.ai/', defaultDone: false }
         ]
       },
       {
         id: 'gate0',
         title: 'Foundations: Academic Writing & Reading Craft',
         items: [
-          { id: 'a-g0-1', unit: 'Sprint I', track: 'Core', title: '10 standalone concept notes in your own words', readings: 'How to Take Smart Notes (Intro, Chs. 1–4, 10–12); How to Read a Book (Chs. 6–11). Link each Notion concept note to its verified capture and source locator.', words: 0, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
+          { id: 'a-g0-1', unit: 'Sprint I', track: 'Core', title: '10 standalone concept notes in your own words', readings: 'How to Take Smart Notes (Intro, Chs. 1–4, 10–12); How to Read a Book (Chs. 6–11). Link each Obsidian concept note to its verified source note and exact source locator.', words: 0, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
           { id: 'a-g0-2', unit: 'Sprint II', track: 'Core', title: '600-word critical précis (fair summary + focused claim + 2 unpacked quotes)', readings: 'They Say / I Say (Chs. 1–7); John 1:1–18 or Thunder, Perfect Mind', words: 600, url: 'https://drive.google.com/file/d/14pZBaVbivn37LDQHqMZyMnV21vDseZS6/view?usp=drivesdk', defaultDone: false },
           { id: 'a-g0-3', unit: 'Sprint III', track: 'Core', title: '1,200-word mini-research essay with 6–8 SBL footnotes & bibliography', readings: 'The Craft of Research (Parts II–III); SBL Student Supplement', words: 1200, url: 'https://drive.google.com/file/d/1YkiegoO9BXpOdNSw-xfBubAJX3NAAxrG/view?usp=drivesdk', defaultDone: false },
           { id: 'a-g0-4', unit: 'Sprint IV', track: 'Core', title: '1,500-word polished comparative practice essay (SBL cited)', readings: 'Short comparative pairing (e.g., Gen 1–3 vs. Hypostasis of the Archons, or Barry lens on Borges)', words: 1500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
