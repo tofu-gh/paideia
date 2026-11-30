@@ -32,6 +32,7 @@
       <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto text-sm font-medium" aria-label="Hub Navigation">
         <button type="button" data-hubtab="overview" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Overview</button>
         <button type="button" data-hubtab="assignments" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Assignment Tracker</button>
+        <button type="button" data-hubtab="assessments" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Assessments</button>
         <span class="hidden sm:inline-block h-4 w-px bg-zinc-800 mx-1"></span>
         <a href="https://tofu-gh.github.io/paideia/literature-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#97bfa9] transition-colors whitespace-nowrap">Literature</a>
         <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#a3aed9] transition-colors whitespace-nowrap">Gnosticism</a>
@@ -231,6 +232,106 @@
       </div>
 
       <div id="assignments-container" class="space-y-6"></div>
+    </div>
+  
+    <!-- TAB 3: ASSESSMENTS & RUBRIC -->
+    <div id="view-assessments" class="hub-view hidden space-y-8">
+      <div class="border-b border-zinc-800 pb-6">
+        <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500 mb-2">Pass / Revise Standard · No Letter Grades</p>
+        <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-zinc-100">Assessments &amp; Self-Grading Rubric</h1>
+        <p class="text-sm text-zinc-400 mt-1 max-w-2xl">Verify mastery before checking off a Part. Run every finished deliverable through the four-point Pass/Revise gate and an adversarial "Reviewer #2" critique.</p>
+      </div>
+
+      <!-- Assessment Tiers -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5 space-y-2">
+          <span class="font-mono-code text-xs text-zinc-400">TIER I · FOUNDATIONS</span>
+          <h2 class="font-serif-display text-xl font-semibold text-zinc-100">Closed-Book Feynman Test</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">Draft your 10 Zettels or a 300-word summary strictly from memory, then audit against the source text for missed nuance or distorted arguments.</p>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5 space-y-2">
+          <span class="font-mono-code text-xs text-[#97bfa9]">TIER II · CORE PARTS</span>
+          <h2 class="font-serif-display text-xl font-semibold text-zinc-100">Timed Open-Course Exam Prompts</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">Write a 90-minute closed-book essay using real university prompts like <a href="https://ocw.mit.edu/courses/21l-009-shakespeare-spring-2004/pages/exams/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600">MIT 21L.009 Exams</a> or <a href="https://oyc.yale.edu/english/engl-310/exam-1" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600">Yale ENGL 310 Final Exam</a>.</p>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5 space-y-2">
+          <span class="font-mono-code text-xs text-[#d6a6a3]">TIER III · LANGUAGES</span>
+          <h2 class="font-serif-display text-xl font-semibold text-zinc-100">Unseen Sight Translation &amp; CEFR</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">Translate 5–10 unseen lines (French, Greek, Coptic, or Syriac) with only a lexicon—no machine translation—and benchmark French via <a href="https://apprendre.tv5monde.com/en" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600">TV5MONDE</a> (A1–B2).</p>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5 space-y-2">
+          <span class="font-mono-code text-xs text-[#a3aed9]">TIER IV · UPPER PARTS &amp; CAPSTONES</span>
+          <h2 class="font-serif-display text-xl font-semibold text-zinc-100">Reviewer #2 Critique &amp; Oral Defense</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">Subject 3,000–5,000 word papers to a blunt referee report, revise every weak claim, and pair with external instructor feedback from <a href="https://www.johannite.org/learn/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600">Johannite School</a>.</p>
+        </div>
+      </section>
+
+      <!-- Interactive 4-Point Pass / Revise Gate -->
+      <section class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-display text-2xl font-semibold text-zinc-100">4-Point Pass / Revise Gate</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">All four criteria must pass before checking off a written deliverable in the Assignment Tracker.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="rubric-verdict" class="font-mono-code text-xs px-2.5 py-1 rounded border border-zinc-700 bg-zinc-800/80 text-zinc-300">0/4 · Revise</span>
+            <button type="button" id="rubric-clear-btn" class="text-xs text-zinc-400 hover:text-zinc-200 underline">Clear</button>
+          </div>
+        </div>
+        <div class="divide-y divide-zinc-800/70">
+          <label class="py-3 flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="rubric-check mt-1 h-4 w-4 rounded border-zinc-600 bg-zinc-900" />
+            <div>
+              <div class="text-sm font-medium text-zinc-100">1. Thesis &amp; Stakes</div>
+              <p class="text-xs text-zinc-400">Makes a specific, falsifiable argument rather than summarizing the plot or source text.</p>
+            </div>
+          </label>
+          <label class="py-3 flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="rubric-check mt-1 h-4 w-4 rounded border-zinc-600 bg-zinc-900" />
+            <div>
+              <div class="text-sm font-medium text-zinc-100">2. Primary-Text Evidence</div>
+              <p class="text-xs text-zinc-400">Anchors every major claim in exact passages, translations, or archival ARK permalinks.</p>
+            </div>
+          </label>
+          <label class="py-3 flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="rubric-check mt-1 h-4 w-4 rounded border-zinc-600 bg-zinc-900" />
+            <div>
+              <div class="text-sm font-medium text-zinc-100">3. Scholarly Conversation</div>
+              <p class="text-xs text-zinc-400">Engages, synthesizes, or pushes back on at least 2–3 secondary scholars using They Say / I Say moves.</p>
+            </div>
+          </label>
+          <label class="py-3 flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="rubric-check mt-1 h-4 w-4 rounded border-zinc-600 bg-zinc-900" />
+            <div>
+              <div class="text-sm font-medium text-zinc-100">4. Apparatus &amp; Prose Craft</div>
+              <p class="text-xs text-zinc-400">Footnotes and bibliography follow SBL or Chicago Notes &amp; Bibliography cleanly, with tight prose.</p>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Copyable Reviewer #2 Prompts -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif-display text-lg font-semibold text-zinc-100">Reviewer #2 Prompt — Essays &amp; Manuscripts</h3>
+              <button type="button" data-copy-target="prompt-essay" class="copy-prompt-btn px-2.5 py-1 rounded-md bg-zinc-200 text-zinc-950 text-xs font-semibold hover:bg-white transition-colors">Copy Prompt</button>
+            </div>
+            <pre id="prompt-essay" class="text-xs font-mono-code text-zinc-300 bg-[#0e0f11] border border-zinc-800 rounded-lg p-3.5 whitespace-pre-wrap leading-relaxed">Act as a strict graduate seminar referee ("Reviewer #2"). Do not praise or soften your feedback. Evaluate my draft on four Pass/Revise criteria: (1) Thesis &amp; Stakes, (2) Primary-Text Evidence, (3) Secondary Scholarship Engagement, and (4) SBL/Chicago Citation &amp; Prose Craft. List every logical leap, unsupported claim, and missing counterargument, then end with 3 oral-defense questions I must answer before revising.</pre>
+          </div>
+        </div>
+
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif-display text-lg font-semibold text-zinc-100">Reviewer #2 Prompt — Language &amp; Sight Translation</h3>
+              <button type="button" data-copy-target="prompt-lang" class="copy-prompt-btn px-2.5 py-1 rounded-md bg-zinc-200 text-zinc-950 text-xs font-semibold hover:bg-white transition-colors">Copy Prompt</button>
+            </div>
+            <pre id="prompt-lang" class="text-xs font-mono-code text-zinc-300 bg-[#0e0f11] border border-zinc-800 rounded-lg p-3.5 whitespace-pre-wrap leading-relaxed">Act as a strict philology examiner for [French / Koine Greek / Sahidic Coptic / Classical Syriac]. Check my translation and grammatical parsing line by line against the original text. Flag every tense, case, mood, or syntax error without rewriting the passage for me first. Give a Pass/Revise verdict and 3 targeted grammar drills for my mistakes.</pre>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -509,6 +610,56 @@
         saveAssignments();
         updateAssignmentStats();
         renderAssignments();
+      }
+    });
+
+
+    function updateRubricVerdict() {
+      const checks = Array.from(document.querySelectorAll('.rubric-check'));
+      const done = checks.filter(c => c.checked).length;
+      const badge = document.getElementById('rubric-verdict');
+      if (!badge) return;
+      if (done === 4) {
+        badge.textContent = '4/4 · PASS ✓';
+        badge.className = 'font-mono-code text-xs px-2.5 py-1 rounded border border-[#2f4539] bg-[#1a2620] text-[#97bfa9] font-semibold';
+      } else {
+        badge.textContent = done + '/4 · Revise';
+        badge.className = 'font-mono-code text-xs px-2.5 py-1 rounded border border-zinc-700 bg-zinc-800/80 text-zinc-300';
+      }
+    }
+
+    document.addEventListener('change', e => {
+      if (e.target.matches('.rubric-check')) updateRubricVerdict();
+    });
+
+    document.addEventListener('click', e => {
+      if (e.target.closest('#rubric-clear-btn')) {
+        document.querySelectorAll('.rubric-check').forEach(c => { c.checked = false; });
+        updateRubricVerdict();
+        return;
+      }
+      const copyBtn = e.target.closest('.copy-prompt-btn');
+      if (copyBtn) {
+        const el = document.getElementById(copyBtn.dataset.copyTarget);
+        if (!el) return;
+        const text = el.textContent;
+        const markCopied = () => {
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = 'Copy Prompt'; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); markCopied(); } catch (err) {}
+            document.body.removeChild(ta);
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); markCopied(); } catch (err) {}
+          document.body.removeChild(ta);
+        }
       }
     });
 
