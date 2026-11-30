@@ -1,5 +1,5 @@
 const TRACK_CATALOG = [
-  { key: 'literature', name: 'Literature', storageKey: 'open_lit_degree_v1', href: 'https://tofu-gh.github.io/paideia/literature-degree.html', modules: [
+  { key: 'literature', name: 'Literature', storageKey: 'open_lit_degree_v1', href: './literature-degree.html', modules: [
   {
     id: 'I',
     title: 'Start Here: Reading, Research & Literary Craft',
@@ -8,6 +8,7 @@ const TRACK_CATALOG = [
     deliverable: 'Write a 450-word close reading with three annotations, a clear claim and one alternative interpretation',
     resources: [
       { id: 'r00-1', title: '21L.000J: Writing About Literature', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/', note: 'Text-only syllabus, readings & written assignments (no video lectures)' },
+      { id: 'r00-mit-intro', title: 'Session 1 — Introduction to Writing About Literature', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/', note: 'Course orientation' },
       { id: 'r00-7', title: 'ENGL 300 Lecture 1: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300/lecture-1', note: 'Filmed Yale lecture on what literature is and how to read critically' },
       { id: 'r00-8', title: 'Crash Course Literature (45 videos)', creator: 'CrashCourse (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=MSYw502dJNY&list=PL8dPuuaLjXtOeEc9ME62zTfqc0h6Pe8vb', note: 'Four seasons, starting with How and Why We Read' },
       { id: 'r00-2', title: 'Free Online English Literature & Creative Writing Courses', creator: 'The Open University (OpenLearn)', type: 'mooc', url: 'https://www.open.edu/openlearn/education-development/university-ready/free-online-english-literature-creative-writing-courses', note: 'Critical reading & creative writing refresher modules' },
@@ -189,7 +190,7 @@ const TRACK_CATALOG = [
     ]
   }
 ] },
-  { key: 'gnosticism', name: 'Gnosticism', storageKey: 'open_gnosticism_degree_v1', href: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', modules: [
+  { key: 'gnosticism', name: 'Gnosticism', storageKey: 'open_gnosticism_degree_v1', href: './gnosticism-degree.html', modules: [
   {
     id: 'I',
     title: 'Foundations & Historical Method',
@@ -304,7 +305,7 @@ const TRACK_CATALOG = [
     ]
   }
 ] },
-  { key: 'philosophy', name: 'Philosophy', storageKey: 'open_philosophy_degree_v1', href: 'https://tofu-gh.github.io/paideia/philosophy-degree.html', modules: [
+  { key: 'philosophy', name: 'Philosophy', storageKey: 'open_philosophy_degree_v1', href: './philosophy-degree.html', modules: [
   {
     id: 'I',
     title: 'Start Here',
@@ -453,7 +454,7 @@ const TRACK_CATALOG = [
   }
 ] },
   { key: 'creativeWriting', name: 'Creative Writing', storageKey: 'open_creative_writing_degree_v1', href: './creative-writing-degree.html', modules: creativeWritingModules },
-  { key: 'french', name: 'French', storageKey: 'open_french_degree_v1', href: 'https://tofu-gh.github.io/paideia/french-degree.html', modules: [
+  { key: 'french', name: 'French', storageKey: 'open_french_degree_v1', href: './french-degree.html', modules: [
   {
     id: 'I',
     title: 'Foundations (A1)',

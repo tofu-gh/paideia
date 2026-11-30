@@ -23,6 +23,7 @@
         <details class="relative">
           <summary class="${navLink} cursor-pointer list-none">Tracks <span aria-hidden="true">▾</span></summary>
           <div class="${menuPanel}">
+            <a href="./index.html#syllabus" class="${menuLink} mb-1 border-b border-zinc-700" data-global-syllabus>Full syllabus</a>
             ${tracks.map(([slug, name]) => `<a href="./${slug}-degree.html" class="${menuLink}${currentTrack === slug ? ' bg-zinc-800 font-semibold' : ''}"${currentTrack === slug ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
           </div>
         </details>

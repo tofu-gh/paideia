@@ -169,6 +169,10 @@ const PaideiaReadingGuidance = (() => {
     "cw-poems": "Read the complete poem linked above."
   };
   const readingFocus = {
+    "p-logic:reading:1": "Mark the premises and conclusion in one example. Explain whether the conclusion follows and whether the premises are true.",
+    "p-logic:reading:2": "Choose one sentence from the practice exercises. Assign letters to its basic claims and translate it using the logical connectives.",
+    "p-logic:reading:3": "Build a truth table for an argument. Look for a row where every premise is true and the conclusion is false. That row shows the argument is invalid.",
+    "p-logic:reading:4": "Follow a worked proof, then try a short proof yourself. Cite the rule that justifies each line.",
     "r00-3:reading:1": "Distinguish active reading from receiving information. Write down what you want to learn from a book you have already started.",
     "r00-3:reading:2": "Practice inspectional reading. Survey a book’s contents and opening pages, then state what kind of book it is and what it is about.",
     "r00-3:reading:3": "Identify the book’s main problem and restate a key proposition in your own words.",
@@ -193,8 +197,13 @@ const PaideiaReadingGuidance = (() => {
   };
 
   const courseReading = {
+    "r00-mit-intro": {
+      portion: "Read the course description and skim the calendar in the MIT syllabus.",
+      scope: "Course orientation. MIT lists no assigned book reading for Session 1.",
+      objective: "Identify how the course connects close reading, literary sources, and adaptation before starting Frankenstein."
+    },
     "r00-1:lesson:1": {
-      portion: "The original Preface, the introduction to the 1831 edition, and Volume I of Frankenstein",
+      portion: "The original Preface and the 1831 introduction, then Volume I of the 1818 Frankenstein",
       scope: "Selected reading for MIT Writing About Literature. The rest of the novel is assigned separately.",
       objective: "Compare how the two opening texts frame the novel, then use the opening letters and Victor’s account to identify who controls what the reader learns."
     },
@@ -228,17 +237,146 @@ const PaideiaReadingGuidance = (() => {
     return String(value).replace(/[&<>]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[char]);
   }
 
+  const studyNotes = {
+    r: {
+      work: "Pick a short passage and mark two details in its wording, form, or point of view. Explain what each detail changes about your interpretation.",
+      save: "Save the passage reference and a short claim supported by both details."
+    },
+    g: {
+      work: "Identify who is speaking or whose views are reported. Distinguish the source’s wording from your interpretation, and note one point that needs another witness or more context.",
+      save: "Save a verse, page, or section reference and a brief note separating the evidence from your inference."
+    },
+    p: {
+      work: "State one claim in your own words. List the reasons the author gives, then write an objection or describe a case that would test the claim.",
+      save: "Save the claim, its supporting reasons, and your test with a page, section, or timestamp."
+    },
+    f: {
+      work: "Read or listen once for the main idea. On a second pass, identify two useful expressions and say or write a new sentence with each one. For a grammar assignment, complete two examples of the assigned pattern.",
+      save: "Save a short French response and note one expression or language pattern to review."
+    },
+    cw: {
+      work: "Find one detail that produces a noticeable effect on the reader. Try the same technique in two to four lines of your own writing and reread both versions aloud.",
+      save: "Save the example, your attempt, and one sentence explaining what changed."
+    }
+  };
+
+  const practiceChecks = {
+    r: "Check that your interpretation points to specific words or details in the text and explains how they support it.",
+    g: "Check that each claim identifies its source and that you’ve marked any inference the source cannot settle on its own.",
+    p: "Check that someone could follow the inference from your reasons to your claim. If you give an objection, explain which premise or inference it challenges.",
+    f: "Replay or reread your response. Check that a listener or reader can recover the intended meaning, then correct one specific problem.",
+    cw: "Reread the piece aloud. Note where the intended effect comes through and mark one place that could be sharper."
+  };
+
+  const reviewSteps = {
+    "r00-mit-intro": [
+      "Open the MIT syllabus and read the course description. In the calendar, find Session 1 and the reading listed for Session 2.",
+      "Write down one question about how a work can adapt or reuse an earlier text. Save the question for your Frankenstein reading."
+    ],
+    "r00-1:lesson:1": [
+      "Use the MIT reading list to locate the original preface and the 1831 introduction. For the novel reading, use the 1818 three-volume text and stop at the end of Volume I. Keep the two editions labeled in your notes.",
+      "Annotate one passage from Walton’s letters and one from Victor’s narrative. Write 3–4 sentences explaining how passing the story from one narrator to another affects what you can trust."
+    ],
+    "p-logic:reading:1": [
+      "Read chapters 1–3. Choose one example in chapter 1 and write each premise on its own line, followed by the conclusion.",
+      "Ask whether the premises could all be true with a false conclusion. Save your answer and explain why validity and the truth of the premises are separate questions."
+    ],
+    "p-logic:reading:2": [
+      "Read chapters 4–6. Choose a practice sentence under Connectives. Write a key that assigns a capital letter to each basic statement, then translate the sentence.",
+      "Read your translation back into English. Keep the key and formula together so someone else can check them."
+    ],
+    "p-logic:reading:3": [
+      "Read chapters 9–12. Choose an argument and make one row for every combination of truth values for its basic statements. Add a column for each premise and for the conclusion.",
+      "Look for a row with all premises true and the conclusion false. Save the table and state what the presence or absence of such a row tells you."
+    ],
+    "p-logic:reading:4": [
+      "Read chapters 16–18. Copy the structure of a worked proof from chapter 17, including its line numbers and rule names, then try a short proof from the practice material.",
+      "Point to the earlier lines each rule uses. Save your proof and mark any line you could not justify."
+    ],
+    "g00-7:reading:1": [
+      "Read the Preface on page vii and chapter 1 on pages 1–12. Note how van den Broek explains his use of the terms gnosis and Gnostic religion.",
+      "Record a page reference for one claim he makes. In a separate sentence, name the kind of ancient evidence you would need to test it."
+    ],
+    "f01-2:reading:1.part-1": [
+      "Open Chapter 0. Find the audio or video resources and play a short sample to check that it works on your device.",
+      "Open Chapter 1 from the textbook menu and locate a greetings activity. Save or bookmark the page so you can return to it for the next assignment."
+    ],
+    "f01-2:reading:1.part-2": [
+      "Listen to one greetings example without reading along, then replay it with the written material. Repeat the greeting and the reply aloud.",
+      "Record a short greeting and introduction using your name. Replay your recording and check whether you can hear both the greeting and the name clearly."
+    ],
+    "exercise:g-intro-john:1": [
+      "Make three headings in your notes, one for each reading. Under each, write the kind of text, who presents the account, a claim you can support, and one question that needs additional evidence.",
+      "Cite a verse or page for each claim. Check that your final question asks for evidence beyond the passage you just cited."
+    ],
+    "exercise:p-logic:1": [
+      "Use L for “the light is on” and R for “the room is lit.” Set up columns for L, R, L → R, and the proposed conclusion L.",
+      "Save the row where the room can be lit without the light being on. Explain why one row with true premises and a false conclusion is enough to show invalidity."
+    ],
+    "exercise:cw-lamott:1": [
+      "Pick one bounded moment, such as someone waiting for a door to open. Set a ten-minute timer and draft the moment using a concrete action and a sensory detail.",
+      "Save the draft. Underline one detail you want to keep and mark one place to expand during revision."
+    ]
+  };
+
+  function assignmentSteps(item, reading) {
+    if (item.instructions) return item.instructions;
+    if (reviewSteps[item.id]) return reviewSteps[item.id];
+    const track = item.assignmentContext?.track;
+    const notes = studyNotes[track] || studyNotes.r;
+    const check = practiceChecks[track] || practiceChecks.r;
+    if (item.id.startsWith("assessment:")) {
+      const phase = item.id.split(":").at(-1);
+      if (phase === "2") return [
+        "Give your reader or listener the draft and the assignment goal. Ask them to point to a specific place that works and a specific place where they had a question. If you’re working alone, set the draft aside and do the same check on a fresh reread or playback.",
+        "Record the feedback and choose one change to make first."
+      ];
+      if (phase === "3") return [
+        "Make the most important change you identified in feedback. Reread the changed passage in context or replay the revised recording.",
+        "Save both versions and add a short note that identifies the change and explains why it helps."
+      ];
+      if (phase === "4") return [
+        "Read the revision aloud and edit for clarity, rhythm, and consistency. Check the title and file name, then assemble the pieces called for in the prompt.",
+        "Keep the edited version with your earlier draft, feedback, and revision memo."
+      ];
+      return [
+        "List every piece the prompt asks for. Collect the passages, examples, or rehearsal notes you’ll use, then outline and draft each piece.",
+        check + " Save the complete draft for the feedback step."
+      ];
+    }
+    if (item.type === "exercise") return [
+      "Use the source or example named in the prompt. If it doesn’t name one, start with the materials in this topic. Write or record a response that covers each requested part.",
+      check + " Keep the response with your topic notes."
+    ];
+    if (reading) return [
+      "Open the resource or find the named section in your copy. Complete the assigned portion using the focus above.",
+      notes.save
+    ];
+    if (["video", "podcast"].includes(item.type)) return [
+      "Open the named lecture or episode. Watch or listen to that installment and mark a timestamp for one argument, example, or passage worth revisiting.",
+      notes.work + " " + notes.save
+    ];
+    return [
+      "Open the source and locate the assignment named above. Use the session title, chapter, or task description to find it if the link opens a course index.",
+      notes.work + " " + notes.save
+    ];
+  }
+
   function render(item) {
     const reading = describe(item);
-    if (reading) {
-      return `<div class="mt-1 space-y-1 text-sm text-zinc-300">
-        <p><strong>Assigned reading</strong> ${escapeHtml(reading.portion)}</p>
+    const instructions = assignmentSteps(item, reading);
+    return `<div class="mt-1 space-y-2 text-sm text-zinc-300">
+      ${reading ? `
+        <p><strong>Assigned material</strong> ${escapeHtml(reading.portion)}</p>
         ${reading.scope ? `<p class="text-xs text-zinc-400">${escapeHtml(reading.scope)}</p>` : ""}
-        <p><strong>Why read it?</strong> ${escapeHtml(reading.objective)}</p>
-      </div>`;
-    }
-    if (item.portion) return `<p class="mt-1 text-sm text-zinc-300">${escapeHtml(item.portion)}</p>`;
-    return item.creator ? `<p class="mt-1 text-xs text-zinc-400">${escapeHtml(item.creator)}</p>` : "";
+        <p><strong>What to focus on</strong> ${escapeHtml(reading.objective)}</p>`
+        : item.portion ? `<p><strong>Assigned material</strong> ${escapeHtml(item.portion)}</p>`
+        : item.creator ? `<p class="text-xs text-zinc-400">${escapeHtml(item.creator)}</p>` : ""}
+      <p class="font-semibold">How to complete it</p>
+      <ol class="list-decimal space-y-1 pl-5">
+        ${instructions.map(instruction => `<li>${escapeHtml(instruction)}</li>`).join("")}
+      </ol>
+    </div>`;
   }
 
   return { describe, render };

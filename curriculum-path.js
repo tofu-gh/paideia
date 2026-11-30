@@ -116,12 +116,24 @@ const paideiaCurriculum = {
       "p-logic",
       "forall x: Calgary",
       "Open Logic Project",
-      "https://forallx.openlogicproject.org/",
+      "https://forallx.openlogicproject.org/html/",
       [
-        "Arguments, validity and soundness",
-        "Truth-functional connectives and symbolization",
-        "Truth tables and countermodels",
-        "Introductory natural deduction"
+        {
+          "portion": "Part I, chapters 1–3. Start at chapter 1, Arguments.",
+          "url": "https://forallx.openlogicproject.org/html/Ch1.html"
+        },
+        {
+          "portion": "Part II, chapters 4–6. Start at chapter 4, First steps to symbolization.",
+          "url": "https://forallx.openlogicproject.org/html/Ch4.html"
+        },
+        {
+          "portion": "Part III, chapters 9–12. Start at chapter 9, Characteristic truth tables.",
+          "url": "https://forallx.openlogicproject.org/html/Ch9.html"
+        },
+        {
+          "portion": "Part IV, chapters 16–18. Start at chapter 16, The very idea of natural deduction.",
+          "url": "https://forallx.openlogicproject.org/html/Ch16.html"
+        }
       ]
     ],
     [
@@ -173,8 +185,8 @@ const paideiaCurriculum = {
       "Peter Godfrey-Smith",
       "https://press.uchicago.edu/ucp/books/book/chicago/T/bo37447570.html",
       [
-        "Read the discussion of induction",
-        "Read the chapter on Popper and falsification"
+        "Chapter 3, Evidence and Induction (2nd edition)",
+        "Chapter 4, Popper: Conjecture and Refutation (2nd edition)"
       ]
     ],
     [
@@ -464,7 +476,7 @@ const paideiaCurriculum = {
         "p-logic:3",
         "p-logic:4"
       ],
-      "Reconstruct Paley’s design inference. Explain which parts are deductive or analogical and construct one counterexample."
+      "Use this argument: “If the light is on, the room is lit. The room is lit. Therefore the light is on.” Treat “the light is on” and “the room is lit” as separate statements. Write the premises and conclusion. Find a case where both premises are true and the conclusion is false, then show that case in a truth-table row. Write one sentence explaining the result."
     ],
     [
       "How is virtue cultivated?",
@@ -655,7 +667,7 @@ const paideiaCurriculum = {
         "g-intro-gal:1",
         "g00-7:1"
       ],
-      "Identify genre, speaker and one limit on what each text can establish."
+      "Write three short notes, one on John 1:1–18, one on Galatians 1:11–24, and one on van den Broek’s preface and chapter 1. For each, say what kind of writing it is, whose account you are reading, what you learn from it, and what you would need another source to check. For example, Galatians is a letter in which Paul tells his own story. It shows how Paul describes his call, but another witness would be needed to confirm how others experienced those events."
     ],
     [
       "Reason and revelation",
@@ -742,7 +754,7 @@ const paideiaCurriculum = {
     "f01-2": [
       [
         "Chapter 0, Bienvenue",
-        "Chapter 1, Bonjour !"
+        { "portion": "Chapter 1, Bonjour !", "url": "https://laits.utexas.edu/fi/toc/01/" }
       ]
     ],
     "g00-1": [

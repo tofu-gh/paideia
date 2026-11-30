@@ -95,7 +95,7 @@ const PaideiaReading = (() => {
     'g00-3': ['Introduction and Chapter 1', 'Chapters 2–3', 'Chapters 4–6', 'Chapters 7–9', 'Chapters 10–12', 'Chapters 13–14'],
     'g00-5': ['They Say / I Say, Introduction and Chapters 1–3', 'They Say / I Say, Chapters 4–7', 'The Craft of Research, Chapters 1–4', 'The Craft of Research, Chapters 5–8'],
     'g00-6': ['Introduction and Chapter 1', 'Chapters 2–3', 'Chapters 4–5', 'Chapters 6–7', 'Chapter 8 through the end'],
-    'g00-7': ['Introduction and Chapter 1', 'Chapters 2–3', 'Chapter 4 through the end'],
+    'g00-7': ['Preface and chapter 1 (pp. vii and 1–12)', 'Chapters 2–3 (pp. 13–125). Work one named subsection at a time.', 'Chapters 4–6 (pp. 126–231). Stop before the bibliography.'],
     'g01-2': ['Genesis 1–11', 'Genesis 12–25', 'Genesis 26–50', 'Exodus 1–20', 'Job 1–3 and 38–42', 'Psalms 1, 2, 22, 23, 51, and 110; Ecclesiastes 1–3 and 12', 'Song of Songs 1–8', 'Isaiah 1–6, 40–42, and 52–53', 'Daniel 1–7', 'Wisdom of Solomon 1–5 and Sirach 1–6', 'Hebrews 1–4; James 1–5', '1 Peter 1–5; Jude; Revelation 1–5'],
     'g01-3': ['Chapters 1–16', 'Chapters 17–36', 'Chapters 37–54', 'Chapters 55–71', 'Chapters 72–82', 'Chapters 83–90', 'Chapters 91–108'],
     'g02-3': ['Introduction and first chapter', 'Second and third chapters', 'Fourth chapter through the end'],
@@ -141,7 +141,7 @@ const PaideiaReading = (() => {
       'Session 24 — David Lewis on time travel',
       'Session 25 — Derek Parfit on the non-identity problem'
     ],
-    'p00-b1': ["Introduction and Chapters 2–3","Chapters 4–5","Chapters 6–7","Chapters 8–10"],
+    'p00-b1': ["Chapters 1–3, starting with Introduction","Chapters 4–5, starting with The Mind-Body Problem","Chapters 6–7, starting with Free Will","Chapters 8–10, starting with Justice"],
     'p01-b1': ["Apology, 17a–28a","Apology, 28a–42a","Crito, 43a–54e","Phaedo, 57a–69e","Phaedo, 70a–84b","Phaedo, 84c–107b","Phaedo, 107c–118a"],
     'p01-b2': ["Book I, Chapters 1–7","Book I, Chapters 8–13","Book II, Chapters 1–6","Book II, Chapters 7–9","Book III, Chapters 1–5","Book V, Chapters 1–5","Book VI, Chapters 1–5","Book X, Chapters 6–9"],
     'p02-b1': ["I.6, On Beauty, Sections 1–5","I.6, On Beauty, Sections 6–9","II.9, Against the Gnostics, Sections 1–9","II.9, Against the Gnostics, Sections 10–18","V.1, On the Three Primary Hypostases"],
@@ -238,6 +238,7 @@ const PaideiaReading = (() => {
   // Pair related resources by their stable installment IDs.
   const topicGroups = [
     ...(typeof creativeWritingTopics === 'undefined' ? [] : creativeWritingTopics),
+    ["Session 1 — Introduction to Writing About Literature", ["r00-mit-intro"]],
     ["Levels of reading and close reading",["r00-3:1","r00-3:2","r00-8:1","r00-7"],"Annotate a paragraph and explain how one word shapes your interpretation."],
     ["Analytical reading in practice",["r00-3:3","r00-3:4"],"Apply the analytical reading questions to a course text. Identify its main argument and explain where you agree or disagree."],
     ["Deepening analytical reading",["r00-3:8","r00-3:5"]],
@@ -330,12 +331,217 @@ const PaideiaReading = (() => {
     'p00-4': 'https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/pages/readings/'
   };
 
+  const supplementalSessions = {
+    "r00-1": [
+      {
+        "number": 5,
+        "portion": "Session 5 — Close-reading workshop",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "instructions": [
+          "Choose one paragraph from Frankenstein. Mark a repeated word, a change in tone, and a detail you initially missed. Use them to draft a claim and choose one question for a short report.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      },
+      {
+        "number": 6,
+        "portion": "Session 6 — Library research workshop",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "instructions": [
+          "Find one scholarly source relevant to your report question. Record its author, title, and a useful page. Finish the close-reading paper described in MIT’s assignments.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      },
+      {
+        "number": 14,
+        "portion": "Session 14 — Revising the source essay",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "instructions": [
+          "Reread the passage from Shelley and the source you compared it with. Revise one paragraph to explain what Shelley changes and why. Save both versions.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      },
+      {
+        "number": 19,
+        "portion": "Session 19 — Character-study workshop",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "instructions": [
+          "Pick a scene in Benito Cereno and chart the differences between what a character says, what they do, and what Delano assumes. Use the chart to plan the character-study essay.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      },
+      {
+        "number": 25,
+        "portion": "Session 25 — Comparison essay workshop",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "instructions": [
+          "Choose a theme that appears in both Wilde and Bechdel. Put one passage or panel from each in your notes and draft a thesis about how the two works handle that theme differently.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      }
+    ],
+    "r01-1": [
+      {
+        "number": 4,
+        "portion": "Session 4 — First essay",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "instructions": [
+          "Open the provider’s Assignments page and find Essay 1. Use one passage from the assigned reading to build a claim and draft the three-page essay.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": true
+      },
+      {
+        "number": 7,
+        "portion": "Session 7 — First revision",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "instructions": [
+          "Revisit the first essay. Choose one paragraph where the evidence or reasoning is thin, revise it, and save both versions.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": true
+      },
+      {
+        "number": 10,
+        "portion": "Session 10 — Second essay",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "instructions": [
+          "Use MIT’s Essay 2 prompt. Outline a claim and the passages that support it, then draft the five-page response. The calendar repeats this session number for a registration deadline, which you can ignore.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": true
+      },
+      {
+        "number": 16,
+        "portion": "Session 16 — Third essay",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "instructions": [
+          "Open the Essay 3 prompt on the provider’s Assignments page. Identify each requirement before drafting and save the response with the passages you cite.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": true
+      },
+      {
+        "number": 26,
+        "portion": "Session 26 — Fourth essay",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "instructions": [
+          "Open the Essay 4 prompt on the provider’s Assignments page. Outline the argument, collect passage references, and draft the seven-page response.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": true
+      }
+    ],
+    "r04s-5": [
+      {
+        "number": 6,
+        "portion": "Session 6–7 — Critical readings on Hamlet",
+        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/calendar/",
+        "instructions": [
+          "Use the calendar row for sessions 6–7 to locate the named critics. Note one claim and one Hamlet passage you can use to test it.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      },
+      {
+        "number": 13,
+        "portion": "Session 13–14 — Court conduct and The Duchess of Malfi",
+        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/calendar/",
+        "instructions": [
+          "Locate the Castiglione and Jardine selections in the calendar row. Compare one rule of courtly behavior with one scene in the play.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      },
+      {
+        "number": 18,
+        "portion": "Session 18–19 — Sources and criticism for Arden of Faversham",
+        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/calendar/",
+        "instructions": [
+          "Use the calendar to identify the source materials and the critical selections. Choose a detail in a source and trace how the play changes it.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      },
+      {
+        "number": 25,
+        "portion": "Session 25–26 — Sources and criticism for The Island Princess",
+        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/calendar/",
+        "instructions": [
+          "Use the calendar to locate the assigned historical accounts and criticism. Compare one claim about trade or empire with a scene, then finish the paper if you’re following MIT’s writing schedule.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      }
+    ],
+    "p01-3": [
+      {
+        "number": 1,
+        "portion": "Session 1 — First class orientation",
+        "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/readings/",
+        "instructions": [
+          "Read the course syllabus and scan the readings table. Identify the first text and the edition or reference system the course uses. No reading is assigned for the opening meeting.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      },
+      {
+        "number": 20,
+        "portion": "Session 20 — Continuing Kant’s imperatives",
+        "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/readings/",
+        "instructions": [
+          "Reopen the passage from Kant assigned in Session 19. Write an example of a conditional instruction and an example of a command Kant would regard as unconditional. Explain the difference.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      },
+      {
+        "number": 26,
+        "portion": "Session 26 — Course review",
+        "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/readings/",
+        "instructions": [
+          "Look back at your notes. Choose two authors who give different answers to one question, state each answer, and write one objection. MIT lists no new reading for the final meeting.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      }
+    ],
+    "p00-4": [
+      {
+        "number": 1,
+        "portion": "Session 1 — Course introductions",
+        "url": "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/pages/calendar/",
+        "instructions": [
+          "Read the course description and scan the calendar. Pick one question you want to investigate. Then locate the design argument readings for Session 2.",
+          "Save your notes or draft with the session number so you can find it for the next assignment."
+        ],
+        "elective": false
+      }
+    ],
+    "r04-1": [
+      {
+        "number": 1,
+        "portion": "Course orientation — Major English Novels",
+        "url": "https://ocw.mit.edu/courses/21l-471-major-english-novels-spring-2009/pages/syllabus/",
+        "instructions": [
+          "Read the syllabus and preview the reading list. The Spring 2009 reading table starts at Session 2, with Moll Flanders. This Paideia orientation prepares you for that reading.",
+          "Record the edition you’ll use and mark where you intend to stop for the first third."
+        ],
+        "elective": false
+      }
+    ]
+  };
+
   function steps(resource) {
     const course = coursePlans[resource.id];
     const plan = course || plans[resource.id]?.map(item => typeof item === 'string' ? { portion: item } : item);
     if (!plan) return [resource];
     const kind = course ? (resource.id === 'g00-1' ? 'Course' : 'Lecture') : 'Reading';
-    return plan.flatMap((item, i) => {
+    const items = plan.flatMap((item, i) => {
       const base = {
         ...resource,
         ...item,
@@ -356,6 +562,16 @@ const PaideiaReading = (() => {
         };
       });
     });
+    const supplemental = supplementalSessions[resource.id];
+    if (!supplemental) return items;
+    const extra = supplemental.map(session => ({
+      ...resource,
+      ...session,
+      id: resource.id + ':session:' + session.number
+    }));
+    if (resource.id === 'p00-4') return [...extra, ...items];
+    const sessionNumber = item => item.number ?? Number(item.portion.match(/^Session (\d+)/)?.[1]);
+    return [...items, ...extra].sort((a, b) => sessionNumber(a) - sessionNumber(b));
   }
 
   const literatureIntro = 'r05-1:lesson:1';
@@ -414,11 +630,14 @@ const PaideiaReading = (() => {
     return Object.hasOwn(plans, resource.id) || Object.hasOwn(coursePlans, resource.id);
   }
 
+  // These sequential lecture courses keep their provider order when a lesson is paired with a reading.
+  const orderedCourses = new Set(['r05e-1', 'r05e-2', 'r06-1', 'g01-1', 'g02-1', 'p01-3', 'p03-2', 'p08-2']);
   const electiveIds = new Set(paideiaCurriculum.electives);
   const requiredIds = new Set(paideiaCurriculum.required);
   const revisedTopics = new Set(paideiaCurriculum.groups.map(([topic]) => topic));
   const referenceFor = id => id.replace(/:(?:reading|lesson):/, ':').replace('.part-', '.');
   const orderedFirst = [
+    'Session 1 — Introduction to Writing About Literature',
     'Dante’s departure and guides', 'Judgment and desire in the Inferno', 'Violence and fraud',
     'The last circles', 'Dante begins the ascent of Purgatory', 'The terraces and the Earthly Paradise',
     'The opening cantos of Paradiso', 'Justice and the heavens', 'Francis and Dominic',
@@ -434,7 +653,7 @@ const PaideiaReading = (() => {
     const remaining = new Map(all.map(item => [referenceFor(item.id), item]));
     const positions = new Map([...remaining.keys()].map((key, index) => [key, index]));
     const groups = [];
-    const optional = item => (electiveIds.has(parentId(item.id)) || electiveIds.has(referenceFor(item.id))) &&
+    const optional = item => (item.elective || electiveIds.has(parentId(item.id)) || electiveIds.has(referenceFor(item.id))) &&
       !requiredIds.has(referenceFor(item.id));
     const definitions = [
       ...paideiaCurriculum.groups,
@@ -452,7 +671,8 @@ const PaideiaReading = (() => {
       references.forEach(reference => remaining.delete(reference));
       if (exercise) items.push({ id: 'exercise:' + references[0], title: exercise, type: 'exercise' });
       const priority = orderedFirst.indexOf(topic);
-      const position = priority < 0 ? positions.get(references[0]) : priority - orderedFirst.length;
+      const courseReference = references.find(reference => orderedCourses.has(parentId(reference)));
+      const position = priority < 0 ? positions.get(courseReference || references[0]) : priority - orderedFirst.length;
       groups.push({ topic, items, position, elective });
     }
 
@@ -481,7 +701,14 @@ const PaideiaReading = (() => {
     })) : [];
     return [...groups.filter(group => !group.elective), ...assessments,
       ...(includeElectives ? groups.filter(group => group.elective) : [])]
-      .map(group => ({ ...group, modId: module.id }));
+      .map(group => ({
+        ...group,
+        modId: module.id,
+        items: group.items.map(item => ({
+          ...item,
+          assignmentContext: { track: firstId?.startsWith('cw-') ? 'cw' : firstId?.[0], topic: group.topic }
+        }))
+      }));
   }
 
   function studyTopics(modules, includeElectives = false) {

@@ -50,6 +50,8 @@
         <ul id="overall-progress-tracks" class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"></ul>
       </section>
 
+      <a href="#syllabus" class="inline-block rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 hover:bg-zinc-800">View the syllabus</a>
+
       <!-- Track Cards -->
       <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Literature -->
@@ -71,7 +73,7 @@
               <p id="lit-count" class="text-xs text-zinc-500 pt-1">0 completed</p>
             </div>
           </div>
-          <a href="https://tofu-gh.github.io/paideia/literature-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3b5749] text-white text-sm font-medium hover:bg-[#496b5a] transition-colors">
+          <a href="./literature-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3b5749] text-white text-sm font-medium hover:bg-[#496b5a] transition-colors">
             Open Literature →
           </a>
         </article>
@@ -95,7 +97,7 @@
               <p id="gno-count" class="text-xs text-zinc-500 pt-1">0 completed</p>
             </div>
           </div>
-          <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3d4669] text-white text-sm font-medium hover:bg-[#4b5680] transition-colors">
+          <a href="./gnosticism-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3d4669] text-white text-sm font-medium hover:bg-[#4b5680] transition-colors">
             Open Gnosticism →
           </a>
         </article>
@@ -119,7 +121,7 @@
               <p id="phi-count" class="text-xs text-zinc-500 pt-1">0 completed</p>
             </div>
           </div>
-          <a href="https://tofu-gh.github.io/paideia/philosophy-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#5c4d38] text-white text-sm font-medium hover:bg-[#6e5c44] transition-colors">
+          <a href="./philosophy-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#5c4d38] text-white text-sm font-medium hover:bg-[#6e5c44] transition-colors">
             Open Philosophy →
           </a>
         </article>
@@ -143,7 +145,7 @@
               <p id="fre-count" class="text-xs text-zinc-500 pt-1">0 completed</p>
             </div>
           </div>
-          <a href="https://tofu-gh.github.io/paideia/french-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#5e3b3a] text-white text-sm font-medium hover:bg-[#734a48] transition-colors">
+          <a href="./french-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#5e3b3a] text-white text-sm font-medium hover:bg-[#734a48] transition-colors">
             Open French →
           </a>
         </article>
@@ -190,9 +192,22 @@
           <div>
             <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mt-0.5">Assignments</h2>
           </div>
-          <span id="due-count-badge" class="font-mono-code text-xs px-2.5 py-1 rounded border border-zinc-700 bg-zinc-800/80 text-zinc-300 shrink-0">0 active items</span>
+          <span id="due-count-badge" class="font-mono-code text-xs px-2.5 py-1 rounded border border-zinc-700 bg-zinc-800/80 text-zinc-300 shrink-0">0 required steps remaining</span>
         </div>
-        <div id="due-topics" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        <fieldset>
+          <legend class="mb-2 text-sm font-medium text-zinc-300">Show tracks</legend>
+          <div id="assignment-track-filters" class="flex flex-wrap gap-2"></div>
+        </fieldset>
+        <div class="space-y-6">
+          <section aria-labelledby="due-heading" class="min-w-0 space-y-3">
+            <h3 id="due-heading" class="font-serif-display text-xl font-semibold text-zinc-100">Due</h3>
+            <div id="due-topics" class="space-y-3"></div>
+          </section>
+          <section aria-labelledby="upcoming-heading" class="min-w-0 space-y-3">
+            <h3 id="upcoming-heading" class="font-serif-display text-xl font-semibold text-zinc-100">Upcoming</h3>
+            <div id="upcoming-topics" class="space-y-3"></div>
+          </section>
+        </div>
 
       </section>
 
@@ -298,6 +313,13 @@
         </div>
       </details>
     </div>
+    <div id="view-syllabus" class="hub-view hidden space-y-6">
+      <div class="border-b border-zinc-800 pb-6">
+        <h1 class="font-serif-display text-3xl font-semibold text-zinc-100 sm:text-4xl">Syllabus</h1>
+        <p class="mt-2 text-sm text-zinc-400">Books, courses, and other resources by track and part. Open a track to see what it covers.</p>
+      </div>
+      <div id="syllabus-tracks" class="space-y-3"></div>
+    </div>
   </main>
 
   <footer class="border-t border-zinc-800 bg-[#16181c]">
@@ -340,14 +362,14 @@
     </div>
   </div>
 
-  <script src="./literature-courses.js"></script>
-  <script src="./track-courses.js"></script>
-  <script src="./creative-writing.js"></script>
-  <script src="./track-catalog.js"></script>
-  <script src="./curriculum-path.js"></script>
-  <script src="./reading-guidance.js"></script>
-  <script src="./reading-plan.js"></script>
-  <script src="./navigation.js"></script>
+  <script src="./literature-courses.js?v=b655230ccac0"></script>
+  <script src="./track-courses.js?v=e7abae0de836"></script>
+  <script src="./creative-writing.js?v=eff3c97930c2"></script>
+  <script src="./track-catalog.js?v=499838ee751a"></script>
+  <script src="./curriculum-path.js?v=2d4c91f82a9d"></script>
+  <script src="./reading-guidance.js?v=77685760bbf9"></script>
+  <script src="./reading-plan.js?v=1f24b8bb1348"></script>
+  <script src="./navigation.js?v=5f98b6d8cab4"></script>
   <script>
     const TRACKS = [
       { key: 'open_lit_degree_v1', pctId: 'lit-pct', barId: 'lit-bar', countId: 'lit-count' },
@@ -364,49 +386,49 @@
         items: [
           { id: 'a-pre-3', unit: 'Setup', track: 'Gnosticism', title: 'Enroll in Johannite School', readings: 'Apostolic Johannite Church', words: 0, url: 'https://www.johannite.org/learn/', defaultDone: false },
           { id: 'a-pre-4', unit: 'Setup', track: 'French', title: 'Start Lingvist French Vocabulary Drills', readings: 'Daily French vocabulary bridge', words: 0, url: 'https://lingvist.com/course/learn-french-online/', defaultDone: false },
-          { id: 'a-pre-5', unit: 'Setup', track: 'French', title: 'Select & acquire A1/A2 French textbook', readings: 'Complete French All-in-One, Grammaire progressive (A1), or French for Reading', words: 0, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
+          { id: 'a-pre-5', unit: 'Setup', track: 'French', title: 'Select & acquire A1/A2 French textbook', readings: 'Complete French All-in-One, Grammaire progressive (A1), or French for Reading', words: 0, url: './french-degree.html', defaultDone: false },
         ]
       },
       {
         id: 'part1',
         title: 'Part I · Mastery Gate I — Foundations, Craft & Beginner French',
         items: [
-          { id: 'a-y1-1', unit: 'Section I.1', track: 'Gnosticism', title: '2,500-word Doctrinal Synthesis & Seminary Readiness Dossier', readings: '3 Johannite School courses; Hoeller; van den Broek Chs. 1–2', words: 2500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
-          { id: 'a-y1-2', unit: 'Section I.2', track: 'Literature', title: '3,000-word Narratology & Craft Portfolio (2,000w essay + 1,000w prose scene)', readings: 'Lodge, Forster, Le Guin, Foster, Pride and Prejudice, Madame Bovary', words: 3000, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-y1-3', unit: 'Section I.3', track: 'Literature', title: '3,500-word Theoretical Monograph Essay', readings: 'Barry, Room of One\'s Own, Simulacra and Simulation, Jane Eyre, VALIS / Exegesis', words: 3500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-y1-4', unit: 'Section I.4', track: 'French', title: 'Complete A1/A2 French grammar & vocabulary bridge', readings: 'Français interactif + Lingvist + A1/A2 textbook → French for Reading', words: 0, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
-          { id: 'a-y1-5', unit: 'Section I.5', track: 'Gnosticism', title: 'Two 1,000-word Exegesis Dossiers (2,000 words total)', readings: 'Gen 1–11, Prov 1–9; John, 1–3 John, Synoptics (NRSVue)', words: 2000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
+          { id: 'a-y1-1', unit: 'Section I.1', track: 'Gnosticism', title: '2,500-word Doctrinal Synthesis & Seminary Readiness Dossier', readings: '3 Johannite School courses; Hoeller; van den Broek Chs. 1–2', words: 2500, url: './gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y1-2', unit: 'Section I.2', track: 'Literature', title: '3,000-word Narratology & Craft Portfolio (2,000w essay + 1,000w prose scene)', readings: 'Lodge, Forster, Le Guin, Foster, Pride and Prejudice, Madame Bovary', words: 3000, url: './literature-degree.html', defaultDone: false },
+          { id: 'a-y1-3', unit: 'Section I.3', track: 'Literature', title: '3,500-word Theoretical Monograph Essay', readings: 'Barry, Room of One\'s Own, Simulacra and Simulation, Jane Eyre, VALIS / Exegesis', words: 3500, url: './literature-degree.html', defaultDone: false },
+          { id: 'a-y1-4', unit: 'Section I.4', track: 'French', title: 'Complete A1/A2 French grammar & vocabulary bridge', readings: 'Français interactif + Lingvist + A1/A2 textbook → French for Reading', words: 0, url: './french-degree.html', defaultDone: false },
+          { id: 'a-y1-5', unit: 'Section I.5', track: 'Gnosticism', title: 'Two 1,000-word Exegesis Dossiers (2,000 words total)', readings: 'Gen 1–11, Prov 1–9; John, 1–3 John, Synoptics (NRSVue)', words: 2000, url: './gnosticism-degree.html', defaultDone: false }
         ]
       },
       {
         id: 'part2',
         title: 'Part II · Mastery Gate II — Nag Hammadi, Epic & Academic French',
         items: [
-          { id: 'a-y2-1', unit: 'Section II.1', track: 'Gnosticism', title: '4,000-word Intertextual Exegesis Paper (15+ scholarly citations)', readings: 'John, 1–3 John, Revelation; Meyer\'s Nag Hammadi Scriptures (8 core tractates)', words: 4000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
-          { id: 'a-y2-2', unit: 'Section II.2', track: 'Literature', title: '3,500-word Typological & Myth-Critical Study', readings: 'The Iliad + Willcock Companion; Frankenstein (1831); Frye (Anatomy, Great Code)', words: 3500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-y2-4', unit: 'Section II.4', track: 'French', title: '2,400-word Francophone Journal Précis Dossier (3 × 800w critiques)', readings: '3 scholarly articles on Érudit & Persée (no machine translation)', words: 2400, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
-          { id: 'a-y2-5', unit: 'Section II.5', track: 'Gnosticism', title: 'Two 1,000-word Dossiers (Theodicy/Isaiah + Pauline Anthropology)', readings: 'Exodus, Job, Isaiah; Pauline Epistles', words: 2000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
+          { id: 'a-y2-1', unit: 'Section II.1', track: 'Gnosticism', title: '4,000-word Intertextual Exegesis Paper (15+ scholarly citations)', readings: 'John, 1–3 John, Revelation; Meyer\'s Nag Hammadi Scriptures (8 core tractates)', words: 4000, url: './gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y2-2', unit: 'Section II.2', track: 'Literature', title: '3,500-word Typological & Myth-Critical Study', readings: 'The Iliad + Willcock Companion; Frankenstein (1831); Frye (Anatomy, Great Code)', words: 3500, url: './literature-degree.html', defaultDone: false },
+          { id: 'a-y2-4', unit: 'Section II.4', track: 'French', title: '2,400-word Francophone Journal Précis Dossier (3 × 800w critiques)', readings: '3 scholarly articles on Érudit & Persée (no machine translation)', words: 2400, url: './french-degree.html', defaultDone: false },
+          { id: 'a-y2-5', unit: 'Section II.5', track: 'Gnosticism', title: 'Two 1,000-word Dossiers (Theodicy/Isaiah + Pauline Anthropology)', readings: 'Exodus, Job, Isaiah; Pauline Epistles', words: 2000, url: './gnosticism-degree.html', defaultDone: false }
         ]
       },
       {
         id: 'part3',
         title: 'Part III · Mastery Gate III — Heresiology, Modernism & Gallica',
         items: [
-          { id: 'a-y3-1', unit: 'Section III.1', track: 'Gnosticism', title: '3,500-word Polemical-Rhetorical Analysis Essay', readings: 'Irenaeus (I–II), Hippolytus, Pistis Sophia, Plotinus, Corpus Hermeticum, Odes', words: 3500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
-          { id: 'a-y3-2', unit: 'Section III.2', track: 'Literature', title: '4,500-word Comparative Modernist Poetics Paper', readings: 'Dostoevsky, Conrad, Achebe, Kafka, Mrs. Dalloway, The Sound and the Fury', words: 4500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-y3-3', unit: 'Section III.3', track: 'Literature', title: '3,500-word Epistemological & Intertextual Essay', readings: 'One Hundred Years of Solitude, Ficciones', words: 3500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-y3-5', unit: 'Section III.5', track: 'French', title: '3,500-word Archival Historiography Essay (with ARK permalinks)', readings: 'Gallica (BnF): Doinel, Fabré-Palaprat, Bricaud, Guénon', words: 3500, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
-          { id: 'a-y3-6', unit: 'Section III.6', track: 'Gnosticism', title: '1,000w Apocalyptic Note + two 750w Canonical Synthesis Notes (2,500 words)', readings: 'Ezekiel, Daniel, Revelation; OT Histories & Remaining Prophets', words: 2500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
+          { id: 'a-y3-1', unit: 'Section III.1', track: 'Gnosticism', title: '3,500-word Polemical-Rhetorical Analysis Essay', readings: 'Irenaeus (I–II), Hippolytus, Pistis Sophia, Plotinus, Corpus Hermeticum, Odes', words: 3500, url: './gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y3-2', unit: 'Section III.2', track: 'Literature', title: '4,500-word Comparative Modernist Poetics Paper', readings: 'Dostoevsky, Conrad, Achebe, Kafka, Mrs. Dalloway, The Sound and the Fury', words: 4500, url: './literature-degree.html', defaultDone: false },
+          { id: 'a-y3-3', unit: 'Section III.3', track: 'Literature', title: '3,500-word Epistemological & Intertextual Essay', readings: 'One Hundred Years of Solitude, Ficciones', words: 3500, url: './literature-degree.html', defaultDone: false },
+          { id: 'a-y3-5', unit: 'Section III.5', track: 'French', title: '3,500-word Archival Historiography Essay (with ARK permalinks)', readings: 'Gallica (BnF): Doinel, Fabré-Palaprat, Bricaud, Guénon', words: 3500, url: './french-degree.html', defaultDone: false },
+          { id: 'a-y3-6', unit: 'Section III.6', track: 'Gnosticism', title: '1,000w Apocalyptic Note + two 750w Canonical Synthesis Notes (2,500 words)', readings: 'Ezekiel, Daniel, Revelation; OT Histories & Remaining Prophets', words: 2500, url: './gnosticism-degree.html', defaultDone: false }
         ]
       },
       {
         id: 'part4',
         title: 'Part IV · Mastery Gate IV — Capstones & BCNH',
         items: [
-          { id: 'a-y4-1', unit: 'Section IV.1', track: 'Gnosticism', title: '5,000-word Peer-Review-Ready Journal Article Draft (35+ citations)', readings: 'Jonas, Rudolph, Pagels, Pearson, DeConick, Williams, King, Brakke', words: 5000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
-          { id: 'a-y4-2', unit: 'Section IV.2', track: 'Literature', title: '5,000-word Peer-Review-Ready Comparative Humanities Manuscript', readings: 'Chrétien, Wolfram, Dante Paradiso, Milton Paradise Lost, Blake', words: 5000, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-y4-4', unit: 'Section IV.4', track: 'French', title: '3,100-word BCNH Critical Commentary Comparison', readings: 'Université Laval BCNH Textes 5, 21, 32', words: 3100, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
-          { id: 'a-y4-5', unit: 'Section IV.5', track: 'Gnosticism', title: 'Two 750-word Synthesis Notes (1,500 words — Complete Bible Sweep)', readings: 'Psalms, Eccl, Song of Solomon, General NT; Deuterocanonicals & 1 Enoch', words: 1500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
+          { id: 'a-y4-1', unit: 'Section IV.1', track: 'Gnosticism', title: '5,000-word Peer-Review-Ready Journal Article Draft (35+ citations)', readings: 'Jonas, Rudolph, Pagels, Pearson, DeConick, Williams, King, Brakke', words: 5000, url: './gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y4-2', unit: 'Section IV.2', track: 'Literature', title: '5,000-word Peer-Review-Ready Comparative Humanities Manuscript', readings: 'Chrétien, Wolfram, Dante Paradiso, Milton Paradise Lost, Blake', words: 5000, url: './literature-degree.html', defaultDone: false },
+          { id: 'a-y4-4', unit: 'Section IV.4', track: 'French', title: '3,100-word BCNH Critical Commentary Comparison', readings: 'Université Laval BCNH Textes 5, 21, 32', words: 3100, url: './french-degree.html', defaultDone: false },
+          { id: 'a-y4-5', unit: 'Section IV.5', track: 'Gnosticism', title: 'Two 750-word Synthesis Notes (1,500 words — Complete Bible Sweep)', readings: 'Psalms, Eccl, Song of Solomon, General NT; Deuterocanonicals & 1 Enoch', words: 1500, url: './gnosticism-degree.html', defaultDone: false }
         ]
       },
       { id: 'creative-writing', title: 'Creative Writing Studio', items: creativeWritingAssignments }
@@ -487,13 +509,16 @@
 
     function renderHubTabs() {
       const hash = window.location.hash;
-      hubState.activeTab = hash === '#overview' ? 'overview' : 'mypath';
+      hubState.activeTab = ['#overview', '#syllabus'].includes(hash) ? hash.slice(1) : 'mypath';
       document.querySelectorAll('.hub-view').forEach(view => {
         view.classList.toggle('hidden', view.id !== `view-${hubState.activeTab}`);
       });
       const pathLink = document.querySelector('[data-global-path]');
       if (hubState.activeTab === 'mypath') pathLink.setAttribute('aria-current', 'page');
       else pathLink.removeAttribute('aria-current');
+      const syllabusLink = document.querySelector('[data-global-syllabus]');
+      if (hubState.activeTab === 'syllabus') syllabusLink.setAttribute('aria-current', 'page');
+      else syllabusLink.removeAttribute('aria-current');
       if (hash === '#assessments') {
         const section = document.getElementById('assessments');
         section.open = true;
@@ -533,44 +558,112 @@
       renderAssignmentsDue();
     }
 
-    function renderAssignmentsDue() {
-      const topicsEl = document.getElementById('due-topics');
-      const topics = [];
+    const ASSIGNMENT_TRACK_FILTER_KEY = 'paideia_assignment_hidden_tracks';
+    const hiddenAssignmentTracks = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(ASSIGNMENT_TRACK_FILTER_KEY));
+      if (Array.isArray(saved)) saved.forEach(key => hiddenAssignmentTracks.add(key));
+    } catch (e) {}
 
-      TRACK_CATALOG.forEach(track => {
-        const completed = readTrackProgress(track.storageKey).completed || {};
-        const group = PaideiaReading.currentTopic(track.modules, completed);
-        if (!group) return;
-        topics.push({ track, ...group });
-      });
+    function renderAssignmentTrackFilters() {
+      document.getElementById('assignment-track-filters').innerHTML = TRACK_CATALOG.map(track => `
+        <label class="flex cursor-pointer items-center gap-2 rounded-md border border-zinc-700 px-2.5 py-1.5 text-sm text-zinc-200">
+          <input type="checkbox" data-assignment-track-filter="${track.storageKey}" ${hiddenAssignmentTracks.has(track.storageKey) ? '' : 'checked'} class="accent-[#97bfa9]" />
+          ${track.name}
+        </label>`).join('');
+    }
 
-      const totalDue = topics.reduce((count, group) => count + group.items.length, 0);
-      const badge = document.getElementById('due-count-badge');
-      if (badge) badge.textContent = `${totalDue} active items across all tracks`;
-
-      topicsEl.innerHTML = topics.length ? topics.map(({ track, topic, modId, items }) => `
-        <section class="bg-[#0e0f11] border border-zinc-800 rounded-lg p-4 space-y-3">
-          <p class="text-xs text-zinc-400">${track.name} &middot; Part ${modId}</p>
+    function renderAssignmentTopic(track, group, active) {
+      const { topic, modId, items } = group;
+      return `
+        <section class="space-y-3">
+          <p class="text-xs text-zinc-400">Part ${modId}</p>
           <h3 class="font-semibold text-zinc-100">${topic}</h3>
           <ul class="space-y-3">
-            ${items.map(item => `
-              <li class="flex items-start gap-2">
-                <input type="checkbox" data-due-track="${track.storageKey}" data-due-res="${item.id}" aria-labelledby="due-title-${item.id}" class="mt-1 h-4 w-4 shrink-0" />
-                <div>
-                  ${item.url
-                    ? `<a id="due-title-${item.id}" class="block text-sm text-zinc-100 underline" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>`
-                    : `<p id="due-title-${item.id}" class="text-sm text-zinc-100">${item.title}</p>`}
-                  ${PaideiaReadingGuidance.render(item)}
-                </div>
-              </li>`).join('')}
+            ${items.map(item => {
+              const id = 'assignment-' + track.storageKey + '-' + item.id;
+              return `
+                <li class="flex items-start gap-2">
+                  ${active ? `<input type="checkbox" data-due-track="${track.storageKey}" data-due-res="${item.id}" aria-labelledby="${id}" class="mt-1 h-4 w-4 shrink-0" />` : ''}
+                  <div>
+                    ${item.url
+                      ? `<a id="${id}" class="block text-sm text-zinc-100 underline" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>`
+                      : `<p id="${id}" class="text-sm text-zinc-100">${item.title}</p>`}
+                    ${PaideiaReadingGuidance.render(item)}
+                  </div>
+                </li>`;
+            }).join('')}
           </ul>
-        </section>`).join('') : '<p class="text-sm text-zinc-400">You’ve completed all required assignments.</p>';
+        </section>`;
+    }
 
+    function renderAssignmentsDue() {
+      const dueEl = document.getElementById('due-topics');
+      const upcomingEl = document.getElementById('upcoming-topics');
+      const openTracks = new Set([...upcomingEl.querySelectorAll('details[open]')]
+        .map(details => details.dataset.upcomingTrack));
+      const queues = TRACK_CATALOG
+        .filter(track => !hiddenAssignmentTracks.has(track.storageKey))
+        .map(track => {
+          const completed = readTrackProgress(track.storageKey).completed || {};
+          const [current, ...upcoming] = PaideiaReading.studyTopics(track.modules)
+            .map(group => ({
+              ...group,
+              items: group.items.filter(item => !PaideiaReading.isDone(completed, item.id))
+            }))
+            .filter(group => group.items.length);
+          const upcomingCount = upcoming.reduce((sum, group) => sum + group.items.length, 0);
+          return { track, current, upcoming, upcomingCount };
+        });
 
+      const total = queues.reduce((sum, { current, upcomingCount }) =>
+        sum + (current?.items.length || 0) + upcomingCount, 0);
+      document.getElementById('due-count-badge').textContent = total + ' required steps remaining';
+
+      const card = 'bg-[#0e0f11] border border-zinc-800 rounded-lg p-4 space-y-3';
+      const empty = message => `<p class="text-sm text-zinc-400">${message}</p>`;
+      dueEl.innerHTML = queues.map(({ track, current }) => `
+        <article class="${card}">
+          <a href="${track.href}" class="text-sm font-medium text-zinc-200 underline">${track.name}</a>
+          ${current ? renderAssignmentTopic(track, current, true) : empty('All required assignments complete.')}
+        </article>`).join('') || empty('Select a track to see its assignments.');
+
+      upcomingEl.innerHTML = queues.filter(queue => queue.upcomingCount).map(({ track, upcomingCount }) => `
+        <details data-upcoming-track="${track.storageKey}" class="${card}">
+          <summary class="cursor-pointer text-sm font-medium text-zinc-200">
+            ${track.name} <span class="text-zinc-400">(${upcomingCount})</span>
+          </summary>
+          <div class="mt-4 space-y-5 divide-y divide-zinc-800 [&>section+section]:pt-5"></div>
+        </details>`).join('') || empty(queues.length ? 'No upcoming assignments for the selected tracks.' : 'Select a track to see what’s upcoming.');
+
+      const queueByTrack = new Map(queues.map(queue => [queue.track.storageKey, queue]));
+      for (const details of upcomingEl.querySelectorAll('details[data-upcoming-track]')) {
+        const key = details.dataset.upcomingTrack;
+        const { track, upcoming } = queueByTrack.get(key);
+        const content = details.lastElementChild;
+        const renderUpcoming = () => {
+          if (details.open && !content.hasChildNodes()) {
+            content.innerHTML = upcoming.map(group => renderAssignmentTopic(track, group, false)).join('');
+          }
+        };
+        details.addEventListener('toggle', renderUpcoming);
+        details.open = openTracks.has(key);
+        renderUpcoming();
+      }
     }
 
 
     document.addEventListener('change', e => {
+      if (e.target.matches('input[data-assignment-track-filter]')) {
+        const key = e.target.dataset.assignmentTrackFilter;
+        if (e.target.checked) hiddenAssignmentTracks.delete(key);
+        else hiddenAssignmentTracks.add(key);
+        try {
+          localStorage.setItem(ASSIGNMENT_TRACK_FILTER_KEY, JSON.stringify([...hiddenAssignmentTracks]));
+        } catch (err) {}
+        renderAssignmentsDue();
+        return;
+      }
       if (e.target.matches('input[type="checkbox"][data-due-track]')) {
         toggleTrackItem(e.target.dataset.dueTrack, e.target.dataset.dueRes, e.target.checked);
       }
@@ -625,11 +718,38 @@
       }
     });
 
+    function renderSyllabus() {
+      const list = document.getElementById('syllabus-tracks');
+      const add = (parent, tag, label, classes) => {
+        const node = document.createElement(tag);
+        node.textContent = label;
+        if (classes) node.className = classes;
+        parent.append(node);
+        return node;
+      };
+
+      for (const track of TRACK_CATALOG) {
+        const panel = add(list, 'details', '', 'rounded-xl border border-zinc-800 bg-[#16181c] p-4 sm:p-5');
+        add(panel, 'summary', track.name, 'cursor-pointer font-serif-display text-xl font-semibold text-zinc-100');
+        const parts = add(panel, 'div', '', 'mt-4 grid gap-5 sm:grid-cols-2');
+        for (const part of track.modules) {
+          const section = add(parts, 'section', '', 'border-t border-zinc-800 pt-3');
+          add(section, 'h2', 'Part ' + part.id + ' · ' + part.title, 'font-semibold text-zinc-100');
+          const resources = add(section, 'ul', '', 'mt-2 list-disc space-y-1 pl-5 text-sm text-zinc-300');
+          for (const title of new Set(part.resources.map(resource => resource.title))) {
+            add(resources, 'li', title);
+          }
+        }
+      }
+    }
+
     TRACK_CATALOG.forEach(track => PaideiaReading.addBooks(track.modules));
+    renderSyllabus();
     loadAssignments();
     syncHubProgress();
     renderHubTabs();
     renderAssignmentHistory();
+    renderAssignmentTrackFilters();
     renderAssignmentsDue();
   </script>
 
