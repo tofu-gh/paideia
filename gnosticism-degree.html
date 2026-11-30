@@ -48,7 +48,7 @@
           <p class="font-mono-code text-xs uppercase tracking-wider text-[#a3aed9] font-medium mb-3">Paideia Track · 12 Parts</p>
           <h1 class="font-serif-display text-4xl sm:text-6xl font-normal text-zinc-100 tracking-tight leading-none mb-4">Gnosticism</h1>
           <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-            Modeled on <em>Philosophy for Independent Scholars</em> and <em>The Open Grimoire</em>—combining Open Yale biblical courses, scholar podcasts, Nag Hammadi &amp; patristic texts, and three sacred languages (Koine Greek, Sahidic Coptic, and Classical Syriac).
+            Modeled on <em>Philosophy for Independent Scholars</em> and <em>The Open Grimoire</em>—combining Open Yale biblical courses, scholar podcasts, and Nag Hammadi and patristic texts in translation.
           </p>
         </div>
         <div class="lg:col-span-4 bg-[#16181c] border border-zinc-800 rounded-xl p-5 shadow-sm">
@@ -146,7 +146,7 @@
           <strong>Gnosticism</strong> is a deliverable-gated study track preparing you for <a href="https://www.johannite.org/vocations/" target="_blank" rel="noopener noreferrer" class="text-[#a3aed9] underline">St. Raphael the Archangel Theological Seminary</a> and peer-reviewed religious studies publication, using the <a href="https://www.svots.edu/sites/default/files/sblhsrevised2_09.pdf" target="_blank" rel="noopener noreferrer" class="text-[#a3aed9] underline">SBL Handbook of Style</a>.
         </p>
         <p>
-          It follows the 11-module architecture of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#a3aed9] underline">Philosophy for Independent Scholars</a> and <a href="https://annagibson645-prog.github.io/religious-studies-for-brian/" target="_blank" rel="noopener noreferrer" class="text-[#a3aed9] underline">Religious Traditions for Independent Scholars</a>—integrating Open Yale Courses, scholar podcasts (SHWEP, Philip Harland), your Google Drive Library, and a four-stage language sequence (French → Koine Greek → Sahidic Coptic → Classical Syriac).
+          It draws on the curricula of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#a3aed9] underline">Philosophy for Independent Scholars</a> and <a href="https://annagibson645-prog.github.io/religious-studies-for-brian/" target="_blank" rel="noopener noreferrer" class="text-[#a3aed9] underline">Religious Traditions for Independent Scholars</a>—integrating Open Yale Courses, scholar podcasts (SHWEP, Philip Harland) and your Google Drive library.
         </p>
         <p>
           All progress is saved locally in your own browser via <code>localStorage</code>.
@@ -162,6 +162,8 @@
     </div>
   </footer>
 
+  <script src="./track-courses.js"></script>
+  <script src="./reading-plan.js"></script>
   <script>
     const MODULES = [
       {
@@ -237,7 +239,7 @@
         description: 'Read Irenaeus and Hippolytus critically to separate heresiological rhetoric from underlying Gnostic myth and ritual.',
         deliverable: '3,500-word Polemical-Rhetorical Analysis Essay (shared with Part VII)',
         resources: [
-          { id: 'g04-1', title: 'SHWEP: Secret History of Western Esotericism Podcast', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Chronological episodes on Gnosticism and patristic polemics' },
+          { id: 'g04-1', title: 'SHWEP: Secret History of Western Esotericism Podcast', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Selected episodes on Gnosticism and second-century Christian debates' },
           { id: 'g04-2', title: 'Refutation of All Heresies', creator: 'Hippolytus of Rome (trans. M. David Litwa)', type: 'drive', url: 'https://drive.google.com/file/d/1oMyNSpkdN0bgeiCuuqvjBULbDG8n1-Iz/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' },
           { id: 'g04-3', title: 'Against Heresies (Books I–II)', creator: 'Irenaeus of Lyons (trans. Dominic J. Unger)', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (ACW 55/64)' }
         ]
@@ -269,44 +271,10 @@
         ]
       },
       {
-        id: 'IX',
-        title: 'Sacred Language I: Koine Greek',
-        subtitle: 'New Testament & Septuagint Philology',
-        description: 'Master Koine Greek grammar and intermediate syntax to translate and parse Johannine texts directly from critical editions.',
-        deliverable: '3,000-word Annotated Greek Translation & Parsing of John 1:1–18 & 1 John 1–3',
-        resources: [
-          { id: 'g09-3', title: 'Daily Dose of Greek', creator: 'Dr. Rob Plummer', type: 'video', url: 'https://dailydoseofscripture.com/languages/greek/', note: 'Free daily 2-minute Greek syntax & reading videos' },
-          { id: 'g09-4', title: 'Perseus Digital Library & LSJ Lexicon', creator: 'Tufts University', type: 'archive', url: 'https://www.perseus.tufts.edu/hopper/', note: 'Free Greek texts, morphological parsing, and lexica' },
-          { id: 'g10g-1', title: 'Basics of Biblical Greek / Reading Koine Greek & Wallace', creator: 'Mounce or Decker; Daniel B. Wallace', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire grammar + NA28/SBLGNT' }
-        ]
-      },
-      {
-        id: 'X',
-        title: 'Sacred Language II: Sahidic Coptic',
-        subtitle: 'Nag Hammadi Primary Language',
-        description: 'Learn Sahidic Coptic grammar to transcribe, parse, and translate the Gospel of Thomas and Nag Hammadi tractates directly.',
-        deliverable: '3,500-word Direct Coptic Transcription, Parsing & Translation of Gospel of Thomas 1–25+',
-        resources: [
-          { id: 'g09-5', title: 'Coptic Dictionary Online & Coptic SCRIPTORIUM', creator: 'Georgetown / Humboldt', type: 'archive', url: 'https://coptic-dictionary.org/', note: 'Crum dictionary & Sahidic Gospel of Thomas corpus' },
-          { id: 'g11c-1', title: 'Introduction to Sahidic Coptic & A Coptic Grammar', creator: 'Thomas O. Lambdin; Bentley Layton', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire Lambdin & Layton' }
-        ]
-      },
-      {
-        id: 'XI',
-        title: 'Sacred Language III: Classical Syriac',
-        subtitle: 'Eastern Christian & Thomasine Syriac',
-        description: 'Read Classical Syriac to work directly with the Odes of Solomon and the Hymn of the Pearl in the Acts of Thomas.',
-        deliverable: '2,500-word Syriac Commentary & Translation of Odes 11 & 19 + Hymn of the Pearl 1–40',
-        resources: [
-          { id: 'g09-6', title: 'Comprehensive Aramaic Lexicon (CAL)', creator: 'HUC / Syriaca.org', type: 'archive', url: 'https://syriaca.org/cbss/DV6ZMDAF', note: 'Free Syriac lexicon paired with Thackston/Coakley & Payne Smith' },
-          { id: 'g12s-1', title: "Introduction to Syriac / Robinson's Paradigms & Payne Smith", creator: 'Thackston or Coakley; Jessie Payne Smith', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire Syriac grammar & Compendious Syriac Dictionary' }
-        ]
-      },
-      {
         id: 'XII',
         title: 'Capstone: Peer-Review-Ready Journal Manuscript',
         subtitle: 'Original Primary-Source Scholarship',
-        description: 'Produce a publication-grade religious studies article integrating primary Greek, Coptic, or Syriac texts with modern historiography.',
+        description: 'Produce a publication-grade religious studies article integrating primary texts in translation with modern historiography.',
         deliverable: '5,000-word Peer-Review-Ready Religious Studies Article Draft (35+ SBL citations)',
         resources: [
           { id: 'g10-1', title: 'SBL Style & ORCID Submission Checklist', creator: 'ORCID & SBL', type: 'archive', url: 'https://orcid.org/', note: 'Final manuscript formatting and journal submission prep' }
@@ -473,10 +441,16 @@
 
     function renderMyPath() {
       const listEl = document.getElementById('mypath-list');
-      const all = getAllResources();
+      const current = PaideiaReading.currentReadings(MODULES, state.completed);
+      const active = MODULES.find(module => module.resources.some(resource => !PaideiaReading.isDone(state.completed, resource.id)));
+      const lesson = active && PaideiaReading.currentLesson(active, state.completed);
+      if (lesson?.portion) current.push({ ...lesson, modId: active.id });
+      const currentIds = new Set(current.map(item => item.id));
+      const upcoming = PaideiaReading.pathItems(MODULES).filter(item => !currentIds.has(item.id));
+      const all = [...current, ...upcoming];
       const filtered = all.filter(r => {
-        if (state.mpFilter === 'completed') return !!state.completed[r.id];
-        if (state.mpFilter === 'remaining') return !state.completed[r.id];
+        if (state.mpFilter === 'completed') return PaideiaReading.isDone(state.completed, r.id);
+        if (state.mpFilter === 'remaining') return !PaideiaReading.isDone(state.completed, r.id);
         if (state.mpFilter === 'drive') return r.type === 'drive';
         return true;
       });
@@ -487,7 +461,7 @@
       }
 
       listEl.innerHTML = filtered.map(r => {
-        const checked = !!state.completed[r.id];
+        const checked = PaideiaReading.isDone(state.completed, r.id);
         const badge = typeBadge(r.type);
         return `
           <div class="px-4 py-3.5 flex items-start justify-between gap-4">
@@ -496,10 +470,11 @@
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono-code text-xs text-zinc-500">Part ${r.modId}</span>
-                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#a3aed9]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>
+                  ${currentIds.has(r.id) ? '<span class="text-xs font-medium text-zinc-200">This week</span>' : ''}
+                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#a3aed9]'} underline decoration-zinc-600 underline-offset-2">${r.portion || r.title}</a>
                   <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
                 </div>
-                <p class="text-xs text-zinc-500 mt-0.5">${r.creator}</p>
+                <p class="text-xs text-zinc-500 mt-0.5">${r.portion ? `${r.title} &middot; ${r.week ? `Week ${r.week} &middot; ` : ''}${r.sequence}` : r.creator}</p>
               </div>
             </label>
           </div>
@@ -602,11 +577,7 @@
     document.addEventListener('change', e => {
       if (e.target.matches('input[type="checkbox"][data-res-id]')) {
         const id = e.target.dataset.resId;
-        if (e.target.checked) {
-          state.completed[id] = true;
-        } else {
-          delete state.completed[id];
-        }
+        PaideiaReading.setDone(state.completed, id, e.target.checked);
         saveState();
         updateProgressUI();
         renderCurriculum();

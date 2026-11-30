@@ -88,7 +88,7 @@
             <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#1c2030] text-[#a3aed9] border border-[#303752] mb-4">12 Parts</span>
             <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Gnosticism</h2>
             <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-              Open Yale biblical courses, ESOTERICA, SHWEP, Nag Hammadi, patristic heresiology, Plotinus, and three sacred languages (Koine Greek, Sahidic Coptic, Classical Syriac).
+              Open Yale biblical courses, ESOTERICA, SHWEP, Nag Hammadi, patristic heresiology, and Plotinus.
             </p>
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
@@ -359,7 +359,7 @@
               <h3 class="font-serif-display text-lg font-semibold text-zinc-100">Reviewer #2 Prompt — Language &amp; Sight Translation</h3>
               <button type="button" data-copy-target="prompt-lang" class="copy-prompt-btn px-2.5 py-1 rounded-md bg-zinc-200 text-zinc-950 text-xs font-semibold hover:bg-white transition-colors">Copy Prompt</button>
             </div>
-            <pre id="prompt-lang" class="text-xs font-mono-code text-zinc-300 bg-[#0e0f11] border border-zinc-800 rounded-lg p-3.5 whitespace-pre-wrap leading-relaxed">Act as a strict philology examiner for [French / Koine Greek / Sahidic Coptic / Classical Syriac]. Check my translation and grammatical parsing line by line against the original text. Flag every tense, case, mood, or syntax error without rewriting the passage for me first. Give a Pass/Revise verdict and 3 targeted grammar drills for my mistakes.</pre>
+            <pre id="prompt-lang" class="text-xs font-mono-code text-zinc-300 bg-[#0e0f11] border border-zinc-800 rounded-lg p-3.5 whitespace-pre-wrap leading-relaxed">Act as a strict philology examiner for French. Check my translation and grammatical parsing line by line against the original text. Flag every tense, case, mood, or syntax error without rewriting the passage for me first. Give a Pass/Revise verdict and 3 targeted grammar drills for my mistakes.</pre>
           </div>
         </div>
       </section>
@@ -406,12 +406,15 @@
     </div>
   </div>
 
+  <script src="./literature-courses.js"></script>
+  <script src="./track-courses.js"></script>
+  <script src="./reading-plan.js"></script>
   <script>
     const TRACKS = [
-      { key: 'open_lit_degree_v1', total: 66, pctId: 'lit-pct', barId: 'lit-bar', countId: 'lit-count' },
-      { key: 'open_gnosticism_degree_v1', total: 40, pctId: 'gno-pct', barId: 'gno-bar', countId: 'gno-count' },
-      { key: 'open_philosophy_degree_v1', total: 30, pctId: 'phi-pct', barId: 'phi-bar', countId: 'phi-count' },
-      { key: 'open_french_degree_v1', total: 16, pctId: 'fre-pct', barId: 'fre-bar', countId: 'fre-count' }
+      { key: 'open_lit_degree_v1', pctId: 'lit-pct', barId: 'lit-bar', countId: 'lit-count' },
+      { key: 'open_gnosticism_degree_v1', pctId: 'gno-pct', barId: 'gno-bar', countId: 'gno-count' },
+      { key: 'open_philosophy_degree_v1', pctId: 'phi-pct', barId: 'phi-bar', countId: 'phi-count' },
+      { key: 'open_french_degree_v1', pctId: 'fre-pct', barId: 'fre-bar', countId: 'fre-count' }
     ];
 
     const ASSIGNMENT_GROUPS = [
@@ -451,34 +454,31 @@
       },
       {
         id: 'part2',
-        title: 'Part II · Mastery Gate II — Nag Hammadi, Epic, Koine Greek & Academic French',
+        title: 'Part II · Mastery Gate II — Nag Hammadi, Epic & Academic French',
         items: [
           { id: 'a-y2-1', unit: 'Section II.1', track: 'Gnosticism', title: '4,000-word Intertextual Exegesis Paper (15+ scholarly citations)', readings: 'John, 1–3 John, Revelation; Meyer\'s Nag Hammadi Scriptures (8 core tractates)', words: 4000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
           { id: 'a-y2-2', unit: 'Section II.2', track: 'Literature', title: '3,500-word Typological & Myth-Critical Study', readings: 'The Iliad + Willcock Companion; Frankenstein (1831); Frye (Anatomy, Great Code)', words: 3500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-y2-3', unit: 'Section II.3', track: 'Gnosticism', title: '3,000-word Annotated Greek Translation & Parsing of John 1:1–18 & 1 John 1–3', readings: 'Mounce/Decker, Wallace, NA28/SBLGNT, Perseus & LSJ', words: 3000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
           { id: 'a-y2-4', unit: 'Section II.4', track: 'French', title: '2,400-word Francophone Journal Précis Dossier (3 × 800w critiques)', readings: '3 scholarly articles on Érudit & Persée (no machine translation)', words: 2400, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
           { id: 'a-y2-5', unit: 'Section II.5', track: 'Gnosticism', title: 'Two 1,000-word Dossiers (Theodicy/Isaiah + Pauline Anthropology)', readings: 'Exodus, Job, Isaiah; Pauline Epistles', words: 2000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
         ]
       },
       {
         id: 'part3',
-        title: 'Part III · Mastery Gate III — Heresiology, Modernism, Sahidic Coptic & Gallica',
+        title: 'Part III · Mastery Gate III — Heresiology, Modernism & Gallica',
         items: [
           { id: 'a-y3-1', unit: 'Section III.1', track: 'Gnosticism', title: '3,500-word Polemical-Rhetorical Analysis Essay', readings: 'Irenaeus (I–II), Hippolytus, Pistis Sophia, Plotinus, Corpus Hermeticum, Odes', words: 3500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
           { id: 'a-y3-2', unit: 'Section III.2', track: 'Literature', title: '4,500-word Comparative Modernist Poetics Paper', readings: 'Dostoevsky, Conrad, Achebe, Kafka, Mrs. Dalloway, The Sound and the Fury', words: 4500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
           { id: 'a-y3-3', unit: 'Section III.3', track: 'Literature', title: '3,500-word Epistemological & Intertextual Essay', readings: 'One Hundred Years of Solitude, Ficciones', words: 3500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-y3-4', unit: 'Section III.4', track: 'Gnosticism', title: '3,500-word Direct Coptic Transcription, Parsing & Translation of Gospel of Thomas 1–25+', readings: 'Lambdin, Layton, Coptic Dictionary Online', words: 3500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
           { id: 'a-y3-5', unit: 'Section III.5', track: 'French', title: '3,500-word Archival Historiography Essay (with ARK permalinks)', readings: 'Gallica (BnF): Doinel, Fabré-Palaprat, Bricaud, Guénon', words: 3500, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
           { id: 'a-y3-6', unit: 'Section III.6', track: 'Gnosticism', title: '1,000w Apocalyptic Note + two 750w Canonical Synthesis Notes (2,500 words)', readings: 'Ezekiel, Daniel, Revelation; OT Histories & Remaining Prophets', words: 2500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
         ]
       },
       {
         id: 'part4',
-        title: 'Part IV · Mastery Gate IV — Capstones, Classical Syriac & BCNH',
+        title: 'Part IV · Mastery Gate IV — Capstones & BCNH',
         items: [
           { id: 'a-y4-1', unit: 'Section IV.1', track: 'Gnosticism', title: '5,000-word Peer-Review-Ready Journal Article Draft (35+ citations)', readings: 'Jonas, Rudolph, Pagels, Pearson, DeConick, Williams, King, Brakke', words: 5000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
           { id: 'a-y4-2', unit: 'Section IV.2', track: 'Literature', title: '5,000-word Peer-Review-Ready Comparative Humanities Manuscript', readings: 'Chrétien, Wolfram, Dante Paradiso, Milton Paradise Lost, Blake', words: 5000, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-y4-3', unit: 'Section IV.3', track: 'Gnosticism', title: '2,500-word Syriac Commentary & Translation of Odes 11 & 19 + Hymn of the Pearl 1–40', readings: 'Thackston/Coakley, Payne Smith, CAL', words: 2500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
           { id: 'a-y4-4', unit: 'Section IV.4', track: 'French', title: '3,100-word BCNH Critical Commentary Comparison', readings: 'Université Laval BCNH Textes 5, 21, 32', words: 3100, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
           { id: 'a-y4-5', unit: 'Section IV.5', track: 'Gnosticism', title: 'Two 750-word Synthesis Notes (1,500 words — Complete Bible Sweep)', readings: 'Psalms, Eccl, Song of Solomon, General NT; Deuterocanonicals & 1 Enoch', words: 1500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
         ]
@@ -522,20 +522,23 @@
 
     function syncHubProgress() {
       TRACKS.forEach(t => {
+        const track = TRACK_CATALOG.find(item => item.storageKey === t.key);
+        const resources = track.modules.flatMap(module => module.resources);
         let done = 0;
         try {
           const raw = localStorage.getItem(t.key);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.completed && typeof parsed.completed === 'object') {
-              done = Object.keys(parsed.completed).length;
+              done = resources.filter(resource => parsed.completed[resource.id]).length;
             }
           }
         } catch (e) {}
-        const pct = t.total ? Math.min(100, Math.round((done / t.total) * 100)) : 0;
+        const total = resources.length;
+        const pct = total ? Math.round(done / total * 100) : 0;
         document.getElementById(t.pctId).textContent = `${pct}%`;
         document.getElementById(t.barId).style.width = `${pct}%`;
-        document.getElementById(t.countId).textContent = `${done} of ${t.total} resources completed`;
+        document.getElementById(t.countId).textContent = `${done} of ${total} resources completed`;
       });
     }
 
@@ -659,7 +662,7 @@
         resources: [
           { id: 'r00-1', title: '21L.000J: Writing About Literature', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/', note: 'Text-only syllabus, readings & written assignments (no video lectures)' },
           { id: 'r00-7', title: 'ENGL 300 Lecture 1: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300/lecture-1', note: 'Filmed Yale lecture on what literature is and how to read critically' },
-          { id: 'r00-8', title: 'CrashCourse Literature: How and Why We Read', creator: 'CrashCourse (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=MSYw502dJNY&list=PL8dPuuaLjXtOeEc9ME62zTfqc0h6Pe8vb', note: 'Short video introduction to close reading and literary analysis' },
+          { id: 'r00-8', title: 'Crash Course Literature (45 videos)', creator: 'CrashCourse (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=MSYw502dJNY&list=PL8dPuuaLjXtOeEc9ME62zTfqc0h6Pe8vb', note: 'Four seasons, starting with How and Why We Read' },
           { id: 'r00-2', title: 'Free Online English Literature & Creative Writing Courses', creator: 'The Open University (OpenLearn)', type: 'mooc', url: 'https://www.open.edu/openlearn/education-development/university-ready/free-online-english-literature-creative-writing-courses', note: 'Critical reading & creative writing refresher modules' },
           { id: 'r00-3', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'drive', url: 'https://drive.google.com/file/d/1NNDPwIoO0B3HDmq8fP7UrAhi8GI0kHu9/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
           { id: 'r00-4', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'drive', url: 'https://drive.google.com/file/d/1MKaC9YQr2NdmkNiD5wbGXJQQq5RJRHdC/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
@@ -690,10 +693,9 @@
         description: 'Trace foundational epic poetry and Attic tragedy—from Gilgamesh and Homer to Sophocles, Euripides, and Northrop Frye\'s myth criticism.',
         deliverable: '3,000-word Typological & Tragic Structure Study',
         resources: [
-          { id: 'r02-1', title: 'Ancient Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/ancient-masterpieces-world-literature', note: 'Free audit: Gilgamesh, Homer, and ancient drama' },
+          { id: 'r02-1', title: 'Ancient Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/ancient-masterpieces-world-literature', note: 'Free audit: Gilgamesh, Homer, and world epics' },
           { id: 'r02-7', title: '21L.422: Tragedy (Sophocles, Euripides, Nietzsche, Ibsen)', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-422-tragedy-fall-2002/pages/readings/', note: 'Full reading sequence: Antigone, Oedipus Rex, Hippolytus, Birth of Tragedy' },
           { id: 'r02-2', title: 'Literature and History Podcast (Ancient Sequence)', creator: 'Doug Metzger', type: 'podcast', url: 'https://literatureandhistory.com/', note: 'Chronological scholarly audio history with full transcripts' },
-          { id: 'r02-3', title: 'Literature and History Video Lectures', creator: 'Literature and History (YouTube)', type: 'video', url: 'https://www.youtube.com/channel/UCCOniNzU268NUhPmeLDS2-Q/videos', note: 'Companion video episodes on ancient & classical texts' },
           { id: 'r02-4', title: 'The Iliad (trans. Richmond Lattimore)', creator: 'Homer', type: 'drive', url: 'https://drive.google.com/file/d/1klsfbQ1frT8Ke4toB4od6QpPjF1zKkTE/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
           { id: 'r02-5', title: 'A Companion to the Iliad', creator: 'Malcolm M. Willcock', type: 'drive', url: 'https://drive.google.com/file/d/1c-_ICV99TuKupcZRUSusvrTjqYj4m3vl/view?usp=drivesdk', note: 'Currently in [Duplicates to Delete] — move to Literary Criticism' },
           { id: 'r02-6', title: 'Anatomy of Criticism & The Great Code', creator: 'Northrop Frye', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Princeton / Harcourt)' }
@@ -720,9 +722,12 @@
         deliverable: '2,500-word Dramaturgical & Close-Reading Essay on 2–3 Plays',
         resources: [
           { id: 'r04s-1', title: 'Approaching Shakespeare (32 Lectures)', creator: 'University of Oxford (Prof. Emma Smith)', type: 'podcast', url: 'https://podcasts.ox.ac.uk/series/approaching-shakespeare', note: 'Free Oxford audio lecture series covering 32 plays' },
+          { id: 'r04s-6', title: 'Shakespeare?s Life and Work', creator: 'HarvardX', type: 'mooc', url: 'https://www.edx.org/learn/shakespeare/harvard-university-shakespeare-s-life-and-work', note: 'HarvardX Shakespeare XSeries' },
+          { id: 'r04s-7', title: 'Shakespeare?s The Merchant of Venice: Shylock', creator: 'HarvardX', type: 'mooc', url: 'https://www.edx.org/learn/shakespeare/harvard-university-shakespeare-s-the-merchant-of-venice-shylock', note: 'HarvardX Shakespeare XSeries' },
           { id: 'r04s-2', title: "Shakespeare's Hamlet: The Ghost", creator: 'HarvardX (Prof. Stephen Greenblatt)', type: 'mooc', url: 'https://pll.harvard.edu/course/shakespeares-hamlet-ghost', note: 'Free audit: Renaissance conceptions of the afterlife, mourning, and theatre' },
           { id: 'r04s-3', title: "Shakespeare's Othello: The Moor", creator: 'HarvardX (Prof. Stephen Greenblatt)', type: 'mooc', url: 'https://pll.harvard.edu/course/shakespeares-othello-moor', note: 'Free audit: storytelling, power, and performance in Venice & London' },
-          { id: 'r04s-4', title: '21L.009: Shakespeare & 21L.703: English Renaissance Drama', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-009-shakespeare-spring-2004/', note: 'Essay prompts, exam questions, and Renaissance theater context' }
+          { id: 'r04s-5', title: '21L.703: English Renaissance Drama', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/', note: 'Seminar calendar and readings' },
+          { id: 'r04s-4', title: '21L.009: Shakespeare', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-009-shakespeare-spring-2004/', note: 'Essay prompts, exam questions, and Renaissance theater context' }
         ]
       },
       {
@@ -732,8 +737,8 @@
         description: 'Examine the twin pillars of seventeenth-century literature: Cervantes\'s meta-fictional invention of the modern novel and Milton\'s revolutionary theological epic.',
         deliverable: '3,000-word Essay on Narrative Self-Invention or Miltonic Poetics',
         resources: [
-          { id: 'r05e-1', title: 'SPAN 300: Cervantes’ Don Quixote', creator: 'Open Yale Courses (Prof. Roberto González Echevarría)', type: 'video', url: 'https://oyc.yale.edu/spanish-and-portuguese/span-300/lecture-2', note: 'Full Yale video/transcript course on realism, irony, and the first modern novel' },
-          { id: 'r05e-2', title: 'ENGL 220: Milton', creator: 'Open Yale Courses (Prof. John Rogers)', type: 'video', url: 'https://oyc.yale.edu/english/engl-220/lecture-1', note: 'Full Yale video course on Paradise Lost, Samson Agonistes, and early poems' },
+          { id: 'r05e-1', title: 'SPAN 300: Cervantes’ Don Quixote', creator: 'Open Yale Courses (Prof. Roberto González Echevarría)', type: 'video', url: 'https://oyc.yale.edu/spanish-and-portuguese/span-300', note: 'Full Yale video/transcript course on realism, irony, and the first modern novel' },
+          { id: 'r05e-2', title: 'ENGL 220: Milton', creator: 'Open Yale Courses (Prof. John Rogers)', type: 'video', url: 'https://oyc.yale.edu/english/engl-220', note: 'Full Yale video course on Paradise Lost, Samson Agonistes, and early poems' },
           { id: 'r05e-3', title: 'Paradise Lost', creator: 'John Milton', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (ed. Barbara K. Lewalski or Alastair Fowler)' }
         ]
       },
@@ -776,6 +781,7 @@
         resources: [
           { id: 'r06-1', title: 'AMST 246: Hemingway, Fitzgerald, Faulkner', creator: 'Open Yale Courses (Prof. Wai Chee Dimock)', type: 'video', url: 'https://oyc.yale.edu/american-studies/amst-246', note: 'Includes full Yale lectures on Faulkner and The Sound and the Fury' },
           { id: 'r06-2', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Modernism, Flaubert, Baudelaire, Nietzsche, and cultural crisis' },
+          { id: 'r06-10', title: 'The Modern and the Postmodern (Part 2)', creator: 'Wesleyan University', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-2', note: 'Continuation of Part 1' },
           { id: 'r06-3', title: 'Crime and Punishment', creator: 'Fyodor Dostoevsky', type: 'drive', url: 'https://drive.google.com/file/d/1lbC9iUnhtoKmB3r68nDDsH-PGoTI_FJ6/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
           { id: 'r06-4', title: 'Heart of Darkness', creator: 'Joseph Conrad', type: 'drive', url: 'https://drive.google.com/file/d/1WZJ44lDRLcWeb5QiytBDG5hOuWCZrTAa/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
           { id: 'r06-5', title: 'Things Fall Apart', creator: 'Chinua Achebe', type: 'drive', url: 'https://drive.google.com/file/d/1nlSWKjItoErn4Oru402644n1_Va6yuFi/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
@@ -809,6 +815,8 @@
           { id: 'r08-3', title: 'One Hundred Years of Solitude', creator: 'Gabriel García Márquez', type: 'drive', url: 'https://drive.google.com/file/d/1iyryn_zEQ4MUgXfIDwTvyzyrpdLvInm3/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
           { id: 'r08-4', title: 'Ficciones', creator: 'Jorge Luis Borges', type: 'drive', url: 'https://drive.google.com/file/d/1s_gCt17rJhellnzU4cPiJGWtcOLgwlMp/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
           { id: 'r08-5', title: 'VALIS', creator: 'Philip K. Dick', type: 'drive', url: 'https://drive.google.com/file/d/17TfmffG8XMlo7fJg-WuhEdOZnvX6Sg5O/view?usp=drivesdk', note: 'Library / Fiction / Science Fiction' },
+          { id: 'r08-7', title: 'The Divine Invasion', creator: 'Philip K. Dick', type: 'book', url: 'https://www.loa.org/books/305-valis-amp-later-novels/', note: 'VALIS trilogy, book 2' },
+          { id: 'r08-8', title: 'The Transmigration of Timothy Archer', creator: 'Philip K. Dick', type: 'book', url: 'https://www.loa.org/books/305-valis-amp-later-novels/', note: 'VALIS trilogy, book 3' },
           { id: 'r08-6', title: 'Myth and Archive, Borges and the Kabbalah & High Weirdness', creator: 'Echevarría, Alazraki & Erik Davis', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
         ]
       },
@@ -819,7 +827,7 @@
         description: 'Broaden your global range with Harvard\'s full World Literature survey, ethical criticism, and applied fiction drafting in NEO.',
         deliverable: 'Iterative original fiction chapters tested against Lodge, Le Guin, and Wood',
         resources: [
-          { id: 'r09-1', title: 'Masterpieces of World Literature (Full 12-Week Course)', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/masterpieces-of-world-literature', note: 'Gilgamesh, Odyssey, 1001 Nights, Candide, Pamuk' },
+          { id: 'r09-1', title: 'Masterpieces of World Literature (Full Course)', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/masterpieces-of-world-literature', note: 'Gilgamesh, Odyssey, 1001 Nights, Candide, Pamuk' },
           { id: 'r09-2', title: '21L.450: Literature and Ethical Values', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-450-literature-and-ethical-values-fall-2002/', note: 'Ethics and narrative judgment across periods' }
         ]
       },
@@ -908,7 +916,7 @@
         description: 'Read Irenaeus and Hippolytus critically to separate heresiological rhetoric from underlying Gnostic myth and ritual.',
         deliverable: '3,500-word Polemical-Rhetorical Analysis Essay (shared with Part VII)',
         resources: [
-          { id: 'g04-1', title: 'SHWEP: Secret History of Western Esotericism Podcast', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Chronological episodes on Gnosticism and patristic polemics' },
+          { id: 'g04-1', title: 'SHWEP: Secret History of Western Esotericism Podcast', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Selected episodes on Gnosticism and second-century Christian debates' },
           { id: 'g04-2', title: 'Refutation of All Heresies', creator: 'Hippolytus of Rome (trans. M. David Litwa)', type: 'drive', url: 'https://drive.google.com/file/d/1oMyNSpkdN0bgeiCuuqvjBULbDG8n1-Iz/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' },
           { id: 'g04-3', title: 'Against Heresies (Books I–II)', creator: 'Irenaeus of Lyons (trans. Dominic J. Unger)', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (ACW 55/64)' }
         ]
@@ -940,44 +948,10 @@
         ]
       },
       {
-        id: 'IX',
-        title: 'Sacred Language I: Koine Greek',
-        subtitle: 'New Testament & Septuagint Philology',
-        description: 'Master Koine Greek grammar and intermediate syntax to translate and parse Johannine texts directly from critical editions.',
-        deliverable: '3,000-word Annotated Greek Translation & Parsing of John 1:1–18 & 1 John 1–3',
-        resources: [
-          { id: 'g09-3', title: 'Daily Dose of Greek', creator: 'Dr. Rob Plummer', type: 'video', url: 'https://dailydoseofscripture.com/languages/greek/', note: 'Free daily 2-minute Greek syntax & reading videos' },
-          { id: 'g09-4', title: 'Perseus Digital Library & LSJ Lexicon', creator: 'Tufts University', type: 'archive', url: 'https://www.perseus.tufts.edu/hopper/', note: 'Free Greek texts, morphological parsing, and lexica' },
-          { id: 'g10g-1', title: 'Basics of Biblical Greek / Reading Koine Greek & Wallace', creator: 'Mounce or Decker; Daniel B. Wallace', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire grammar + NA28/SBLGNT' }
-        ]
-      },
-      {
-        id: 'X',
-        title: 'Sacred Language II: Sahidic Coptic',
-        subtitle: 'Nag Hammadi Primary Language',
-        description: 'Learn Sahidic Coptic grammar to transcribe, parse, and translate the Gospel of Thomas and Nag Hammadi tractates directly.',
-        deliverable: '3,500-word Direct Coptic Transcription, Parsing & Translation of Gospel of Thomas 1–25+',
-        resources: [
-          { id: 'g09-5', title: 'Coptic Dictionary Online & Coptic SCRIPTORIUM', creator: 'Georgetown / Humboldt', type: 'archive', url: 'https://coptic-dictionary.org/', note: 'Crum dictionary & Sahidic Gospel of Thomas corpus' },
-          { id: 'g11c-1', title: 'Introduction to Sahidic Coptic & A Coptic Grammar', creator: 'Thomas O. Lambdin; Bentley Layton', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire Lambdin & Layton' }
-        ]
-      },
-      {
-        id: 'XI',
-        title: 'Sacred Language III: Classical Syriac',
-        subtitle: 'Eastern Christian & Thomasine Syriac',
-        description: 'Read Classical Syriac to work directly with the Odes of Solomon and the Hymn of the Pearl in the Acts of Thomas.',
-        deliverable: '2,500-word Syriac Commentary & Translation of Odes 11 & 19 + Hymn of the Pearl 1–40',
-        resources: [
-          { id: 'g09-6', title: 'Comprehensive Aramaic Lexicon (CAL)', creator: 'HUC / Syriaca.org', type: 'archive', url: 'https://syriaca.org/cbss/DV6ZMDAF', note: 'Free Syriac lexicon paired with Thackston/Coakley & Payne Smith' },
-          { id: 'g12s-1', title: "Introduction to Syriac / Robinson's Paradigms & Payne Smith", creator: 'Thackston or Coakley; Jessie Payne Smith', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire Syriac grammar & Compendious Syriac Dictionary' }
-        ]
-      },
-      {
         id: 'XII',
         title: 'Capstone: Peer-Review-Ready Journal Manuscript',
         subtitle: 'Original Primary-Source Scholarship',
-        description: 'Produce a publication-grade religious studies article integrating primary Greek, Coptic, or Syriac texts with modern historiography.',
+        description: 'Produce a publication-grade religious studies article integrating primary texts in translation with modern historiography.',
         deliverable: '5,000-word Peer-Review-Ready Religious Studies Article Draft (35+ SBL citations)',
         resources: [
           { id: 'g10-1', title: 'SBL Style & ORCID Submission Checklist', creator: 'ORCID & SBL', type: 'archive', url: 'https://orcid.org/', note: 'Final manuscript formatting and journal submission prep' }
@@ -993,9 +967,10 @@
         deliverable: '600-word synthesis note mapping Ancient, Modern, and Continental traditions in your Zettelkasten',
         resources: [
           { id: 'p00-1', title: 'Philosophy — Start Here', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official 11-section syllabus & 112-resource portal' },
+          { id: "p00-b1", title: "What Does It All Mean?", creator: "Thomas Nagel", type: "book", url: "https://gretchen.law.nyu.edu/fac-books-edited-works/526/", note: "Selected reading assignments in My Path" },
           { id: 'p00-4', title: '24.00: Problems of Philosophy', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/', note: 'Lecture notes & handouts on epistemology, ethics, metaphysics, and logic' },
-          { id: 'p00-2', title: 'Philosophize This! (Chronological Tour)', creator: 'Stephen West', type: 'podcast', url: 'https://podcasts.apple.com/us/podcast/philosophize-this/id659155419', note: 'Accessible chronological tour from Presocratics to Poststructuralism' },
-          { id: 'p00-3', title: 'History of Philosophy Without Any Gaps', creator: 'Prof. Peter Adamson (LMU / KCL)', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Comprehensive university-level audio history of philosophy' }
+          { id: 'p00-2', title: 'Philosophize This! (Foundations Episodes 1–20)', creator: 'Stephen West', type: 'podcast', url: 'https://podcasts.apple.com/us/podcast/philosophize-this/id659155419', note: 'Accessible chronological tour from Presocratics to Poststructuralism' },
+          { id: 'p00-3', title: 'History of Philosophy Without Any Gaps: Orientation', creator: 'Prof. Peter Adamson (LMU / KCL)', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Comprehensive university-level audio history of philosophy' }
         ]
       },
       {
@@ -1005,6 +980,8 @@
         description: 'The Presocratics, Socrates, Plato, Aristotle, the Hellenistic schools (Stoicism, Epicureanism, Skepticism), and Neoplatonism.',
         deliverable: '1,500-word essay comparing Platonic/Neoplatonic ontology or Stoic ethics with early Christian thought',
         resources: [
+          { id: "p01-b1", title: "Apology, Crito, and Phaedo", creator: "Plato", type: "book", url: "https://www.gutenberg.org/ebooks/13726", note: "Selected reading assignments in My Path" },
+          { id: "p01-b2", title: "Nicomachean Ethics", creator: "Aristotle", type: "book", url: "https://www.gutenberg.org/ebooks/8438", note: "Selected reading assignments in My Path" },
           { id: 'p01-3', title: '24.01: Classics of Western Philosophy', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/syllabus/', note: 'Plato, Aristotle, Descartes, Cavendish, Hume, and Kant' },
           { id: 'p01-4', title: 'SHWEP Episode 111: Introducing Plotinus', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/the-philosopher-of-our-time-introducing-plotinus/', note: 'Bridge from Plato to Late Antique Neoplatonism and Gnosticism' },
           { id: 'p01-1', title: 'History of Philosophy Without Any Gaps: Classical & Hellenistic', creator: 'Prof. Peter Adamson', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Episodes covering Presocratics, Plato, Aristotle, and Stoicism' },
@@ -1018,6 +995,8 @@
         description: 'Christian, Islamic, and Jewish philosophy from Augustine, Avicenna, and Maimonides to Aquinas and Duns Scotus.',
         deliverable: '1,500-word comparative note on medieval metaphysics, negative theology, or universals',
         resources: [
+          { id: "p02-b1", title: "Enneads", creator: "Plotinus", type: "book", url: "https://classics.mit.edu/Plotinus/enneads.html", note: "Selected reading assignments in My Path" },
+          { id: "p02-b2", title: "Confessions", creator: "Augustine of Hippo", type: "book", url: "https://www.gutenberg.org/ebooks/3296", note: "Selected reading assignments in My Path" },
           { id: 'p02-1', title: 'SHWEP: Neoplatonism & Medieval Esotericism', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Plotinus, Proclus, Pseudo-Dionysius, and medieval philosophical mysticism' },
           { id: 'p02-2', title: 'Philosophy Publics: Section 02 Medieval Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '4 curated core resources on Christian, Islamic & Jewish thought' }
         ]
@@ -1029,7 +1008,11 @@
         description: 'The new science, rationalism & empiricism, Kant\'s critical revolution, Hegel, Marx, and Nietzsche\'s death of God.',
         deliverable: '2,500-word essay on Kantian critique, Hegelian dialectic, or Nietzschean genealogy',
         resources: [
+          { id: "p03-b1", title: "Meditations on First Philosophy", creator: "René Descartes", type: "book", url: "https://www.earlymoderntexts.com/authors/descartes", note: "Selected reading assignments in My Path" },
+          { id: "p03-b2", title: "Groundwork of the Metaphysics of Morals", creator: "Immanuel Kant", type: "book", url: "https://www.gutenberg.org/ebooks/5682", note: "Selected reading assignments in My Path" },
+          { id: "p03-b3", title: "Utilitarianism", creator: "John Stuart Mill", type: "book", url: "https://www.gutenberg.org/ebooks/11224", note: "Selected reading assignments in My Path" },
           { id: 'p03-1', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Enlightenment, Kant, Hegel, Marx, and Nietzsche' },
+          { id: "p03-4", title: "The Modern and the Postmodern (Part 2)", creator: "Wesleyan University", type: "mooc", url: "https://www.coursera.org/learn/modern-postmodern-2", note: "Continuation of Part 1" },
           { id: 'p03-2', title: 'Justice (Aristotle, Locke, Kant, Mill, Rawls)', creator: 'HarvardX (Prof. Michael Sandel)', type: 'mooc', url: 'https://pll.harvard.edu/course/justice', note: 'Free Harvard course on modern moral & political philosophy' },
           { id: 'p03-3', title: 'Philosophy Publics: Section 03 Modern Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated core seminar & lecture resources' }
         ]
@@ -1041,6 +1024,8 @@
         description: 'Consciousness, intentionality, being-in-the-world, anxiety, and freedom across twentieth-century Continental phenomenology.',
         deliverable: '2,500-word phenomenological or existentialist analysis essay',
         resources: [
+          { id: "p04-b1", title: "Fear and Trembling", creator: "Søren Kierkegaard", type: "book", url: "https://press.princeton.edu/books/paperback/9780691020266/fear-and-tremblingrepetition", note: "Selected reading assignments in My Path" },
+          { id: "p04-b2", title: "Being and Time", creator: "Martin Heidegger", type: "book", url: "https://search.worldcat.org/search?q=isbn%3A9781438432762", note: "Selected reading assignments in My Path" },
           { id: 'p04-1', title: 'Hubert Dreyfus on Husserl & Heidegger (Bryan Magee)', creator: 'UC Berkeley / BBC', type: 'video', url: 'https://www.youtube.com/watch?v=H4_Tsjmqxak', note: 'Clear breakdown of intentionality, Being and Time, and phenomenology' },
           { id: 'p04-2', title: 'Hubert Dreyfus on Kierkegaard (Fear and Trembling)', creator: 'UC Berkeley Lectures', type: 'video', url: 'https://www.youtube.com/watch?v=dKIWraaouu4', note: 'Existentialism in philosophy and literature' },
           { id: 'p04-3', title: 'Philosophy Publics: Section 04 Phenomenology & Existentialism', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated core resources' }
@@ -1053,6 +1038,7 @@
         description: 'Language, power, différance, desire, and hyperreality in postwar French philosophy.',
         deliverable: '3,000-word theoretical essay (pairs directly with Literature Mod 07)',
         resources: [
+          { id: "p05-b1", title: "Discipline and Punish", creator: "Michel Foucault", type: "book", url: "https://www.penguinrandomhouse.com/books/55026/discipline-and-punish-by-michel-foucault-and-alan-sheridan/", note: "Selected reading assignments in My Path" },
           { id: 'p05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: 'Full Yale lectures on Saussure, Lacan, Derrida, de Man, and Foucault' },
           { id: 'p05-2', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'drive', url: 'https://drive.google.com/file/d/1StQ8M-xPcrNVUWxKsGd7zJkcWqro6oVp/view?usp=drivesdk', note: 'Library / Non-Fiction / Philosophy & Stoicism' },
           { id: 'p05-3', title: 'Philosophy Publics: Section 05 French Theory', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '8 curated core resources' }
@@ -1065,6 +1051,7 @@
         description: 'The Frankfurt School, Walter Benjamin, psychoanalysis, and anticolonial and Africana philosophy.',
         deliverable: '2,500-word critique bridging critical theory with your Modernism & Empire readings',
         resources: [
+          { id: "p06-b1", title: "The Wretched of the Earth", creator: "Frantz Fanon", type: "book", url: "https://groveatlantic.com/book/the-wretched-of-the-earth/", note: "Selected reading assignments in My Path" },
           { id: 'p06-1', title: 'Dr. Justin Sledge on Marx, Hegel & Esoteric Modernity', creator: 'ESOTERICA / Varn Vlog', type: 'podcast', url: 'https://varnvlog.buzzsprout.com/1777565/episodes/15586291-unraveling-the-esoteric-threads-exploring-marx-hegel-and-modernity-with-dr-justin-sledge', note: 'Historical materialism, Hegel, and modernity' },
           { id: 'p06-2', title: 'Philosophy Publics: Section 06 Critical Theory & Decolonial Thought', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '6 curated core resources' }
         ]
@@ -1076,6 +1063,7 @@
         description: 'Sexual difference, gender, embodiment, oppression, and feminist critical theory.',
         deliverable: '2,000-word essay connecting Woolf or Beauvoir to contemporary feminist theory',
         resources: [
+          { id: "p07-b1", title: "The Second Sex", creator: "Simone de Beauvoir", type: "book", url: "https://www.penguinrandomhouse.com/books/10379/the-second-sex-by-simone-de-beauvoir-newly-translated-by-constance-borde-and-sheila-malovany/", note: "Selected reading assignments in My Path" },
           { id: 'p07-1', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1Ciz_Eq0dROkTwYl2c4737uCjjlOjafHL/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
           { id: 'p07-2', title: 'Philosophy Publics: Section 07 Feminist Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '9 curated core resources' }
         ]
@@ -1087,7 +1075,8 @@
         description: 'Go deeper or sideways into metaphysics of death, philosophy of mind, and cognitive science.',
         deliverable: 'Optional 1,500-word elective seminar paper',
         resources: [
-          { id: 'p08-2', title: 'PHIL 176: Death', creator: 'Open Yale Courses (Prof. Shelly Kagan)', type: 'video', url: 'https://oyc.yale.edu/philosophy/phil-176/lecture-14', note: '26 full Yale lectures on personal identity, the soul, immortality, and mortality' },
+          { id: "p08-b1", title: "A Theory of Justice", creator: "John Rawls", type: "book", url: "https://www.hup.harvard.edu/books/9780674000780", note: "Selected reading assignments in My Path" },
+          { id: 'p08-2', title: 'PHIL 176: Death', creator: 'Open Yale Courses (Prof. Shelly Kagan)', type: 'video', url: 'https://oyc.yale.edu/death/phil-176', note: '26 full Yale lectures on personal identity, the soul, immortality, and mortality' },
           { id: 'p08-3', title: 'PHIL 181: Philosophy and the Science of Human Nature', creator: 'Open Yale Courses (Prof. Tamar Gendler)', type: 'video', url: 'https://oyc.yale.edu/philosophy/phil-181', note: '26 full Yale lectures pairing Plato, Aristotle, and Hume with cognitive science' },
           { id: 'p08-1', title: 'Philosophy Publics: Section 08 Electives', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Curated elective courses outside the core sequence' }
         ]
@@ -1099,6 +1088,7 @@
         description: 'Philosophy in conversation with history, science, religion, and art—your direct bridge to Literature and Gnosticism.',
         deliverable: '2,000-word interdisciplinary synthesis linking philosophy with Gnosticism or literary ethics',
         resources: [
+          { id: "p09-b1", title: "The Republic", creator: "Plato", type: "book", url: "https://www.gutenberg.org/ebooks/1497", note: "Selected reading assignments in My Path" },
           { id: 'p09-1', title: '21L.450: Literature and Ethical Values', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-450-literature-and-ethical-values-fall-2002/', note: 'History of ethical speculation in literature' },
           { id: 'p09-2', title: 'ESOTERICA: Philosophical Foundations of Western Esotericism', creator: 'Dr. Justin Sledge (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=ULXb3h3nxnQ', note: 'Neoplatonism, Hermeticism, and philosophical mysticism' },
           { id: 'p09-3', title: 'Philosophy Publics: Section 09 Interdisciplinary Electives', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official interdisciplinary elective list' }
@@ -1111,6 +1101,7 @@
         description: 'Write and share a rigorous philosophical essay synthesizing your reading across the curriculum.',
         deliverable: '4,000–5,000 word Philosophical Essay (publishable or Zettelkasten-backed capstone)',
         resources: [
+          { id: "p10-b1", title: "The Craft of Research, 5th edition", creator: "Wayne C. Booth et al.", type: "book", url: "https://www.chicagomanual.org/ucp/books/book/chicago/C/bo215874008.html", note: "Selected reading assignments in My Path" },
           { id: 'p10-1', title: 'Philosophy Publics: Section 10 Capstone', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '2 core capstone resources & essay guidelines' }
         ]
       }
@@ -1189,22 +1180,17 @@
     ] }
     ];
 
-    function isTrackItemDone(trackKey, resId) {
+    function readTrackProgress(trackKey) {
       try {
-        const raw = localStorage.getItem(trackKey);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        return !!(parsed && parsed.completed && parsed.completed[resId]);
-      } catch (e) { return false; }
+        return JSON.parse(localStorage.getItem(trackKey)) || { completed: {}, expanded: {} };
+      } catch (e) { return { completed: {}, expanded: {} }; }
     }
 
     function toggleTrackItem(trackKey, resId, isChecked) {
       try {
-        const raw = localStorage.getItem(trackKey);
-        const parsed = raw ? JSON.parse(raw) : { completed: {}, expanded: {} };
+        const parsed = readTrackProgress(trackKey);
         if (!parsed.completed) parsed.completed = {};
-        if (isChecked) parsed.completed[resId] = true;
-        else delete parsed.completed[resId];
+        PaideiaReading.setDone(parsed.completed, resId, isChecked);
         localStorage.setItem(trackKey, JSON.stringify(parsed));
       } catch (e) {}
       syncHubProgress();
@@ -1222,12 +1208,11 @@
       const dueTrackDeliverables = [];
 
       TRACK_CATALOG.forEach(track => {
-        const activeMod = track.modules.find(m => m.resources.some(r => !isTrackItemDone(track.storageKey, r.id)));
+        const completed = readTrackProgress(track.storageKey).completed || {};
+        const activeMod = track.modules.find(m => m.resources.some(r => !PaideiaReading.isDone(completed, r.id)));
         if (!activeMod) return;
 
-        const remaining = activeMod.resources.filter(r => !isTrackItemDone(track.storageKey, r.id));
-        const nextConsume = remaining.find(r => ['mooc', 'video', 'podcast', 'portal'].includes(r.type));
-        const nextRead = remaining.find(r => ['drive', 'book', 'archive'].includes(r.type));
+        const nextConsume = PaideiaReading.currentLesson(activeMod, completed);
 
         if (nextConsume) {
           dueConsume.push({
@@ -1236,17 +1221,17 @@
             partLabel: 'Part ' + activeMod.id,
             id: nextConsume.id,
             title: nextConsume.title,
+            portion: nextConsume.portion,
+            sequence: nextConsume.sequence,
             url: nextConsume.url
           });
         }
-        if (nextRead) {
+        for (const reading of PaideiaReading.currentReadings(track.modules, completed)) {
           dueReading.push({
+            ...reading,
             trackKey: track.storageKey,
             trackName: track.name,
-            partLabel: 'Part ' + activeMod.id,
-            id: nextRead.id,
-            title: nextRead.title,
-            url: nextRead.url
+            partLabel: 'Part ' + reading.modId + ' / Week ' + reading.week
           });
         }
         if (activeMod.deliverable) {
@@ -1273,7 +1258,8 @@
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input type="checkbox" data-due-track="${item.trackKey}" data-due-res="${item.id}" class="mt-0.5 h-4 w-4 rounded border-zinc-600 bg-zinc-900" />
             <div class="space-y-1">
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-zinc-100 hover:text-zinc-300 underline decoration-zinc-700 underline-offset-2 leading-snug block">${item.title}</a>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-zinc-100 hover:text-zinc-300 underline decoration-zinc-700 underline-offset-2 leading-snug block">${item.portion || item.title}</a>
+              ${item.portion ? `<p class="text-xs text-zinc-400">${item.title} &middot; ${item.sequence}</p>` : ''}
               <div class="flex items-center gap-1.5">
                 <span class="font-mono-code text-[10px] text-zinc-400">${item.partLabel}</span>
                 <span class="inline-block text-[10px] font-medium px-1.5 py-0.5 rounded border ${trackBadge(item.trackName)}">${item.trackName}</span>
@@ -1288,7 +1274,7 @@
 
       readingEl.innerHTML = dueReading.length
         ? dueReading.map(renderTrackCard).join('')
-        : '<li class="text-xs text-zinc-500 p-2">All readings complete across all tracks!</li>';
+        : '<li class="text-xs text-zinc-500 p-2">No readings are due in the current curriculum parts.</li>';
 
       const writingHtml = dueMasterWriting.map(it => `
         <li class="bg-[#0e0f11] border border-zinc-800 rounded-lg p-3">

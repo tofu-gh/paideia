@@ -153,6 +153,8 @@
     </div>
   </footer>
 
+  <script src="./track-courses.js"></script>
+  <script src="./reading-plan.js"></script>
   <script>
     const MODULES = [
       {
@@ -163,9 +165,10 @@
         deliverable: '600-word synthesis note mapping Ancient, Modern, and Continental traditions in your Zettelkasten',
         resources: [
           { id: 'p00-1', title: 'Philosophy — Start Here', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official 11-section syllabus & 112-resource portal' },
+          { id: "p00-b1", title: "What Does It All Mean?", creator: "Thomas Nagel", type: "book", url: "https://gretchen.law.nyu.edu/fac-books-edited-works/526/", note: "Selected reading assignments in My Path" },
           { id: 'p00-4', title: '24.00: Problems of Philosophy', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/', note: 'Lecture notes & handouts on epistemology, ethics, metaphysics, and logic' },
-          { id: 'p00-2', title: 'Philosophize This! (Chronological Tour)', creator: 'Stephen West', type: 'podcast', url: 'https://podcasts.apple.com/us/podcast/philosophize-this/id659155419', note: 'Accessible chronological tour from Presocratics to Poststructuralism' },
-          { id: 'p00-3', title: 'History of Philosophy Without Any Gaps', creator: 'Prof. Peter Adamson (LMU / KCL)', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Comprehensive university-level audio history of philosophy' }
+          { id: 'p00-2', title: 'Philosophize This! (Foundations Episodes 1–20)', creator: 'Stephen West', type: 'podcast', url: 'https://podcasts.apple.com/us/podcast/philosophize-this/id659155419', note: 'Accessible chronological tour from Presocratics to Poststructuralism' },
+          { id: 'p00-3', title: 'History of Philosophy Without Any Gaps: Orientation', creator: 'Prof. Peter Adamson (LMU / KCL)', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Comprehensive university-level audio history of philosophy' }
         ]
       },
       {
@@ -175,6 +178,8 @@
         description: 'The Presocratics, Socrates, Plato, Aristotle, the Hellenistic schools (Stoicism, Epicureanism, Skepticism), and Neoplatonism.',
         deliverable: '1,500-word essay comparing Platonic/Neoplatonic ontology or Stoic ethics with early Christian thought',
         resources: [
+          { id: "p01-b1", title: "Apology, Crito, and Phaedo", creator: "Plato", type: "book", url: "https://www.gutenberg.org/ebooks/13726", note: "Selected reading assignments in My Path" },
+          { id: "p01-b2", title: "Nicomachean Ethics", creator: "Aristotle", type: "book", url: "https://www.gutenberg.org/ebooks/8438", note: "Selected reading assignments in My Path" },
           { id: 'p01-3', title: '24.01: Classics of Western Philosophy', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/syllabus/', note: 'Plato, Aristotle, Descartes, Cavendish, Hume, and Kant' },
           { id: 'p01-4', title: 'SHWEP Episode 111: Introducing Plotinus', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/the-philosopher-of-our-time-introducing-plotinus/', note: 'Bridge from Plato to Late Antique Neoplatonism and Gnosticism' },
           { id: 'p01-1', title: 'History of Philosophy Without Any Gaps: Classical & Hellenistic', creator: 'Prof. Peter Adamson', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Episodes covering Presocratics, Plato, Aristotle, and Stoicism' },
@@ -188,6 +193,8 @@
         description: 'Christian, Islamic, and Jewish philosophy from Augustine, Avicenna, and Maimonides to Aquinas and Duns Scotus.',
         deliverable: '1,500-word comparative note on medieval metaphysics, negative theology, or universals',
         resources: [
+          { id: "p02-b1", title: "Enneads", creator: "Plotinus", type: "book", url: "https://classics.mit.edu/Plotinus/enneads.html", note: "Selected reading assignments in My Path" },
+          { id: "p02-b2", title: "Confessions", creator: "Augustine of Hippo", type: "book", url: "https://www.gutenberg.org/ebooks/3296", note: "Selected reading assignments in My Path" },
           { id: 'p02-1', title: 'SHWEP: Neoplatonism & Medieval Esotericism', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Plotinus, Proclus, Pseudo-Dionysius, and medieval philosophical mysticism' },
           { id: 'p02-2', title: 'Philosophy Publics: Section 02 Medieval Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '4 curated core resources on Christian, Islamic & Jewish thought' }
         ]
@@ -199,7 +206,11 @@
         description: 'The new science, rationalism & empiricism, Kant\'s critical revolution, Hegel, Marx, and Nietzsche\'s death of God.',
         deliverable: '2,500-word essay on Kantian critique, Hegelian dialectic, or Nietzschean genealogy',
         resources: [
+          { id: "p03-b1", title: "Meditations on First Philosophy", creator: "René Descartes", type: "book", url: "https://www.earlymoderntexts.com/authors/descartes", note: "Selected reading assignments in My Path" },
+          { id: "p03-b2", title: "Groundwork of the Metaphysics of Morals", creator: "Immanuel Kant", type: "book", url: "https://www.gutenberg.org/ebooks/5682", note: "Selected reading assignments in My Path" },
+          { id: "p03-b3", title: "Utilitarianism", creator: "John Stuart Mill", type: "book", url: "https://www.gutenberg.org/ebooks/11224", note: "Selected reading assignments in My Path" },
           { id: 'p03-1', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Enlightenment, Kant, Hegel, Marx, and Nietzsche' },
+          { id: "p03-4", title: "The Modern and the Postmodern (Part 2)", creator: "Wesleyan University", type: "mooc", url: "https://www.coursera.org/learn/modern-postmodern-2", note: "Continuation of Part 1" },
           { id: 'p03-2', title: 'Justice (Aristotle, Locke, Kant, Mill, Rawls)', creator: 'HarvardX (Prof. Michael Sandel)', type: 'mooc', url: 'https://pll.harvard.edu/course/justice', note: 'Free Harvard course on modern moral & political philosophy' },
           { id: 'p03-3', title: 'Philosophy Publics: Section 03 Modern Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated core seminar & lecture resources' }
         ]
@@ -211,6 +222,8 @@
         description: 'Consciousness, intentionality, being-in-the-world, anxiety, and freedom across twentieth-century Continental phenomenology.',
         deliverable: '2,500-word phenomenological or existentialist analysis essay',
         resources: [
+          { id: "p04-b1", title: "Fear and Trembling", creator: "Søren Kierkegaard", type: "book", url: "https://press.princeton.edu/books/paperback/9780691020266/fear-and-tremblingrepetition", note: "Selected reading assignments in My Path" },
+          { id: "p04-b2", title: "Being and Time", creator: "Martin Heidegger", type: "book", url: "https://search.worldcat.org/search?q=isbn%3A9781438432762", note: "Selected reading assignments in My Path" },
           { id: 'p04-1', title: 'Hubert Dreyfus on Husserl & Heidegger (Bryan Magee)', creator: 'UC Berkeley / BBC', type: 'video', url: 'https://www.youtube.com/watch?v=H4_Tsjmqxak', note: 'Clear breakdown of intentionality, Being and Time, and phenomenology' },
           { id: 'p04-2', title: 'Hubert Dreyfus on Kierkegaard (Fear and Trembling)', creator: 'UC Berkeley Lectures', type: 'video', url: 'https://www.youtube.com/watch?v=dKIWraaouu4', note: 'Existentialism in philosophy and literature' },
           { id: 'p04-3', title: 'Philosophy Publics: Section 04 Phenomenology & Existentialism', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated core resources' }
@@ -223,6 +236,7 @@
         description: 'Language, power, différance, desire, and hyperreality in postwar French philosophy.',
         deliverable: '3,000-word theoretical essay (pairs directly with Literature Mod 07)',
         resources: [
+          { id: "p05-b1", title: "Discipline and Punish", creator: "Michel Foucault", type: "book", url: "https://www.penguinrandomhouse.com/books/55026/discipline-and-punish-by-michel-foucault-and-alan-sheridan/", note: "Selected reading assignments in My Path" },
           { id: 'p05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: 'Full Yale lectures on Saussure, Lacan, Derrida, de Man, and Foucault' },
           { id: 'p05-2', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'drive', url: 'https://drive.google.com/file/d/1StQ8M-xPcrNVUWxKsGd7zJkcWqro6oVp/view?usp=drivesdk', note: 'Library / Non-Fiction / Philosophy & Stoicism' },
           { id: 'p05-3', title: 'Philosophy Publics: Section 05 French Theory', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '8 curated core resources' }
@@ -235,6 +249,7 @@
         description: 'The Frankfurt School, Walter Benjamin, psychoanalysis, and anticolonial and Africana philosophy.',
         deliverable: '2,500-word critique bridging critical theory with your Modernism & Empire readings',
         resources: [
+          { id: "p06-b1", title: "The Wretched of the Earth", creator: "Frantz Fanon", type: "book", url: "https://groveatlantic.com/book/the-wretched-of-the-earth/", note: "Selected reading assignments in My Path" },
           { id: 'p06-1', title: 'Dr. Justin Sledge on Marx, Hegel & Esoteric Modernity', creator: 'ESOTERICA / Varn Vlog', type: 'podcast', url: 'https://varnvlog.buzzsprout.com/1777565/episodes/15586291-unraveling-the-esoteric-threads-exploring-marx-hegel-and-modernity-with-dr-justin-sledge', note: 'Historical materialism, Hegel, and modernity' },
           { id: 'p06-2', title: 'Philosophy Publics: Section 06 Critical Theory & Decolonial Thought', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '6 curated core resources' }
         ]
@@ -246,6 +261,7 @@
         description: 'Sexual difference, gender, embodiment, oppression, and feminist critical theory.',
         deliverable: '2,000-word essay connecting Woolf or Beauvoir to contemporary feminist theory',
         resources: [
+          { id: "p07-b1", title: "The Second Sex", creator: "Simone de Beauvoir", type: "book", url: "https://www.penguinrandomhouse.com/books/10379/the-second-sex-by-simone-de-beauvoir-newly-translated-by-constance-borde-and-sheila-malovany/", note: "Selected reading assignments in My Path" },
           { id: 'p07-1', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1Ciz_Eq0dROkTwYl2c4737uCjjlOjafHL/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
           { id: 'p07-2', title: 'Philosophy Publics: Section 07 Feminist Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '9 curated core resources' }
         ]
@@ -257,7 +273,8 @@
         description: 'Go deeper or sideways into metaphysics of death, philosophy of mind, and cognitive science.',
         deliverable: 'Optional 1,500-word elective seminar paper',
         resources: [
-          { id: 'p08-2', title: 'PHIL 176: Death', creator: 'Open Yale Courses (Prof. Shelly Kagan)', type: 'video', url: 'https://oyc.yale.edu/philosophy/phil-176/lecture-14', note: '26 full Yale lectures on personal identity, the soul, immortality, and mortality' },
+          { id: "p08-b1", title: "A Theory of Justice", creator: "John Rawls", type: "book", url: "https://www.hup.harvard.edu/books/9780674000780", note: "Selected reading assignments in My Path" },
+          { id: 'p08-2', title: 'PHIL 176: Death', creator: 'Open Yale Courses (Prof. Shelly Kagan)', type: 'video', url: 'https://oyc.yale.edu/death/phil-176', note: '26 full Yale lectures on personal identity, the soul, immortality, and mortality' },
           { id: 'p08-3', title: 'PHIL 181: Philosophy and the Science of Human Nature', creator: 'Open Yale Courses (Prof. Tamar Gendler)', type: 'video', url: 'https://oyc.yale.edu/philosophy/phil-181', note: '26 full Yale lectures pairing Plato, Aristotle, and Hume with cognitive science' },
           { id: 'p08-1', title: 'Philosophy Publics: Section 08 Electives', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Curated elective courses outside the core sequence' }
         ]
@@ -269,6 +286,7 @@
         description: 'Philosophy in conversation with history, science, religion, and art—your direct bridge to Literature and Gnosticism.',
         deliverable: '2,000-word interdisciplinary synthesis linking philosophy with Gnosticism or literary ethics',
         resources: [
+          { id: "p09-b1", title: "The Republic", creator: "Plato", type: "book", url: "https://www.gutenberg.org/ebooks/1497", note: "Selected reading assignments in My Path" },
           { id: 'p09-1', title: '21L.450: Literature and Ethical Values', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-450-literature-and-ethical-values-fall-2002/', note: 'History of ethical speculation in literature' },
           { id: 'p09-2', title: 'ESOTERICA: Philosophical Foundations of Western Esotericism', creator: 'Dr. Justin Sledge (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=ULXb3h3nxnQ', note: 'Neoplatonism, Hermeticism, and philosophical mysticism' },
           { id: 'p09-3', title: 'Philosophy Publics: Section 09 Interdisciplinary Electives', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official interdisciplinary elective list' }
@@ -281,6 +299,7 @@
         description: 'Write and share a rigorous philosophical essay synthesizing your reading across the curriculum.',
         deliverable: '4,000–5,000 word Philosophical Essay (publishable or Zettelkasten-backed capstone)',
         resources: [
+          { id: "p10-b1", title: "The Craft of Research, 5th edition", creator: "Wayne C. Booth et al.", type: "book", url: "https://www.chicagomanual.org/ucp/books/book/chicago/C/bo215874008.html", note: "Selected reading assignments in My Path" },
           { id: 'p10-1', title: 'Philosophy Publics: Section 10 Capstone', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '2 core capstone resources & essay guidelines' }
         ]
       }
@@ -444,10 +463,16 @@
 
     function renderMyPath() {
       const listEl = document.getElementById('mypath-list');
-      const all = getAllResources();
+      const current = PaideiaReading.currentReadings(MODULES, state.completed);
+      const active = MODULES.find(module => module.resources.some(resource => !PaideiaReading.isDone(state.completed, resource.id)));
+      const lesson = active && PaideiaReading.currentLesson(active, state.completed);
+      if (lesson?.portion) current.push({ ...lesson, modId: active.id });
+      const currentIds = new Set(current.map(item => item.id));
+      const upcoming = PaideiaReading.pathItems(MODULES).filter(item => !currentIds.has(item.id));
+      const all = [...current, ...upcoming];
       const filtered = all.filter(r => {
-        if (state.mpFilter === 'completed') return !!state.completed[r.id];
-        if (state.mpFilter === 'remaining') return !state.completed[r.id];
+        if (state.mpFilter === 'completed') return PaideiaReading.isDone(state.completed, r.id);
+        if (state.mpFilter === 'remaining') return !PaideiaReading.isDone(state.completed, r.id);
         if (state.mpFilter === 'drive') return r.type === 'drive';
         return true;
       });
@@ -458,7 +483,7 @@
       }
 
       listEl.innerHTML = filtered.map(r => {
-        const checked = !!state.completed[r.id];
+        const checked = PaideiaReading.isDone(state.completed, r.id);
         const badge = typeBadge(r.type);
         return `
           <div class="px-4 py-3.5 flex items-start justify-between gap-4">
@@ -467,10 +492,11 @@
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono-code text-xs text-zinc-500">Part ${r.modId}</span>
-                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#d1b892]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>
+                  ${currentIds.has(r.id) ? '<span class="text-xs font-medium text-zinc-200">This week</span>' : ''}
+                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#d1b892]'} underline decoration-zinc-600 underline-offset-2">${r.portion || r.title}</a>
                   <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
                 </div>
-                <p class="text-xs text-zinc-500 mt-0.5">${r.creator}</p>
+                <p class="text-xs text-zinc-500 mt-0.5">${r.portion ? `${r.title} &middot; ${r.week ? `Week ${r.week} &middot; ` : ''}${r.sequence}` : r.creator}</p>
               </div>
             </label>
           </div>
@@ -573,11 +599,7 @@
     document.addEventListener('change', e => {
       if (e.target.matches('input[type="checkbox"][data-res-id]')) {
         const id = e.target.dataset.resId;
-        if (e.target.checked) {
-          state.completed[id] = true;
-        } else {
-          delete state.completed[id];
-        }
+        PaideiaReading.setDone(state.completed, id, e.target.checked);
         saveState();
         updateProgressUI();
         renderCurriculum();
