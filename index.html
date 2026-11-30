@@ -412,6 +412,7 @@
   <script src="./creative-writing.js"></script>
   <script src="./track-catalog.js"></script>
   <script src="./curriculum-path.js"></script>
+  <script src="./reading-guidance.js"></script>
   <script src="./reading-plan.js"></script>
   <script>
     const TRACKS = [
@@ -694,9 +695,9 @@
                 <input type="checkbox" data-due-track="${track.storageKey}" data-due-res="${item.id}" aria-labelledby="due-title-${item.id}" class="mt-1 h-4 w-4 shrink-0" />
                 <div>
                   ${item.url
-                    ? `<a id="due-title-${item.id}" class="block text-sm text-zinc-100 underline" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.portion || item.title}</a>`
+                    ? `<a id="due-title-${item.id}" class="block text-sm text-zinc-100 underline" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>`
                     : `<p id="due-title-${item.id}" class="text-sm text-zinc-100">${item.title}</p>`}
-                  ${item.portion ? `<p class="text-xs text-zinc-400">${item.title} &middot; ${item.sequence}</p>` : ''}
+                  ${PaideiaReadingGuidance.render(item)}
                 </div>
               </li>`).join('')}
           </ul>

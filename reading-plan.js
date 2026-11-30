@@ -345,12 +345,16 @@ const PaideiaReading = (() => {
       };
       const parts = paideiaCurriculum.splits[resource.id]?.[i];
       if (!parts) return [base];
-      return parts.map((portion, j) => ({
-        ...base,
-        id: base.id + '.part-' + (j + 1),
-        portion: resource.id === 'g00-1' ? base.portion + ' · ' + portion : portion,
-        sequence: 'Part ' + (j + 1) + ' of ' + parts.length
-      }));
+      return parts.map((part, j) => {
+        const detail = typeof part === 'string' ? { portion: part } : part;
+        return {
+          ...base,
+          ...detail,
+          id: base.id + '.part-' + (j + 1),
+          portion: resource.id === 'g00-1' ? base.portion + ' · ' + detail.portion : detail.portion,
+          sequence: 'Part ' + (j + 1) + ' of ' + parts.length
+        };
+      });
     });
   }
 

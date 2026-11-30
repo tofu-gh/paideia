@@ -179,6 +179,7 @@
   <script src="./creative-writing.js"></script>
   <script src="./track-catalog.js"></script>
   <script src="./curriculum-path.js"></script>
+  <script src="./reading-guidance.js"></script>
   <script src="./reading-plan.js"></script>
   <script>
     const MODULES = TRACK_CATALOG.find(track => track.key === 'french').modules;
@@ -358,10 +359,10 @@
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   ${currentIds.has(r.id) ? '<span class="text-xs font-medium text-zinc-200">Current topic</span>' : ''}
-                  ${r.url ? `<a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#d6a6a3]'} underline decoration-zinc-600 underline-offset-2">${r.portion || r.title}</a>` : `<span class="text-sm text-zinc-100">${r.title}</span>`}
+                  ${r.url ? `<a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#d6a6a3]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>` : `<span class="text-sm text-zinc-100">${r.title}</span>`}
                   <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
                 </div>
-                <p class="text-xs text-zinc-500 mt-0.5">${r.portion ? `${r.title} &middot; ${r.sequence}` : r.creator}</p>
+                ${PaideiaReadingGuidance.render(r)}
               </div>
             </label>
           </div>
