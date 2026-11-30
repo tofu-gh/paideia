@@ -179,25 +179,83 @@ const PaideiaReading = (() => {
     'f06-2': ['Read the French translation of the opening of the Secret Book of John', 'Compare the French and English translations of its creation account']
   };
 
-  // Group companion excerpts with the primary reading they discuss. Step IDs
-  // stay attached to the source excerpt so existing checkmarks still apply.
-  const coordinatedWeeks = [
-    [
-      ['r02-4:1'],
-      ['r02-4:2', 'r02-5:1'],
-      ['r02-4:3'],
-      ['r02-4:4', 'r02-5:2'],
-      ['r02-4:5'],
-      ['r02-4:6', 'r02-5:3'],
-      ['r02-4:7'],
-      ['r02-4:8', 'r02-5:4']
-    ],
-    [
-      ['g03-2:1', 'g03-5:1'],
-      ['g03-2:2'],
-      ['g03-2:3'],
-      ['g03-2:4', 'g03-5:2']
-    ]
+  // Pair related resources by their stable installment IDs.
+  const topicGroups = [
+    ["Close reading",["r00-3:1","r00-8:1","r00-7"],"Annotate a paragraph and explain how one word shapes your interpretation."],
+    ["Reading and note-taking",["r00-3:2","r00-4:1"]],
+    ["Story and plot",["r01-3:1","r01-3:3"],"Outline a scene in chronological order and in the order the reader learns what happened."],
+    ["Narration and point of view",["r01-6:1","r01-6:2"]],
+    ["Achilles withdraws",["r02-4:1"]],
+    ["The fighting intensifies",["r02-4:2","r02-5:1"]],
+    ["The war turns",["r02-4:3","r02-2:9"]],
+    ["Defending the ships",["r02-4:4","r02-5:2"]],
+    ["The struggle for the ships",["r02-4:5"]],
+    ["Patroclus and Achilles",["r02-4:6","r02-5:3","r02-2:10"]],
+    ["Achilles returns",["r02-4:7"]],
+    ["Hector, Priam, and grief",["r02-4:8","r02-5:4","r02-2:11"]],
+    ["The opening cantos of Paradiso",["r03-7:1","r03-1:16"]],
+    ["Justice and the heavens",["r03-7:2","r03-1:17"]],
+    ["Francis and Dominic",["r03-7:3","r03-1:18"]],
+    ["Cacciaguida and exile",["r03-7:4","r03-1:19"]],
+    ["Faith and hope",["r03-7:5","r03-1:21"]],
+    ["Angels and creation",["r03-7:6","r03-1:22"]],
+    ["Dante’s final vision",["r03-7:7","r03-1:23"]],
+    ["The fallen angels",["r05e-3:1","r05e-2:9"]],
+    ["Heaven and Eden",["r05e-3:2","r05e-2:13","r05e-2:14"]],
+    ["War in heaven",["r05e-3:3","r05e-2:15"]],
+    ["Creation and Adam’s story",["r05e-3:4","r05e-2:16"]],
+    ["Temptation and the fall",["r05e-3:5","r05e-2:17","r05e-2:18"]],
+    ["Prophecy and departure",["r05e-3:6","r05e-2:19","r05e-2:20"]],
+    ["Structuralism",["r05-1:8","r05-2:2","r05-3:2"]],
+    ["Deconstruction",["r05-1:10","r05-1:11","r05-2:3"]],
+    ["Faulkner and Benjy",["r06-8:1","r06-1:6"]],
+    ["Faulkner and Quentin",["r06-8:2","r06-1:7"]],
+    ["Faulkner and Jason",["r06-8:3","r06-1:8"]],
+    ["Faulkner and Dilsey",["r06-8:4","r06-1:9"]],
+    ["Frost and poetic form",["r07-1:2","r07-2:9"]],
+    ["Imagism",["r07-1:8","r07-2:3"]],
+    ["The Harlem Renaissance",["r07-1:15","r07-2:8"]],
+    ["William Carlos Williams",["r07-1:16","r07-2:4"]],
+    ["Borges and world literature",["r08-4:1","r08-1:5"]],
+    ["Johannite theology and ancient Gnosticism",["g00-1:1","g00-6:1"],"Write one distinction between modern Johannite theology and the ancient traditions in the reading."],
+    ["Genesis, creation, and the flood",["g01-2:1","g01-1:3","g01-1:4"],"Compare how the creation accounts present the relationship between God and humanity."],
+    ["The patriarchs",["g01-2:2","g01-1:5"]],
+    ["Jacob and Joseph",["g01-2:3","g01-1:6"]],
+    ["From Egypt to Sinai",["g01-2:4","g01-1:8"]],
+    ["Job and wisdom literature",["g01-2:5","g01-1:20"]],
+    ["Biblical poetry",["g01-2:6","g01-2:7","g01-1:21"]],
+    ["Daniel and apocalypse",["g01-2:9","g01-1:23"]],
+    ["Second Temple apocalypticism",["g01-3:1","g02a-1"]],
+    ["Johannine communities",["g02-3:1","g02-1:11","g02-2:13"]],
+    ["The Gospel of Thomas",["g03-2:1","g03-5:1"]],
+    ["Sophia and creation",["g03-2:4","g03-5:2","g03-1:2"]],
+    ["Thunder, Perfect Mind",["g03-3:3","g03-1:1"]],
+    ["Valentinian traditions",["g03-4:3","g03-1:10"]],
+    ["Valentinus and the heresiologists",["g04-2:3","g04-3:1","g04-1:7"]],
+    ["Greetings and introductions",["f01-2:1","f01-4:2"],"Record an introduction with your name, where you live, and one interest."],
+    ["Identity and origins",["f01-2:2","f01-4:1","f01-4:4"]],
+    ["Travel and destinations",["f01-2:3","f01-4:25","f01-4:26"]],
+    ["Describing people",["f01-2:4","f01-3:3","f01-4:3"]],
+    ["Food and ordering",["f01-2:5","f01-4:7","f01-4:13"]],
+    ["Housing and invitations",["f01-2:8","f01-4:9","f01-4:12"]],
+    ["Health and appointments",["f01-2:10","f01-4:21","f01-4:22"]],
+    ["Work and professional life",["f01-2:12","f01-4:17","f01-4:19"]],
+    ["Academic French reading strategies",["f03-1:1"],"Translate a short passage and mark the clues you used to resolve unfamiliar words."],
+    ["Reading and summarizing scholarship",["f04-1:1","f04-2:1"]],
+    ["Locating and citing a primary source",["f05-1:1","f05-1:2"]],
+    ["Comparing translations of the Secret Book of John",["f06-2:1","f06-2:2"]],
+    ["Arguments from design",["p00-4:1","p00-4:2","p00-4:4"],"State one premise of the design argument and write an objection."],
+    ["Socratic inquiry and the trial",["p01-b1:1","p01-b1:2","p01-3:1"]],
+    ["Happiness and virtue",["p01-b2:1","p01-3:7"]],
+    ["Plotinus on beauty",["p02-b1:1","p02-b1:2","p02-1:1"]],
+    ["Plotinus against the Gnostics",["p02-b1:3","p02-b1:4","p02-1:2"]],
+    ["Utilitarianism and moral trade-offs",["p03-b3:1","p03-b3:2","p03-2:1","p03-2:2"]],
+    ["Kant on duty and universal law",["p03-b2:1","p03-b2:2","p03-2:6"],"Apply Kant’s test to an example from the lecture and explain your result."],
+    ["Kierkegaard on Abraham and faith",["p04-b1:1","p04-2"]],
+    ["Heidegger and being-in-the-world",["p04-b2:3","p04-b2:4","p04-1"]],
+    ["Foucault on punishment and discipline",["p05-b1:1","p05-b1:2"]],
+    ["Colonial violence and liberation",["p06-b1:1","p06-b1:2"]],
+    ["Beauvoir and the construction of womanhood",["p07-b1:1","p07-2:1"]]
   ];
 
   const readingLinks = {
@@ -223,11 +281,17 @@ const PaideiaReading = (() => {
   const parentId = id => id.split(':')[0];
 
   function isDone(completed, id) {
+    if (id.startsWith("exercise:")) return !!completed[id];
     if (id === literatureIntro && completed[foundationIntro]) return true;
     return !!(completed[id] || completed[parentId(id)]);
   }
 
   function setDone(completed, id, checked) {
+    if (id.startsWith("exercise:")) {
+      if (checked) completed[id] = true;
+      else delete completed[id];
+      return;
+    }
     const resourceId = parentId(id);
     const items = steps({ id: resourceId });
     if (id === foundationIntro) {
@@ -259,51 +323,42 @@ const PaideiaReading = (() => {
     return Object.hasOwn(plans, resource.id) || Object.hasOwn(coursePlans, resource.id);
   }
 
-  function moduleWeeks(module) {
-    const readings = module.resources.filter(resource => Object.hasOwn(plans, resource.id)).flatMap(steps);
-    const byReference = new Map(readings.map(item => [item.id.replace(':reading:', ':'), item]));
-    const weeks = [];
+  function moduleTopics(module) {
+    const remaining = new Map(module.resources.flatMap(steps).map(item => [
+      item.id.replace(/:(?:reading|lesson):/, ':'), item
+    ]));
+    const groups = [];
+    for (const [topic, references, exercise] of topicGroups) {
+      if (!references.every(reference => remaining.has(reference))) continue;
+      const items = references.map(reference => {
+        const item = remaining.get(reference);
+        remaining.delete(reference);
+        return item;
+      });
+      if (exercise) items.push({ id: 'exercise:' + references[0], title: exercise, type: 'exercise' });
+      groups.push({ topic, items });
+    }
+    for (const item of remaining.values()) {
+      groups.push({ topic: item.portion || item.title, items: [item] });
+    }
+    return groups.map(({ topic, items }) => ({
+      topic, modId: module.id, items
+    }));
+  }
 
-    for (const group of coordinatedWeeks) {
-      if (!byReference.has(group[0][0])) continue;
-      for (const references of group) {
-        weeks.push(references.map(reference => {
-          const item = byReference.get(reference);
-          byReference.delete(reference);
-          return item;
-        }));
+  function studyTopics(modules) {
+    return modules.flatMap(moduleTopics);
+  }
+
+  function currentTopic(modules, completed) {
+    for (const module of modules) {
+      for (const group of moduleTopics(module)) {
+        const items = group.items.filter(item => !isDone(completed, item.id));
+        if (items.length) return { ...group, items };
       }
     }
-
-    for (const item of byReference.values()) weeks.push([item]);
-    return weeks.map((week, index) => week.map(item => ({
-      ...item, modId: module.id, week: index + 1
-    })));
+    return null;
   }
 
-  function pathItems(modules) {
-    return modules.flatMap(module => [
-      ...moduleWeeks(module).flat(),
-      ...module.resources.filter(resource => !Object.hasOwn(plans, resource.id)).flatMap(steps).map(resource => ({
-        ...resource, modId: module.id
-      }))
-    ]);
-  }
-
-  function currentReadings(modules, completed) {
-    const active = modules.find(module => module.resources.some(resource => !isDone(completed, resource.id)));
-    if (!active) return [];
-    const week = moduleWeeks(active).find(items => items.some(item => !isDone(completed, item.id)));
-    return week ? week.filter(item => !isDone(completed, item.id)) : [];
-  }
-
-  function currentLesson(module, completed) {
-    const lessonTypes = ['mooc', 'video', 'podcast', 'portal'];
-    return module.resources
-      .filter(resource => lessonTypes.includes(resource.type) && !Object.hasOwn(plans, resource.id))
-      .flatMap(steps)
-      .find(item => !isDone(completed, item.id));
-  }
-
-  return { isDone, setDone, pathItems, currentReadings, currentLesson };
+  return { isDone, setDone, studyTopics, currentTopic };
 })();

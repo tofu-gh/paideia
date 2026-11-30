@@ -441,13 +441,10 @@
 
     function renderMyPath() {
       const listEl = document.getElementById('mypath-list');
-      const current = PaideiaReading.currentReadings(MODULES, state.completed);
-      const active = MODULES.find(module => module.resources.some(resource => !PaideiaReading.isDone(state.completed, resource.id)));
-      const lesson = active && PaideiaReading.currentLesson(active, state.completed);
-      if (lesson?.portion) current.push({ ...lesson, modId: active.id });
-      const currentIds = new Set(current.map(item => item.id));
-      const upcoming = PaideiaReading.pathItems(MODULES).filter(item => !currentIds.has(item.id));
-      const all = [...current, ...upcoming];
+      const current = PaideiaReading.currentTopic(MODULES, state.completed);
+      const currentIds = new Set(current?.items.map(item => item.id));
+      const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
+        group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
         if (state.mpFilter === 'completed') return PaideiaReading.isDone(state.completed, r.id);
         if (state.mpFilter === 'remaining') return !PaideiaReading.isDone(state.completed, r.id);
@@ -460,21 +457,22 @@
         return;
       }
 
-      listEl.innerHTML = filtered.map(r => {
+      listEl.innerHTML = filtered.map((r, index) => {
+        const startsTopic = filtered[index - 1]?.group !== r.group;
         const checked = PaideiaReading.isDone(state.completed, r.id);
-        const badge = typeBadge(r.type);
+        const badge = r.type === "exercise" ? { label: "Practice", cls: "bg-zinc-800 text-zinc-300" } : typeBadge(r.type);
         return `
+          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}</h3>` : ''}
           <div class="px-4 py-3.5 flex items-start justify-between gap-4">
             <label class="flex items-start gap-3 cursor-pointer flex-1">
               <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-700 focus:ring-indigo-600" />
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono-code text-xs text-zinc-500">Part ${r.modId}</span>
-                  ${currentIds.has(r.id) ? '<span class="text-xs font-medium text-zinc-200">This week</span>' : ''}
-                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#a3aed9]'} underline decoration-zinc-600 underline-offset-2">${r.portion || r.title}</a>
+                  ${currentIds.has(r.id) ? '<span class="text-xs font-medium text-zinc-200">Current topic</span>' : ''}
+                  ${r.url ? `<a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#a3aed9]'} underline decoration-zinc-600 underline-offset-2">${r.portion || r.title}</a>` : `<span class="text-sm text-zinc-100">${r.title}</span>`}
                   <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
                 </div>
-                <p class="text-xs text-zinc-500 mt-0.5">${r.portion ? `${r.title} &middot; ${r.week ? `Week ${r.week} &middot; ` : ''}${r.sequence}` : r.creator}</p>
+                <p class="text-xs text-zinc-500 mt-0.5">${r.portion ? `${r.title} &middot; ${r.sequence}` : r.creator}</p>
               </div>
             </label>
           </div>

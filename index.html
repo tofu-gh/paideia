@@ -207,28 +207,19 @@
       </div>
 
 
-      <!-- ASSIGNMENTS DUE (THIS WEEK'S FOCUS) -->
+      <!-- CURRENT STUDY TOPICS -->
       <section id="assignments-due-section" class="bg-[#16181c] border border-zinc-700 rounded-xl p-6 space-y-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-4">
           <div>
-            <p class="font-mono-code text-xs uppercase tracking-wider text-[#97bfa9]">Active Weekly Focus · Auto-Updated from Progress</p>
+            <p class="font-mono-code text-xs uppercase tracking-wider text-[#97bfa9]">Current Study Topics</p>
             <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mt-0.5">Assignments Due</h2>
           </div>
           <span id="due-count-badge" class="font-mono-code text-xs px-2.5 py-1 rounded border border-zinc-700 bg-zinc-800/80 text-zinc-300 shrink-0">0 active items</span>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="space-y-2.5">
-            <h3 class="font-mono-code text-xs uppercase tracking-wider text-zinc-400">Content to Consume</h3>
-            <ul id="due-consume-list" class="space-y-2.5"></ul>
-          </div>
-          <div class="space-y-2.5">
-            <h3 class="font-mono-code text-xs uppercase tracking-wider text-zinc-400">Reading Assignments</h3>
-            <ul id="due-reading-list" class="space-y-2.5"></ul>
-          </div>
-          <div class="space-y-2.5">
-            <h3 class="font-mono-code text-xs uppercase tracking-wider text-zinc-400">Writing &amp; Deliverables</h3>
-            <ul id="due-writing-list" class="space-y-2.5"></ul>
-          </div>
+        <div id="due-topics" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        <div class="space-y-2.5">
+          <h3 class="font-mono-code text-xs uppercase tracking-wider text-zinc-400">Writing &amp; Deliverables</h3>
+          <ul id="due-writing-list" class="space-y-2.5"></ul>
         </div>
       </section>
 
@@ -1198,42 +1189,17 @@
     }
 
     function renderAssignmentsDue() {
-      const consumeEl = document.getElementById('due-consume-list');
-      const readingEl = document.getElementById('due-reading-list');
+      const topicsEl = document.getElementById('due-topics');
       const writingEl = document.getElementById('due-writing-list');
-      if (!consumeEl || !readingEl || !writingEl) return;
-
-      const dueConsume = [];
-      const dueReading = [];
+      const topics = [];
       const dueTrackDeliverables = [];
 
       TRACK_CATALOG.forEach(track => {
         const completed = readTrackProgress(track.storageKey).completed || {};
-        const activeMod = track.modules.find(m => m.resources.some(r => !PaideiaReading.isDone(completed, r.id)));
-        if (!activeMod) return;
-
-        const nextConsume = PaideiaReading.currentLesson(activeMod, completed);
-
-        if (nextConsume) {
-          dueConsume.push({
-            trackKey: track.storageKey,
-            trackName: track.name,
-            partLabel: 'Part ' + activeMod.id,
-            id: nextConsume.id,
-            title: nextConsume.title,
-            portion: nextConsume.portion,
-            sequence: nextConsume.sequence,
-            url: nextConsume.url
-          });
-        }
-        for (const reading of PaideiaReading.currentReadings(track.modules, completed)) {
-          dueReading.push({
-            ...reading,
-            trackKey: track.storageKey,
-            trackName: track.name,
-            partLabel: 'Part ' + reading.modId + ' / Week ' + reading.week
-          });
-        }
+        const group = PaideiaReading.currentTopic(track.modules, completed);
+        if (!group) return;
+        topics.push({ track, ...group });
+        const activeMod = track.modules.find(module => module.id === group.modId);
         if (activeMod.deliverable) {
           dueTrackDeliverables.push({
             trackName: track.name,
@@ -1249,32 +1215,27 @@
         if (!hubState.completed[it.id] && dueMasterWriting.length < 3) dueMasterWriting.push(it);
       }));
 
-      const totalDue = dueConsume.length + dueReading.length + dueMasterWriting.length;
+      const totalDue = topics.reduce((count, group) => count + group.items.length, 0) + dueMasterWriting.length;
       const badge = document.getElementById('due-count-badge');
       if (badge) badge.textContent = `${totalDue} active items across all 4 tracks`;
 
-      const renderTrackCard = (item) => `
-        <li class="bg-[#0e0f11] border border-zinc-800 rounded-lg p-3">
-          <label class="flex items-start gap-2.5 cursor-pointer">
-            <input type="checkbox" data-due-track="${item.trackKey}" data-due-res="${item.id}" class="mt-0.5 h-4 w-4 rounded border-zinc-600 bg-zinc-900" />
-            <div class="space-y-1">
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-zinc-100 hover:text-zinc-300 underline decoration-zinc-700 underline-offset-2 leading-snug block">${item.portion || item.title}</a>
-              ${item.portion ? `<p class="text-xs text-zinc-400">${item.title} &middot; ${item.sequence}</p>` : ''}
-              <div class="flex items-center gap-1.5">
-                <span class="font-mono-code text-[10px] text-zinc-400">${item.partLabel}</span>
-                <span class="inline-block text-[10px] font-medium px-1.5 py-0.5 rounded border ${trackBadge(item.trackName)}">${item.trackName}</span>
-              </div>
-            </div>
-          </label>
-        </li>`;
-
-      consumeEl.innerHTML = dueConsume.length
-        ? dueConsume.map(renderTrackCard).join('')
-        : '<li class="text-xs text-zinc-500 p-2">All lectures &amp; courses complete across all tracks!</li>';
-
-      readingEl.innerHTML = dueReading.length
-        ? dueReading.map(renderTrackCard).join('')
-        : '<li class="text-xs text-zinc-500 p-2">No readings are due in the current curriculum parts.</li>';
+      topicsEl.innerHTML = topics.length ? topics.map(({ track, topic, modId, items }) => `
+        <section class="bg-[#0e0f11] border border-zinc-800 rounded-lg p-4 space-y-3">
+          <p class="text-xs text-zinc-400">${track.name} &middot; Part ${modId}</p>
+          <h3 class="font-semibold text-zinc-100">${topic}</h3>
+          <ul class="space-y-3">
+            ${items.map(item => `
+              <li class="flex items-start gap-2">
+                <input type="checkbox" data-due-track="${track.storageKey}" data-due-res="${item.id}" aria-labelledby="due-title-${item.id}" class="mt-1 h-4 w-4 shrink-0" />
+                <div>
+                  ${item.url
+                    ? `<a id="due-title-${item.id}" class="block text-sm text-zinc-100 underline" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.portion || item.title}</a>`
+                    : `<p id="due-title-${item.id}" class="text-sm text-zinc-100">${item.title}</p>`}
+                  ${item.portion ? `<p class="text-xs text-zinc-400">${item.title} &middot; ${item.sequence}</p>` : ''}
+                </div>
+              </li>`).join('')}
+          </ul>
+        </section>`).join('') : '<p class="text-sm text-zinc-400">All study topics are complete.</p>';
 
       const writingHtml = dueMasterWriting.map(it => `
         <li class="bg-[#0e0f11] border border-zinc-800 rounded-lg p-3">
