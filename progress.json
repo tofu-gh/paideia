@@ -28,5 +28,12 @@
       "a-pre-3": true,
       "a-pre-4": true
     }
+  },
+  "french": {
+    "completed": {},
+    "expanded": {
+      "I": true,
+      "II": true
+    }
   }
 }

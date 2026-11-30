@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Philosophy for Independent Scholars — Personal Mirror &amp; Tracker</title>
+  <title>Philosophy — Paideia</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +28,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <button id="brand-btn" type="button" class="text-left flex items-center gap-2.5 group">
         <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-[#5c4d38] text-[#efe3cf] font-serif-display font-semibold text-base">P</span>
-        <span class="font-serif-display font-semibold text-lg sm:text-xl text-zinc-100 group-hover:text-[#d1b892] transition-colors">Philosophy for Independent Scholars</span>
+        <span class="font-serif-display font-semibold text-lg sm:text-xl text-zinc-100 group-hover:text-[#d1b892] transition-colors">Philosophy</span>
       </button>
       <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto" aria-label="Primary Navigation">
         <a href="https://tofu-gh.github.io/paideia/" class="px-2.5 py-1.5 rounded-md text-xs font-mono-code text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors whitespace-nowrap">← Hub</a>
@@ -46,10 +46,8 @@
     <section id="hero-section" class="mb-10 pb-8 border-b border-zinc-800">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         <div class="lg:col-span-8">
-          <p class="font-mono-code text-xs uppercase tracking-wider text-[#d1b892] font-medium mb-3">Personal Drive Edition · Continental &amp; Classical Philosophy B.A.</p>
-          <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight mb-4">
-            A Free, Self-Directed B.A. in Philosophy
-          </h1>
+          <p class="font-mono-code text-xs uppercase tracking-wider text-[#d1b892] font-medium mb-3">Paideia Track · 11 Parts</p>
+          <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight mb-4">Philosophy</h1>
           <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
             Your personal Drive-hosted companion to <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#d1b892] underline">Philosophy Publics</a>—covering all 11 modules from the Presocratics to Poststructuralism, paired with free university lectures, podcasts, and your Drive Library texts.
           </p>
@@ -92,7 +90,7 @@
           <span class="font-semibold">Active Sample Path:</span>
           <span id="active-path-name"></span>
         </div>
-        <button type="button" id="clear-path-btn" class="text-xs font-semibold underline hover:text-[#d1b892]">Show All 11 Modules</button>
+        <button type="button" id="clear-path-btn" class="text-xs font-semibold underline hover:text-[#d1b892]">Show All 11 Parts</button>
       </div>
 
       <div id="modules-container" class="space-y-4"></div>
@@ -133,7 +131,7 @@
           <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-done">0</span> / <span id="mp-total">0</span></div>
         </div>
         <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
-          <div class="text-xs font-mono-code text-zinc-500 mb-1">MODULES STARTED</div>
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">PARTS STARTED</div>
           <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-mods-started">0</span> / 11</div>
         </div>
         <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
@@ -157,7 +155,7 @@
       <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100">About This Personal Mirror</h2>
       <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">
         <p>
-          This Drive-hosted tracker mirrors the 11-section structure of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#d1b892] underline">Philosophy for Independent Scholars</a> (CC BY-NC-SA 4.0) so you have a unified, self-contained reference alongside your <strong>Literature</strong> and <strong>Gnosticism</strong> curriculums.
+          This Drive-hosted tracker mirrors the 11-section structure of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#d1b892] underline">Philosophy</a> (CC BY-NC-SA 4.0) so you have a unified, self-contained reference alongside your <strong>Literature</strong> and <strong>Gnosticism</strong> curriculums.
         </p>
         <p>
           Each module links directly to the Philosophy Publics portal, vetted free university courses (HarvardX, Coursera/Wesleyan, Open Yale, MIT OCW), long-running scholar podcasts (<em>History of Philosophy Without Any Gaps</em>, <em>Philosophize This!</em>, <em>SHWEP</em>), and relevant books already in your Google Drive Library.
@@ -168,7 +166,7 @@
 
   <footer class="border-t border-zinc-800 bg-[#16181c] mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <span>Philosophy for Independent Scholars · Personal Drive Companion</span>
+      <span>Philosophy · Personal Drive Companion</span>
       <span>Progress saved locally in browser</span>
     </div>
   </footer>
@@ -176,20 +174,20 @@
   <script>
     const MODULES = [
       {
-        id: '00',
+        id: 'I',
         title: 'Start Here',
         subtitle: 'Orientation, Method & Fast Tour of Philosophy',
         description: 'What philosophy is, what Continental philosophy is, and a fast tour of the whole history before you begin.',
         deliverable: '600-word synthesis note mapping Ancient, Modern, and Continental traditions in your Zettelkasten',
         resources: [
-          { id: 'p00-1', title: 'Philosophy for Independent Scholars — Start Here', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official 11-section syllabus & 112-resource portal' },
+          { id: 'p00-1', title: 'Philosophy — Start Here', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official 11-section syllabus & 112-resource portal' },
           { id: 'p00-4', title: '24.00: Problems of Philosophy', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/', note: 'Lecture notes & handouts on epistemology, ethics, metaphysics, and logic' },
           { id: 'p00-2', title: 'Philosophize This! (Chronological Tour)', creator: 'Stephen West', type: 'podcast', url: 'https://podcasts.apple.com/us/podcast/philosophize-this/id659155419', note: 'Accessible chronological tour from Presocratics to Poststructuralism' },
           { id: 'p00-3', title: 'History of Philosophy Without Any Gaps', creator: 'Prof. Peter Adamson (LMU / KCL)', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Comprehensive university-level audio history of philosophy' }
         ]
       },
       {
-        id: '01',
+        id: 'II',
         title: 'Ancient Philosophy',
         subtitle: 'Presocratics, Plato, Aristotle, Hellenistic Schools & Plotinus',
         description: 'The Presocratics, Socrates, Plato, Aristotle, the Hellenistic schools (Stoicism, Epicureanism, Skepticism), and Neoplatonism.',
@@ -202,7 +200,7 @@
         ]
       },
       {
-        id: '02',
+        id: 'III',
         title: 'Medieval Philosophy',
         subtitle: 'Christian, Islamic & Jewish Philosophy (Augustine to Scotus)',
         description: 'Christian, Islamic, and Jewish philosophy from Augustine, Avicenna, and Maimonides to Aquinas and Duns Scotus.',
@@ -213,7 +211,7 @@
         ]
       },
       {
-        id: '03',
+        id: 'IV',
         title: 'Modern Philosophy',
         subtitle: 'Descartes to Nietzsche · Rationalism, Kant, Hegel & Marx',
         description: 'The new science, rationalism & empiricism, Kant\'s critical revolution, Hegel, Marx, and Nietzsche\'s death of God.',
@@ -225,7 +223,7 @@
         ]
       },
       {
-        id: '04',
+        id: 'V',
         title: 'Phenomenology & Existentialism',
         subtitle: 'Husserl, Heidegger, Merleau-Ponty, Sartre, Beauvoir & Fanon',
         description: 'Consciousness, intentionality, being-in-the-world, anxiety, and freedom across twentieth-century Continental phenomenology.',
@@ -237,7 +235,7 @@
         ]
       },
       {
-        id: '05',
+        id: 'VI',
         title: 'French Theory',
         subtitle: 'Structuralism, Lacan, Foucault, Levinas, Derrida, Deleuze & Baudrillard',
         description: 'Language, power, différance, desire, and hyperreality in postwar French philosophy.',
@@ -249,7 +247,7 @@
         ]
       },
       {
-        id: '06',
+        id: 'VII',
         title: 'Critical Theory & Decolonial Thought',
         subtitle: 'Frankfurt School, Benjamin, Psychoanalysis & Africana Philosophy',
         description: 'The Frankfurt School, Walter Benjamin, psychoanalysis, and anticolonial and Africana philosophy.',
@@ -260,7 +258,7 @@
         ]
       },
       {
-        id: '07',
+        id: 'VIII',
         title: 'Feminist Philosophy',
         subtitle: 'Beauvoir & After · Sexual Difference, Embodiment & Critical Theory',
         description: 'Sexual difference, gender, embodiment, oppression, and feminist critical theory.',
@@ -271,7 +269,7 @@
         ]
       },
       {
-        id: '08',
+        id: 'IX',
         title: 'Electives: Death, Human Nature & Analytic Bridges',
         subtitle: 'Philosophy Courses Outside the Core Continental Sequence',
         description: 'Go deeper or sideways into metaphysics of death, philosophy of mind, and cognitive science.',
@@ -283,7 +281,7 @@
         ]
       },
       {
-        id: '09',
+        id: 'X',
         title: 'Interdisciplinary Electives',
         subtitle: 'Philosophy with History, Science, Religion & Art',
         description: 'Philosophy in conversation with history, science, religion, and art—your direct bridge to Literature and Gnosticism.',
@@ -295,7 +293,7 @@
         ]
       },
       {
-        id: '10',
+        id: 'XI',
         title: 'Capstone',
         subtitle: 'Write & Share a Philosophical Essay',
         description: 'Write and share a rigorous philosophical essay synthesizing your reading across the curriculum.',
@@ -310,22 +308,22 @@
       {
         id: 'full-ba',
         name: 'Complete Philosophy Publics B.A.',
-        modules: ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10'],
-        badge: 'All 11 Modules',
+        modules: ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'],
+        badge: 'All 11 Parts',
         summary: 'Work through the entire 11-section Philosophy Publics arc from Ancient Greece through Continental thought to the Capstone.'
       },
       {
         id: 'lit-theory-bridge',
         name: 'The Literature & Theory Bridge',
-        modules: ['00', '03', '04', '05', '07', '09'],
-        badge: '6 Modules · Pairs with Literature',
+        modules: ['I', 'IV', 'V', 'VI', 'VIII', 'X'],
+        badge: '6 Parts · Pairs with Literature',
         summary: 'Focuses on Modern Philosophy, Existentialism, French Theory (Baudrillard, Derrida, Foucault), and Feminist Philosophy.'
       },
       {
         id: 'gnostic-metaphysics',
         name: 'The Ancient & Esoteric Metaphysics Path',
-        modules: ['00', '01', '02', '04', '08', '09'],
-        badge: '6 Modules · Pairs with Gnosticism',
+        modules: ['I', 'II', 'III', 'V', 'IX', 'X'],
+        badge: '6 Parts · Pairs with Gnosticism',
         summary: 'Connects Plato, Plotinus, Medieval negative theology, Yale Death/Soul lectures, and Heidegger/Sledge directly to your Gnosticism track.'
       }
     ];
@@ -336,7 +334,7 @@
       filter: 'all',
       mpFilter: 'remaining',
       activePathId: null,
-      expanded: { '00': true, '01': true },
+      expanded: { 'I': true, 'II': true },
       completed: {}
     };
 
@@ -454,7 +452,7 @@
           <article class="bg-[#16181c] border border-zinc-800 rounded-xl overflow-hidden shadow-sm">
             <button type="button" data-toggle-mod="${mod.id}" class="w-full text-left px-5 py-4 flex items-start sm:items-center justify-between gap-4 hover:bg-[#1c1f24] transition-colors">
               <div class="flex items-start gap-3.5">
-                <span class="font-mono-code text-xs font-semibold px-2.5 py-1 rounded bg-[#262018] text-[#d1b892] border border-[#453928] shrink-0 mt-0.5">${mod.id}</span>
+                <span class="font-mono-code text-xs font-semibold px-2.5 py-1 rounded bg-[#262018] text-[#d1b892] border border-[#453928] shrink-0 mt-0.5">Part ${mod.id}</span>
                 <div>
                   <h3 class="font-serif-display text-lg sm:text-xl font-semibold text-zinc-100 leading-snug">${mod.title}</h3>
                   <p class="text-xs sm:text-sm text-zinc-500 mt-0.5">${mod.subtitle}</p>
@@ -504,7 +502,7 @@
             <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#262018] text-[#d1b892] border border-[#453928] mb-3">${p.badge}</span>
             <h3 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">${p.name}</h3>
             <p class="text-sm text-zinc-400 leading-relaxed mb-3">${p.summary}</p>
-            <p class="font-mono-code text-xs text-zinc-500">Sequence: ${p.modules.join(' → ')}</p>
+            <p class="font-mono-code text-xs text-zinc-500">Sequence: Part ${p.modules.join(' → Part ')}</p>
           </div>
           <button type="button" data-select-path="${p.id}" class="w-full py-2 px-4 rounded-lg bg-[#5c4d38] text-white text-sm font-medium hover:bg-[#6e5c44] transition-colors">
             Load This Path in Curriculum
@@ -537,7 +535,7 @@
               <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-700 text-amber-700 focus:ring-amber-600" />
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono-code text-xs text-zinc-500">Mod ${r.modId}</span>
+                  <span class="font-mono-code text-xs text-zinc-500">Part ${r.modId}</span>
                   <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#d1b892]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>
                   <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
                 </div>
@@ -719,6 +717,7 @@
         literature: 'open_lit_degree_v1',
         gnosticism: 'open_gnosticism_degree_v1',
         philosophy: 'open_philosophy_degree_v1',
+        french: 'open_french_degree_v1',
         assignments: 'paideia_assignments_v1'
       };
 
@@ -742,12 +741,12 @@
 
       function readLocalAll() {
         const out = { updatedAt: new Date().toISOString() };
-        ['literature', 'gnosticism', 'philosophy'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
           try {
             const raw = localStorage.getItem(KEYS[k]);
-            out[k] = raw ? JSON.parse(raw) : { completed: {}, expanded: { '00': true, '01': true } };
+            out[k] = raw ? JSON.parse(raw) : { completed: {}, expanded: { 'I': true, 'II': true } };
           } catch (e) {
-            out[k] = { completed: {}, expanded: { '00': true, '01': true } };
+            out[k] = { completed: {}, expanded: { 'I': true, 'II': true } };
           }
         });
         try {
@@ -761,7 +760,7 @@
 
       function applyRemoteAll(data) {
         if (!data || typeof data !== 'object') return;
-        ['literature', 'gnosticism', 'philosophy'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
           if (data[k] && typeof data[k] === 'object') {
             try { localStorage.setItem(KEYS[k], JSON.stringify(data[k])); } catch (e) {}
           }

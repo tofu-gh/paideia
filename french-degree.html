@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French — Paideia</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0e0f11;
+      color: #e6e8ec;
+    }
+    .font-serif-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-[#121417]/95 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button id="brand-btn" type="button" class="text-left flex items-center gap-2.5 group">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-[#5e3b3a] text-[#f0dcdc] font-serif-display font-semibold text-base">F</span>
+        <span class="font-serif-display font-semibold text-lg sm:text-xl text-zinc-100 group-hover:text-[#d6a6a3] transition-colors">French</span>
+      </button>
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto" aria-label="Primary Navigation">
+        <a href="https://tofu-gh.github.io/paideia/" class="px-2.5 py-1.5 rounded-md text-xs font-mono-code text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors whitespace-nowrap">← Hub</a>
+        <button type="button" data-tab="curriculum" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Curriculum</button>
+        <button type="button" data-tab="paths" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Sample Paths</button>
+        <button type="button" data-tab="mypath" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">My Path</button>
+        <button type="button" data-tab="about" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">About</button>
+        <button type="button" id="sync-open-btn" class="px-2.5 py-1.5 rounded-md border border-zinc-700 bg-zinc-800/80 text-xs font-mono-code text-zinc-300 hover:bg-zinc-700 transition-colors whitespace-nowrap">Sync: Local</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <section id="hero-section" class="mb-10 pb-8 border-b border-zinc-800">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <p class="font-mono-code text-xs uppercase tracking-wider text-[#d6a6a3] font-medium mb-3">Paideia Track · From Scratch to Academic &amp; Archival Reading</p>
+          <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight mb-4">French</h1>
+          <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+            A self-paced progression in six Parts—moving from complete beginner foundations and open university grammar through academic journal reading, nineteenth-century BnF Gallica archives, and Université Laval BCNH critical editions.
+          </p>
+        </div>
+        <div class="lg:col-span-4 bg-[#16181c] border border-zinc-800 rounded-xl p-5 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500 mb-2">
+            <span>MY FRENCH PROGRESS</span>
+            <span id="hero-progress-pct" class="text-[#d6a6a3] font-semibold">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-zinc-800/80 rounded-full overflow-hidden mb-3">
+            <div id="hero-progress-bar" class="h-full bg-[#b57b78] transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-sm text-zinc-300">
+            <span><strong id="hero-completed-count">0</strong> of <strong id="hero-total-count">0</strong> resources</span>
+            <button type="button" id="jump-mypath-btn" class="text-xs font-medium text-[#d6a6a3] hover:underline">Open My Path →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: CURRICULUM -->
+    <section id="view-curriculum" class="tab-view space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#16181c] border border-zinc-800 rounded-xl p-4">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by resource type">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">All Resources</button>
+          <button type="button" data-filter="mooc" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Open Courses</button>
+          <button type="button" data-filter="archive" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Free Archives</button>
+          <button type="button" data-filter="book" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Books Needed</button>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="expand-all-btn" class="px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Expand All</button>
+          <button type="button" id="collapse-all-btn" class="px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Collapse All</button>
+        </div>
+      </div>
+
+      <div id="active-path-banner" class="hidden flex items-center justify-between gap-4 bg-[#291a1a] border border-[#472e2e] text-[#f0dcdc] rounded-xl px-4 py-3 text-sm">
+        <div>
+          <span class="font-semibold">Active Sample Path:</span>
+          <span id="active-path-name"></span>
+        </div>
+        <button type="button" id="clear-path-btn" class="text-xs font-semibold underline hover:text-white">Show All 6 Parts</button>
+      </div>
+
+      <div id="modules-container" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 2: SAMPLE PATHS -->
+    <section id="view-paths" class="tab-view hidden space-y-6">
+      <div class="max-w-2xl">
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-2">Sample Paths</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">Follow the complete six-Part sequence from scratch, or focus specifically on academic reading and archival research.</p>
+      </div>
+      <div id="paths-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- TAB 3: MY PATH -->
+    <section id="view-mypath" class="tab-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-1">My Path &amp; Progress</h2>
+          <p class="text-zinc-400 text-sm">Synced via GitHub Cloud Sync when connected, and saved locally in your browser.</p>
+        </div>
+        <button type="button" id="reset-trigger-btn" class="px-3.5 py-2 rounded-lg border border-[#4a2b30] text-[#d4969e] text-xs font-medium hover:bg-[#29181b]">Reset Progress</button>
+      </div>
+
+      <div id="reset-confirm-box" class="hidden bg-[#29181b] border border-[#4a2b30] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-sm text-[#e3b3b9] font-medium">Clear all checked French resources? This cannot be undone.</p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="reset-cancel-btn" class="px-3 py-1.5 rounded-lg bg-[#16181c] border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Cancel</button>
+          <button type="button" id="reset-confirm-btn" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-medium hover:bg-rose-800">Yes, Reset</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">RESOURCES COMPLETED</div>
+          <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-done">0</span> / <span id="mp-total">0</span></div>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">PARTS STARTED</div>
+          <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-mods-started">0</span> / 6</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
+        <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
+        <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
+      </div>
+
+      <div id="mypath-list" class="bg-[#16181c] border border-zinc-800 rounded-xl divide-y divide-zinc-800/70"></div>
+    </section>
+
+    <!-- TAB 4: ABOUT -->
+    <section id="view-about" class="tab-view hidden max-w-3xl space-y-6">
+      <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100">About This Track</h2>
+      <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">
+        <p>
+          <strong>French</strong> is designed to take you from complete beginner to independent reading of Francophone academic journals, nineteenth-century BnF Gallica archives, and Université Laval's BCNH critical editions—supporting your Literature, Gnosticism, and Philosophy tracks without forcing fixed calendar deadlines.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800 bg-[#16181c] mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <span>Paideia · French</span>
+      <span>Progress synced via GitHub Cloud Sync &amp; local browser storage</span>
+    </div>
+  </footer>
+
+  <!-- Cloud Sync Modal -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#16181c] border border-zinc-800 rounded-xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-serif-display text-2xl font-semibold text-zinc-100">GitHub Cloud Sync</h2>
+          <p class="text-xs text-zinc-400 mt-1">Syncs <code>progress.json</code> in <code>tofu-gh/paideia</code> across all your devices.</p>
+        </div>
+        <button type="button" id="sync-close-btn" class="text-zinc-400 hover:text-zinc-100 text-lg leading-none px-1">×</button>
+      </div>
+      <div class="space-y-2">
+        <label for="sync-token-input" class="block text-xs font-mono-code text-zinc-400">FINE-GRAINED GITHUB TOKEN (SAVED ONLY IN THIS BROWSER)</label>
+        <input id="sync-token-input" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-lg bg-[#0e0f11] border border-zinc-700 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-400" />
+        <p id="sync-status-msg" class="text-xs text-zinc-400 min-h-[1rem]"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="sync-save-token-btn" class="px-3.5 py-2 rounded-lg bg-zinc-200 text-zinc-950 text-xs font-semibold hover:bg-white transition-colors">Save &amp; Sync Now</button>
+        <button type="button" id="sync-pull-btn" class="px-3 py-2 rounded-lg border border-zinc-700 text-xs font-medium text-zinc-300 hover:bg-zinc-800">Pull from GitHub</button>
+        <button type="button" id="sync-clear-token-btn" class="px-3 py-2 rounded-lg border border-[#4a2b30] text-xs font-medium text-[#d4969e] hover:bg-[#29181b]">Disconnect</button>
+      </div>
+      <div class="pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
+        <span class="text-xs text-zinc-500">Manual JSON backup:</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="sync-export-btn" class="px-2.5 py-1.5 rounded-md border border-zinc-700 text-xs text-zinc-300 hover:bg-zinc-800">Export</button>
+          <label class="px-2.5 py-1.5 rounded-md border border-zinc-700 text-xs text-zinc-300 hover:bg-zinc-800 cursor-pointer">
+            Import
+            <input id="sync-import-input" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MODULES = [
+      {
+        id: 'I',
+        title: 'Foundations (A1)',
+        subtitle: 'Core Pronunciation, Vocabulary & First-Semester Grammar',
+        description: 'Build core French syntax, high-frequency vocabulary, and listening comprehension from scratch.',
+        deliverable: 'Complete core A1 grammar chapters and establish daily Lingvist vocabulary drills',
+        resources: [
+          { id: 'f01-1', title: 'Lingvist French', creator: 'Lingvist', type: 'mooc', url: 'https://lingvist.com/course/learn-french-online/', note: 'Daily spaced-repetition vocabulary drills' },
+          { id: 'f01-2', title: 'Français interactif (Open University Course)', creator: 'University of Texas at Austin (COERLL)', type: 'mooc', url: 'https://www.laits.utexas.edu/fi/', note: '320 videos, phonetics audio, and free downloadable PDF textbook' },
+          { id: 'f01-3', title: "Tex's French Grammar", creator: 'University of Texas at Austin', type: 'mooc', url: 'https://www.laits.utexas.edu/tex/', note: 'Comprehensive free grammar reference with self-correcting exercises' },
+          { id: 'f01-4', title: 'TV5MONDE Apprendre — Niveau A1 Débutant', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/a1-debutant', note: 'Free interactive video listening exercises' }
+        ]
+      },
+      {
+        id: 'II',
+        title: 'Elementary Consolidation (A2)',
+        subtitle: 'Past Tenses, Pronouns & Structured Grammar',
+        description: 'Consolidate passé composé, imparfait, object pronouns, and everyday reading fluency.',
+        deliverable: 'Complete A1/A2 grammar workbook exercises and 5 short French-to-English summaries',
+        resources: [
+          { id: 'f02-1', title: 'TV5MONDE Apprendre — Niveau A2 Élémentaire', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/a2-elementaire', note: 'Free interactive A2 video & comprehension drills' },
+          { id: 'f02-2', title: 'Practice Makes Perfect: Complete French All-in-One (3rd ed.)', creator: 'Annie Heminway', type: 'book', url: 'https://www.vitalsource.com/products/practice-makes-perfect-complete-french-annie-heminway-v9781260121049', note: 'Choose 1 structured grammar workbook' },
+          { id: 'f02-3', title: 'Grammaire progressive du français — Niveau débutant (A1) / intermédiaire (A2/B1)', creator: 'Maïa Grégoire (CLE International)', type: 'book', url: 'https://www.cle-international.com/grammaire-progressive-du-francais-niveau-debutant-a1-livre-audio-telechargeable-appli-web-9782090398502', note: 'Alternative structured French grammar series + Corrigés' }
+        ]
+      },
+      {
+        id: 'III',
+        title: 'Academic Reading Bridge (B1)',
+        subtitle: 'Programmed Reading for Humanities Scholarship',
+        description: 'Transition from conversational French to decoding complex academic prose, literary tenses (passé simple), and scholarly syntax.',
+        deliverable: 'Complete French for Reading and translate 2 short humanities excerpts without machine translation',
+        resources: [
+          { id: 'f03-1', title: 'French for Reading', creator: 'Karl C. Sandberg & Eddison C. Tatham', type: 'book', url: 'https://www.biblio.com/9780133316032', note: 'Gold-standard programmed textbook for graduate reading exams' },
+          { id: 'f03-2', title: 'TV5MONDE Apprendre — Niveau B1 Intermédiaire', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/b1-intermediaire', note: 'Free B1 news, history, and culture comprehension exercises' }
+        ]
+      },
+      {
+        id: 'IV',
+        title: 'Francophone Academic Journals (B2)',
+        subtitle: 'Independent Reading of Peer-Reviewed Scholarship',
+        description: 'Read and critique peer-reviewed French religious studies, literary criticism, and philosophy articles directly in French.',
+        deliverable: '2,400-word Francophone Journal Précis Dossier (3 × 800w critiques without machine translation)',
+        resources: [
+          { id: 'f04-1', title: 'Érudit — Laval théologique et philosophique', creator: 'Érudit', type: 'archive', url: 'https://www.erudit.org/fr/revues/ltp/1994-v50-n2-ltp2149/400847ar.pdf', note: 'Open-access Francophone theology & philosophy articles' },
+          { id: 'f04-2', title: 'Persée Digital Humanities Portal', creator: 'Persée', type: 'archive', url: 'https://info.persee.fr/persee-portal/?lang=en', note: 'Open-access archive of French humanities journals' },
+          { id: 'f04-3', title: 'TV5MONDE Apprendre — Niveau B2 Avancé', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/b2-avance', note: 'Advanced comprehension & critical analysis exercises' }
+        ]
+      },
+      {
+        id: 'V',
+        title: 'Nineteenth-Century Archival Primary Texts',
+        subtitle: 'BnF Gallica & Neo-Gnostic / Literary Sources',
+        description: 'Work directly with nineteenth-century French digitized books and periodicals from the Bibliothèque nationale de France.',
+        deliverable: '3,500-word Archival Historiography Essay citing Gallica ARK permalinks',
+        resources: [
+          { id: 'f05-1', title: 'Gallica (BnF) — 19th-C French Gnostic & Literary Works', creator: 'Bibliothèque nationale de France', type: 'archive', url: 'https://gallica.bnf.fr/accueil/en/html/accueil-en', note: 'Free archival scans: Doinel, Fabré-Palaprat, Bricaud, Guénon, Flaubert' },
+          { id: 'f05-2', title: 'Gnostic Philosophy & Western Esotericism', creator: 'Tobias Churton; Faivre & Hanegraaff', type: 'book', url: 'https://www.nypl.org/', note: 'Secondary context for the French esoteric revival (NYPL / print)' }
+        ]
+      },
+      {
+        id: 'VI',
+        title: 'Critical Editions & Commentary',
+        subtitle: 'Université Laval BCNH & Pléiade Apparatus',
+        description: 'Engage the premier Francophone critical commentaries on Nag Hammadi and compare their philological choices against English translations.',
+        deliverable: '3,100-word BCNH Critical Commentary Comparison',
+        resources: [
+          { id: 'f06-1', title: 'Université Laval BCNH Critical Editions', creator: 'Bibliothèque copte de Nag Hammadi', type: 'archive', url: 'https://www.naghammadi.org/en/bcnh', note: 'Textes 5, 21, 32 (pair with NYPL / Interlibrary Loan)' },
+          { id: 'f06-2', title: 'Écrits gnostiques (Bibliothèque de la Pléiade)', creator: 'Jean-Pierre Mahé & Paul-Hubert Poirier (eds.)', type: 'book', url: 'https://www.nypl.org/', note: 'Consult via NYPL / Interlibrary Loan' }
+        ]
+      }
+    ];
+
+    const SAMPLE_PATHS = [
+      {
+        id: 'complete',
+        name: 'Complete French Sequence',
+        modules: ['I', 'II', 'III', 'IV', 'V', 'VI'],
+        badge: 'All 6 Parts',
+        summary: 'Start from zero in Part I and build steadily to reading peer-reviewed French journals, BnF Gallica archives, and Laval BCNH editions.'
+      },
+      {
+        id: 'reading-fast',
+        name: 'Academic Reading Fast Track',
+        modules: ['I', 'III', 'IV', 'VI'],
+        badge: '4 Parts · Scholarly Focus',
+        summary: 'Focuses on grammar recognition, French for Reading, and direct engagement with Érudit, Persée, and BCNH commentaries.'
+      }
+    ];
+
+    const STORAGE_KEY = 'open_french_degree_v1';
+    let state = {
+      activeTab: 'curriculum',
+      filter: 'all',
+      mpFilter: 'remaining',
+      activePathId: null,
+      expanded: { 'I': true, 'II': true },
+      completed: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.completed && typeof parsed.completed === 'object') state.completed = parsed.completed;
+            if (parsed.expanded && typeof parsed.expanded === 'object') state.expanded = parsed.expanded;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completed: state.completed,
+          expanded: state.expanded
+        }));
+      } catch (e) {}
+    }
+
+    function getAllResources() {
+      const list = [];
+      MODULES.forEach(m => m.resources.forEach(r => list.push({ ...r, modId: m.id, modTitle: m.title })));
+      return list;
+    }
+
+    function typeBadge(type) {
+      const map = {
+        mooc: { label: 'Open Course', cls: 'bg-[#1c2030] text-[#a3aed9] border-[#303752]' },
+        archive: { label: 'Free Archive', cls: 'bg-[#19232b] text-[#8db4cf] border-[#2b3c4a]' },
+        book: { label: 'Book Needed', cls: 'bg-zinc-800/80 text-zinc-300 border-zinc-700' }
+      };
+      return map[type] || map.book;
+    }
+
+    function updateProgressUI() {
+      const all = getAllResources();
+      const total = all.length;
+      const done = all.filter(r => state.completed[r.id]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('hero-progress-pct').textContent = `${pct}%`;
+      document.getElementById('hero-progress-bar').style.width = `${pct}%`;
+      document.getElementById('hero-completed-count').textContent = String(done);
+      document.getElementById('hero-total-count').textContent = String(total);
+      const startedMods = MODULES.filter(m => m.resources.some(r => state.completed[r.id])).length;
+      document.getElementById('mp-done').textContent = String(done);
+      document.getElementById('mp-total').textContent = String(total);
+      document.getElementById('mp-mods-started').textContent = String(startedMods);
+    }
+
+    function renderTabs() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+          isActive ? 'bg-[#5e3b3a] text-white' : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
+        }`;
+      });
+      document.querySelectorAll('.tab-view').forEach(view => {
+        view.classList.toggle('hidden', view.id !== `view-${state.activeTab}`);
+      });
+    }
+
+    function renderFilters() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === state.filter;
+        btn.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          isActive ? 'bg-zinc-200 text-zinc-950' : 'bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700'
+        }`;
+      });
+      document.querySelectorAll('.mp-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.mpfilter === state.mpFilter;
+        btn.className = `mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          isActive ? 'bg-zinc-200 text-zinc-950' : 'bg-[#16181c] border border-zinc-800 text-zinc-300 hover:bg-zinc-800/60'
+        }`;
+      });
+    }
+
+    function renderCurriculum() {
+      const container = document.getElementById('modules-container');
+      const activePath = SAMPLE_PATHS.find(p => p.id === state.activePathId);
+      const banner = document.getElementById('active-path-banner');
+      if (activePath) {
+        banner.classList.remove('hidden');
+        document.getElementById('active-path-name').textContent = `${activePath.name} (${activePath.modules.join(' → ')})`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const visibleModules = MODULES.filter(m => !activePath || activePath.modules.includes(m.id));
+      container.innerHTML = visibleModules.map(mod => {
+        const filteredResources = mod.resources.filter(r => state.filter === 'all' || r.type === state.filter);
+        if (state.filter !== 'all' && filteredResources.length === 0) return '';
+        const modDone = mod.resources.filter(r => state.completed[r.id]).length;
+        const isOpen = !!state.expanded[mod.id];
+
+        return `
+          <article class="bg-[#16181c] border border-zinc-800 rounded-xl overflow-hidden shadow-sm">
+            <button type="button" data-toggle-mod="${mod.id}" class="w-full text-left px-5 py-4 flex items-start sm:items-center justify-between gap-4 hover:bg-zinc-800/50 transition-colors">
+              <div class="flex items-start gap-3.5">
+                <span class="font-mono-code text-xs font-semibold px-2.5 py-1 rounded bg-[#291a1a] text-[#d6a6a3] border border-[#472e2e] shrink-0 mt-0.5">Part ${mod.id}</span>
+                <div>
+                  <h3 class="font-serif-display text-lg sm:text-xl font-semibold text-zinc-100 leading-snug">${mod.title}</h3>
+                  <p class="text-xs sm:text-sm text-zinc-500 mt-0.5">${mod.subtitle}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="font-mono-code text-xs text-zinc-400">${modDone}/${mod.resources.length}</span>
+                <span class="text-zinc-500 text-sm">${isOpen ? '−' : '+'}</span>
+              </div>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} border-t border-zinc-800/80 px-5 py-5 space-y-4">
+              <p class="text-sm text-zinc-400 leading-relaxed">${mod.description}</p>
+              <div class="bg-[#1c1f24] border border-zinc-800 rounded-lg px-4 py-3 text-xs sm:text-sm text-zinc-200">
+                <span class="font-semibold text-[#d6a6a3]">Deliverable Gate:</span> ${mod.deliverable}
+              </div>
+              <ul class="divide-y divide-zinc-800/70">
+                ${filteredResources.map(r => {
+                  const badge = typeBadge(r.type);
+                  const checked = !!state.completed[r.id];
+                  return `
+                    <li class="py-3 flex items-start justify-between gap-4">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1">
+                        <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-600 text-[#b57b78]" />
+                        <div>
+                          <div class="flex flex-wrap items-center gap-2">
+                            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#d6a6a3]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
+                          </div>
+                          <p class="text-xs text-zinc-500 mt-0.5">${r.creator} · ${r.note}</p>
+                        </div>
+                      </label>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPaths() {
+      const container = document.getElementById('paths-container');
+      container.innerHTML = SAMPLE_PATHS.map(p => `
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+          <div>
+            <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#291a1a] text-[#d6a6a3] border border-[#472e2e] mb-3">${p.badge}</span>
+            <h3 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">${p.name}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-3">${p.summary}</p>
+            <p class="font-mono-code text-xs text-zinc-500">Sequence: Part ${p.modules.join(' → Part ')}</p>
+          </div>
+          <button type="button" data-select-path="${p.id}" class="w-full py-2 px-4 rounded-lg bg-[#5e3b3a] text-white text-sm font-medium hover:bg-[#734a48] transition-colors">
+            Load This Path in Curriculum
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderMyPath() {
+      const listEl = document.getElementById('mypath-list');
+      const all = getAllResources();
+      const filtered = all.filter(r => {
+        if (state.mpFilter === 'completed') return !!state.completed[r.id];
+        if (state.mpFilter === 'remaining') return !state.completed[r.id];
+        return true;
+      });
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-sm text-zinc-500 text-center">No resources match this filter yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(r => {
+        const checked = !!state.completed[r.id];
+        const badge = typeBadge(r.type);
+        return `
+          <div class="px-4 py-3.5 flex items-start justify-between gap-4">
+            <label class="flex items-start gap-3 cursor-pointer flex-1">
+              <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-600 text-[#b57b78]" />
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono-code text-xs text-zinc-500">Part ${r.modId}</span>
+                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#d6a6a3]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
+                </div>
+                <p class="text-xs text-zinc-500 mt-0.5">${r.creator}</p>
+              </div>
+            </label>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderFilters();
+      renderCurriculum();
+      renderPaths();
+      renderMyPath();
+      updateProgressUI();
+    }
+
+    document.addEventListener('click', e => {
+      const tabBtn = e.target.closest('.nav-tab');
+      if (tabBtn) { state.activeTab = tabBtn.dataset.tab; renderTabs(); return; }
+      if (e.target.closest('#brand-btn')) { state.activeTab = 'curriculum'; renderTabs(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (e.target.closest('#jump-mypath-btn')) { state.activeTab = 'mypath'; renderTabs(); return; }
+      const filterBtn = e.target.closest('.filter-btn');
+      if (filterBtn) { state.filter = filterBtn.dataset.filter; renderFilters(); renderCurriculum(); return; }
+      const mpFilterBtn = e.target.closest('.mp-filter-btn');
+      if (mpFilterBtn) { state.mpFilter = mpFilterBtn.dataset.mpfilter; renderFilters(); renderMyPath(); return; }
+      const toggleMod = e.target.closest('[data-toggle-mod]');
+      if (toggleMod) { const id = toggleMod.dataset.toggleMod; state.expanded[id] = !state.expanded[id]; saveState(); renderCurriculum(); return; }
+      if (e.target.closest('#expand-all-btn')) { MODULES.forEach(m => { state.expanded[m.id] = true; }); saveState(); renderCurriculum(); return; }
+      if (e.target.closest('#collapse-all-btn')) { MODULES.forEach(m => { state.expanded[m.id] = false; }); saveState(); renderCurriculum(); return; }
+      const pathBtn = e.target.closest('[data-select-path]');
+      if (pathBtn) {
+        state.activePathId = pathBtn.dataset.selectPath;
+        const p = SAMPLE_PATHS.find(x => x.id === state.activePathId);
+        if (p) p.modules.forEach(id => { state.expanded[id] = true; });
+        state.activeTab = 'curriculum';
+        saveState();
+        renderAll();
+        return;
+      }
+      if (e.target.closest('#clear-path-btn')) { state.activePathId = null; renderCurriculum(); return; }
+      if (e.target.closest('#reset-trigger-btn')) { document.getElementById('reset-confirm-box').classList.remove('hidden'); return; }
+      if (e.target.closest('#reset-cancel-btn')) { document.getElementById('reset-confirm-box').classList.add('hidden'); return; }
+      if (e.target.closest('#reset-confirm-btn')) { state.completed = {}; saveState(); document.getElementById('reset-confirm-box').classList.add('hidden'); renderAll(); }
+    });
+
+    document.addEventListener('change', e => {
+      if (e.target.matches('input[type="checkbox"][data-res-id]')) {
+        const id = e.target.dataset.resId;
+        if (e.target.checked) state.completed[id] = true;
+        else delete state.completed[id];
+        saveState();
+        updateProgressUI();
+        renderCurriculum();
+        renderMyPath();
+      }
+    });
+
+    loadState();
+    renderAll();
+  </script>
+
+  <script>
+    (function() {
+      const GH_OWNER = 'tofu-gh';
+      const GH_REPO = 'paideia';
+      const GH_PATH = 'progress.json';
+      const TOKEN_KEY = 'paideia_gh_token';
+      const SECTION = 'french';
+      const KEYS = {
+        literature: 'open_lit_degree_v1',
+        gnosticism: 'open_gnosticism_degree_v1',
+        philosophy: 'open_philosophy_degree_v1',
+        french: 'open_french_degree_v1',
+        assignments: 'paideia_assignments_v1'
+      };
+      let syncTimer = null;
+
+      function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+      function setToken(val) { try { if (val) localStorage.setItem(TOKEN_KEY, val.trim()); else localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+      function setStatus(pillText, detailText) {
+        const btn = document.getElementById('sync-open-btn');
+        const msg = document.getElementById('sync-status-msg');
+        if (btn && pillText) btn.textContent = pillText;
+        if (msg && detailText !== undefined) msg.textContent = detailText;
+      }
+      function readLocalAll() {
+        const out = { updatedAt: new Date().toISOString() };
+        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+          try { const raw = localStorage.getItem(KEYS[k]); out[k] = raw ? JSON.parse(raw) : { completed: {}, expanded: {} }; }
+          catch (e) { out[k] = { completed: {}, expanded: {} }; }
+        });
+        try { const rawA = localStorage.getItem(KEYS.assignments); out.assignments = { completed: rawA ? JSON.parse(rawA) : {} }; }
+        catch (e) { out.assignments = { completed: {} }; }
+        return out;
+      }
+      function applyRemoteAll(data) {
+        if (!data || typeof data !== 'object') return;
+        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+          if (data[k] && typeof data[k] === 'object') { try { localStorage.setItem(KEYS[k], JSON.stringify(data[k])); } catch (e) {} }
+        });
+        if (data.assignments && data.assignments.completed && typeof data.assignments.completed === 'object') {
+          try { localStorage.setItem(KEYS.assignments, JSON.stringify(data.assignments.completed)); } catch (e) {}
+        }
+        if (typeof loadState === 'function') loadState();
+        if (typeof renderAll === 'function') renderAll();
+      }
+      function b64EncodeUnicode(str) { return btoa(unescape(encodeURIComponent(str))); }
+      function b64DecodeUnicode(b64) { return decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))); }
+
+      async function fetchRemoteFile() {
+        const token = getToken();
+        const headers = { 'Accept': 'application/vnd.github+json' };
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+        const url = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH + '?t=' + Date.now();
+        const res = await fetch(url, { headers, cache: 'no-store' });
+        if (res.status === 404) return { sha: null, data: null };
+        if (!res.ok) throw new Error('GitHub HTTP ' + res.status);
+        const json = await res.json();
+        return { sha: json.sha, data: JSON.parse(b64DecodeUnicode(json.content || '')) };
+      }
+
+      async function pullProgress(silent) {
+        if (!silent) setStatus('Syncing…', 'Pulling progress.json from GitHub…');
+        try {
+          const { data } = await fetchRemoteFile();
+          if (data) {
+            applyRemoteAll(data);
+            const hasTok = !!getToken();
+            setStatus(hasTok ? 'Synced ✓' : 'Read-Only', hasTok ? 'Synced from GitHub.' : 'Loaded from GitHub. Add your token to save changes.');
+          } else {
+            setStatus(getToken() ? 'Sync Ready' : 'Sync: Local', 'No remote progress.json found yet.');
+          }
+        } catch (e) {
+          setStatus(getToken() ? 'Sync Offline' : 'Sync: Local', 'Could not reach GitHub API (' + e.message + ').');
+        }
+      }
+
+      async function pushProgress() {
+        const token = getToken();
+        if (!token) { setStatus('Sync: Local', 'Saved locally.'); return; }
+        setStatus('Syncing…', 'Saving progress.json to GitHub…');
+        try {
+          const { sha, data: remoteData } = await fetchRemoteFile();
+          const localAll = readLocalAll();
+          const merged = (remoteData && typeof remoteData === 'object') ? Object.assign({}, remoteData) : localAll;
+          merged.updatedAt = new Date().toISOString();
+          merged[SECTION] = localAll[SECTION];
+          const body = { message: 'Sync Paideia progress (french)', content: b64EncodeUnicode(JSON.stringify(merged, null, 2)) };
+          if (sha) body.sha = sha;
+          const res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH, {
+            method: 'PUT',
+            headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) throw new Error('GitHub HTTP ' + res.status);
+          setStatus('Synced ✓', 'Saved to tofu-gh/paideia/progress.json.');
+        } catch (e) {
+          setStatus('Sync Error', 'Save failed (' + e.message + ').');
+        }
+      }
+
+      function schedulePush() {
+        if (!getToken()) return;
+        setStatus('Syncing…');
+        if (syncTimer) clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => { pushProgress(); }, 700);
+      }
+
+      document.addEventListener('click', e => {
+        if (e.target.closest('#sync-open-btn')) { document.getElementById('sync-token-input').value = getToken(); document.getElementById('sync-modal').classList.remove('hidden'); return; }
+        if (e.target.closest('#sync-close-btn') || e.target.id === 'sync-modal') { document.getElementById('sync-modal').classList.add('hidden'); return; }
+        if (e.target.closest('#sync-save-token-btn')) { const val = (document.getElementById('sync-token-input').value || '').trim(); setToken(val); if (val) pushProgress(); else setStatus('Sync: Local', 'Token cleared.'); return; }
+        if (e.target.closest('#sync-pull-btn')) { pullProgress(false); return; }
+        if (e.target.closest('#sync-clear-token-btn')) { setToken(''); document.getElementById('sync-token-input').value = ''; setStatus('Sync: Local', 'Disconnected.'); return; }
+        if (e.target.closest('#sync-export-btn')) {
+          const blob = new Blob([JSON.stringify(readLocalAll(), null, 2)], { type: 'application/json' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'paideia-progress.json'; a.click(); URL.revokeObjectURL(a.href);
+          setStatus(null, 'Exported paideia-progress.json.'); return;
+        }
+        if (e.target.closest('#reset-confirm-btn')) schedulePush();
+      });
+
+      document.addEventListener('change', e => {
+        if (e.target.matches('input[type="checkbox"][data-res-id]')) { schedulePush(); return; }
+        if (e.target.id === 'sync-import-input' && e.target.files && e.target.files[0]) {
+          const reader = new FileReader();
+          reader.onload = () => { try { applyRemoteAll(JSON.parse(reader.result)); setStatus(null, 'Imported.'); schedulePush(); } catch (err) { setStatus(null, 'Invalid JSON.'); } };
+          reader.readAsText(e.target.files[0]);
+        }
+      });
+
+      pullProgress(true);
+    })();
+  </script>
+</body>
+</html>
