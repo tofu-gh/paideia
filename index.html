@@ -164,9 +164,14 @@
             <strong id="ov-assign-done" class="text-zinc-200">0</strong> of <strong id="ov-assign-total" class="text-zinc-200">0</strong> tasks completed · <strong id="ov-words-done" class="text-zinc-200">0</strong> / <strong id="ov-words-total" class="text-zinc-200">67,300</strong> gated words logged.
           </p>
         </div>
-        <button type="button" id="open-assignments-btn" class="px-5 py-2.5 rounded-lg bg-zinc-200 text-zinc-950 text-sm font-semibold hover:bg-white transition-colors shrink-0">
-          Open Assignment Tracker →
-        </button>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" id="open-due-btn" class="px-5 py-2.5 rounded-lg bg-zinc-200 text-zinc-950 text-sm font-semibold hover:bg-white transition-colors">
+            Assignments Due →
+          </button>
+          <button type="button" id="open-assignments-btn" class="px-4 py-2.5 rounded-lg border border-zinc-700 text-zinc-200 text-sm font-medium hover:bg-zinc-800 transition-colors">
+            Full Tracker
+          </button>
+        </div>
       </section>
 
       <!-- Workspace Reference Links -->
@@ -200,6 +205,32 @@
           <button type="button" id="assign-reset-confirm" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-xs font-medium hover:bg-rose-700">Yes, Reset</button>
         </div>
       </div>
+
+
+      <!-- ASSIGNMENTS DUE (THIS WEEK'S FOCUS) -->
+      <section id="assignments-due-section" class="bg-[#16181c] border border-zinc-700 rounded-xl p-6 space-y-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-4">
+          <div>
+            <p class="font-mono-code text-xs uppercase tracking-wider text-[#97bfa9]">Active Weekly Focus · Auto-Updated from Progress</p>
+            <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mt-0.5">Assignments Due</h2>
+          </div>
+          <span id="due-count-badge" class="font-mono-code text-xs px-2.5 py-1 rounded border border-zinc-700 bg-zinc-800/80 text-zinc-300 shrink-0">0 active items</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="space-y-2.5">
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-zinc-400">Content to Consume</h3>
+            <ul id="due-consume-list" class="space-y-2.5"></ul>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-zinc-400">Reading Assignments</h3>
+            <ul id="due-reading-list" class="space-y-2.5"></ul>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="font-mono-code text-xs uppercase tracking-wider text-zinc-400">Writing &amp; Deliverables</h3>
+            <ul id="due-writing-list" class="space-y-2.5"></ul>
+          </div>
+        </div>
+      </section>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
@@ -599,6 +630,7 @@
         document.getElementById('assign-reset-box').classList.add('hidden');
         updateAssignmentStats();
         renderAssignments();
+        renderAssignmentsDue();
       }
     });
 
@@ -610,9 +642,135 @@
         saveAssignments();
         updateAssignmentStats();
         renderAssignments();
+        renderAssignmentsDue();
       }
     });
 
+
+
+    const DUE_CONSUME_QUEUE = [
+      { trackKey: 'open_lit_degree_v1', trackName: 'Literature', id: 'r00-7', title: 'Yale ENGL 300 Lecture 1: Theory of Literature', url: 'https://oyc.yale.edu/english/engl-300/lecture-1' },
+      { trackKey: 'open_lit_degree_v1', trackName: 'Literature', id: 'r00-8', title: 'CrashCourse Literature: How and Why We Read', url: 'https://www.youtube.com/watch?v=MSYw502dJNY&list=PL8dPuuaLjXtOeEc9ME62zTfqc0h6Pe8vb' },
+      { trackKey: 'open_gnosticism_degree_v1', trackName: 'Gnosticism', id: 'g00-1', title: 'Johannite School (Core Courses)', url: 'https://www.johannite.org/learn/' },
+      { trackKey: 'open_gnosticism_degree_v1', trackName: 'Gnosticism', id: 'g01-1', title: 'Yale RLST 145: Old Testament (Hebrew Bible)', url: 'https://oyc.yale.edu/religious-studies/rlst-145' },
+      { trackKey: 'open_philosophy_degree_v1', trackName: 'Philosophy', id: 'p00-2', title: 'Philosophize This! (Chronological Tour)', url: 'https://podcasts.apple.com/us/podcast/philosophize-this/id659155419' },
+      { trackKey: 'open_philosophy_degree_v1', trackName: 'Philosophy', id: 'p00-3', title: 'History of Philosophy Without Any Gaps', url: 'https://historyofphilosophy.net/' },
+      { trackKey: 'open_french_degree_v1', trackName: 'French', id: 'f01-2', title: 'UT Austin Français interactif (A1)', url: 'https://www.laits.utexas.edu/fi/' },
+      { trackKey: 'open_french_degree_v1', trackName: 'French', id: 'f01-4', title: 'TV5MONDE Apprendre (A1 Débutant)', url: 'https://apprendre.tv5monde.com/fr/exercices/a1-debutant' }
+    ];
+
+    const DUE_READING_QUEUE = [
+      { trackKey: 'open_lit_degree_v1', trackName: 'Literature', id: 'r00-4', title: 'How to Take Smart Notes (Chs. 10–12)', url: 'https://drive.google.com/file/d/1MKaC9YQr2NdmkNiD5wbGXJQQq5RJRHdC/view?usp=drivesdk' },
+      { trackKey: 'open_lit_degree_v1', trackName: 'Literature', id: 'r00-3', title: 'How to Read a Book (Chs. 6–11)', url: 'https://drive.google.com/file/d/1NNDPwIoO0B3HDmq8fP7UrAhi8GI0kHu9/view?usp=drivesdk' },
+      { trackKey: 'open_lit_degree_v1', trackName: 'Literature', id: 'r00-5', title: 'They Say / I Say (Chs. 1–7)', url: 'https://drive.google.com/file/d/14pZBaVbivn37LDQHqMZyMnV21vDseZS6/view?usp=drivesdk' },
+      { trackKey: 'open_lit_degree_v1', trackName: 'Literature', id: 'r00-6', title: 'The Craft of Research (Parts II–III)', url: 'https://drive.google.com/file/d/1YkiegoO9BXpOdNSw-xfBubAJX3NAAxrG/view?usp=drivesdk' },
+      { trackKey: 'open_gnosticism_degree_v1', trackName: 'Gnosticism', id: 'g00-2', title: 'SBL Handbook of Style (Student Supplement PDF)', url: 'https://www.svots.edu/sites/default/files/sblhsrevised2_09.pdf' },
+      { trackKey: 'open_gnosticism_degree_v1', trackName: 'Gnosticism', id: 'g00-6', title: 'Gnosticism — Stephan A. Hoeller', url: 'https://drive.google.com/file/d/1WU0oJEjb3Pq3SEMpNvh5m6AL0a_J5Yfy/view?usp=drivesdk' },
+      { trackKey: 'open_gnosticism_degree_v1', trackName: 'Gnosticism', id: 'g00-7', title: 'Gnostic Religion in Antiquity — van den Broek', url: 'https://drive.google.com/file/d/1ddL3vheZ8eLoybgqWQeedZkkSxwjjZcS/view?usp=drivesdk' }
+    ];
+
+    function isTrackItemDone(trackKey, resId) {
+      try {
+        const raw = localStorage.getItem(trackKey);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        return !!(parsed && parsed.completed && parsed.completed[resId]);
+      } catch (e) { return false; }
+    }
+
+    function toggleTrackItem(trackKey, resId, isChecked) {
+      try {
+        const raw = localStorage.getItem(trackKey);
+        const parsed = raw ? JSON.parse(raw) : { completed: {}, expanded: {} };
+        if (!parsed.completed) parsed.completed = {};
+        if (isChecked) parsed.completed[resId] = true;
+        else delete parsed.completed[resId];
+        localStorage.setItem(trackKey, JSON.stringify(parsed));
+      } catch (e) {}
+      syncHubProgress();
+      renderAssignmentsDue();
+    }
+
+    function renderAssignmentsDue() {
+      const consumeEl = document.getElementById('due-consume-list');
+      const readingEl = document.getElementById('due-reading-list');
+      const writingEl = document.getElementById('due-writing-list');
+      if (!consumeEl || !readingEl || !writingEl) return;
+
+      // Pick first unchecked consume item per track (up to 4)
+      const seenTracks = new Set();
+      const dueConsume = [];
+      DUE_CONSUME_QUEUE.forEach(item => {
+        if (!isTrackItemDone(item.trackKey, item.id) && !seenTracks.has(item.trackName)) {
+          seenTracks.add(item.trackName);
+          dueConsume.push(item);
+        }
+      });
+
+      // Pick next 4 unchecked readings
+      const dueReading = DUE_READING_QUEUE.filter(item => !isTrackItemDone(item.trackKey, item.id)).slice(0, 4);
+
+      // Pick next 4 unchecked writing/setup deliverables from ASSIGNMENT_GROUPS
+      const dueWriting = [];
+      ASSIGNMENT_GROUPS.forEach(g => g.items.forEach(it => {
+        if (!hubState.completed[it.id] && dueWriting.length < 4) dueWriting.push(it);
+      }));
+
+      const totalDue = dueConsume.length + dueReading.length + dueWriting.length;
+      const badge = document.getElementById('due-count-badge');
+      if (badge) badge.textContent = `${totalDue} active items`;
+
+      const renderTrackCard = (item) => `
+        <li class="bg-[#0e0f11] border border-zinc-800 rounded-lg p-3">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" data-due-track="${item.trackKey}" data-due-res="${item.id}" class="mt-0.5 h-4 w-4 rounded border-zinc-600 bg-zinc-900" />
+            <div class="space-y-1">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-zinc-100 hover:text-zinc-300 underline decoration-zinc-700 underline-offset-2 leading-snug block">${item.title}</a>
+              <span class="inline-block text-[10px] font-medium px-1.5 py-0.5 rounded border ${trackBadge(item.trackName)}">${item.trackName}</span>
+            </div>
+          </label>
+        </li>`;
+
+      consumeEl.innerHTML = dueConsume.length
+        ? dueConsume.map(renderTrackCard).join('')
+        : '<li class="text-xs text-zinc-500 p-2">All introductory lectures &amp; courses complete.</li>';
+
+      readingEl.innerHTML = dueReading.length
+        ? dueReading.map(renderTrackCard).join('')
+        : '<li class="text-xs text-zinc-500 p-2">All current readings complete.</li>';
+
+      writingEl.innerHTML = dueWriting.length
+        ? dueWriting.map(it => `
+          <li class="bg-[#0e0f11] border border-zinc-800 rounded-lg p-3">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input type="checkbox" data-assign-id="${it.id}" class="mt-0.5 h-4 w-4 rounded border-zinc-600 bg-zinc-900" />
+              <div class="space-y-1">
+                <a href="${it.url}" target="${it.url.startsWith('https://tofu-gh.github.io') ? '_self' : '_blank'}" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-zinc-100 hover:text-zinc-300 underline decoration-zinc-700 underline-offset-2 leading-snug block">${it.title}</a>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono-code text-[10px] text-zinc-400">${it.unit}</span>
+                  <span class="inline-block text-[10px] font-medium px-1.5 py-0.5 rounded border ${trackBadge(it.track)}">${it.track}</span>
+                </div>
+              </div>
+            </label>
+          </li>`).join('')
+        : '<li class="text-xs text-zinc-500 p-2">All deliverables complete!</li>';
+    }
+
+    document.addEventListener('click', e => {
+      if (e.target.closest('#open-due-btn')) {
+        hubState.activeTab = 'assignments';
+        renderHubTabs();
+        renderAssignmentsDue();
+        const sec = document.getElementById('assignments-due-section');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    document.addEventListener('change', e => {
+      if (e.target.matches('input[type="checkbox"][data-due-track]')) {
+        toggleTrackItem(e.target.dataset.dueTrack, e.target.dataset.dueRes, e.target.checked);
+      }
+    });
 
     function updateRubricVerdict() {
       const checks = Array.from(document.querySelectorAll('.rubric-check'));
@@ -669,6 +827,7 @@
     renderHubTabs();
     renderStageFilters();
     renderAssignments();
+    renderAssignmentsDue();
   </script>
 
   <script>
@@ -716,6 +875,7 @@
         syncHubProgress();
         updateAssignmentStats();
         renderAssignments();
+        renderAssignmentsDue();
       }
       function b64EncodeUnicode(str) { return btoa(unescape(encodeURIComponent(str))); }
       function b64DecodeUnicode(b64) { return decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))); }
@@ -758,6 +918,7 @@
           const merged = (remoteData && typeof remoteData === 'object') ? Object.assign({}, remoteData) : localAll;
           merged.updatedAt = new Date().toISOString();
           merged.assignments = localAll.assignments;
+          ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => { merged[k] = localAll[k]; });
           const body = { message: 'Sync Paideia progress (hub)', content: b64EncodeUnicode(JSON.stringify(merged, null, 2)) };
           if (sha) body.sha = sha;
           const res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH, {
@@ -794,7 +955,7 @@
       });
 
       document.addEventListener('change', e => {
-        if (e.target.matches('input[type="checkbox"][data-assign-id]')) { schedulePush(); return; }
+        if (e.target.matches('input[type="checkbox"][data-assign-id], input[type="checkbox"][data-due-track]')) { schedulePush(); return; }
         if (e.target.id === 'sync-import-input' && e.target.files && e.target.files[0]) {
           const reader = new FileReader();
           reader.onload = () => { try { applyRemoteAll(JSON.parse(reader.result)); setStatus(null, 'Imported.'); schedulePush(); } catch (err) { setStatus(null, 'Invalid JSON.'); } };
