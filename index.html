@@ -23,117 +23,193 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <header class="bg-[#16181c] border-b border-zinc-800">
+  <header class="sticky top-0 z-30 bg-[#121417]/95 backdrop-blur border-b border-zinc-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
+      <button id="hub-brand-btn" type="button" class="flex items-center gap-2.5 text-left group">
         <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-zinc-800 text-zinc-100 font-serif-display font-semibold text-base">Π</span>
-        <span class="font-serif-display font-semibold text-lg sm:text-xl text-zinc-100">Paideia</span>
-      </div>
-      <nav class="flex items-center gap-3 text-sm font-medium text-zinc-400">
-        <a href="https://tofu-gh.github.io/paideia/literature-degree.html" class="hover:text-[#97bfa9] transition-colors">Literature</a>
-        <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="hover:text-[#a3aed9] transition-colors">Gnosticism</a>
-        <a href="https://tofu-gh.github.io/paideia/philosophy-degree.html" class="hover:text-[#d1b892] transition-colors">Philosophy</a>
+        <span class="font-serif-display font-semibold text-lg sm:text-xl text-zinc-100 group-hover:text-zinc-300 transition-colors">Paideia</span>
+      </button>
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto text-sm font-medium" aria-label="Hub Navigation">
+        <button type="button" data-hubtab="overview" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Overview</button>
+        <button type="button" data-hubtab="assignments" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Assignment Tracker</button>
+        <span class="hidden sm:inline-block h-4 w-px bg-zinc-800 mx-1"></span>
+        <a href="https://tofu-gh.github.io/paideia/literature-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#97bfa9] transition-colors whitespace-nowrap">Literature</a>
+        <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#a3aed9] transition-colors whitespace-nowrap">Gnosticism</a>
+        <a href="https://tofu-gh.github.io/paideia/philosophy-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#d1b892] transition-colors whitespace-nowrap">Philosophy</a>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
-    <section class="border-b border-zinc-800 pb-10">
-      <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500 font-medium mb-3">Self-Paced Humanities · Deliverable-Gated · Local Browser Progress</p>
-      <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight max-w-3xl mb-4">
-        Three Independent Tracks in Literature, Gnosticism, and Philosophy
-      </h1>
-      <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-        A unified study hub modeled on <em>Philosophy for Independent Scholars</em> and <em>The Open Grimoire</em>. Each track advances at your own pace through curated open university courses, scholar podcasts, primary texts, and written deliverables.
-      </p>
-    </section>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <!-- TAB 1: OVERVIEW -->
+    <div id="view-overview" class="hub-view space-y-12">
+      <section class="border-b border-zinc-800 pb-10">
+        <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500 font-medium mb-3">Self-Paced Humanities · Deliverable-Gated · Local Browser Progress</p>
+        <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight max-w-3xl mb-4">
+          Three Independent Tracks in Literature, Gnosticism, and Philosophy
+        </h1>
+        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+          A unified study hub modeled on <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600 underline-offset-2 hover:text-[#d1b892] transition-colors"><em>Philosophy for Independent Scholars</em></a> and <a href="https://annagibson645-prog.github.io/religious-studies-for-brian/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600 underline-offset-2 hover:text-[#a3aed9] transition-colors"><em>The Open Grimoire</em></a>. Each track advances at your own pace through curated open university courses, scholar podcasts, primary texts, and written deliverables.
+        </p>
+      </section>
 
-    <!-- Three Track Cards -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Literature -->
-      <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
-        <div>
-          <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#1a2620] text-[#97bfa9] border border-[#2f4539] mb-4">Track 01 · 13 Modules</span>
-          <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Literature, Theory &amp; Visionary Canon</h2>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-            A full university-equivalent Literature B.A. pairing Open Yale, HarvardX, MIT OCW, Oxford, and UPenn ModPo with 25 Drive Library books from Homer and Dante to Borges and Philip K. Dick.
-          </p>
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
-              <span>PROGRESS</span>
-              <span id="lit-pct" class="text-[#97bfa9] font-semibold">0%</span>
+      <!-- Three Track Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Literature -->
+        <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
+          <div>
+            <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#1a2620] text-[#97bfa9] border border-[#2f4539] mb-4">Track 01 · 13 Modules</span>
+            <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Literature, Theory &amp; Visionary Canon</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              A full university-equivalent Literature B.A. pairing Open Yale, HarvardX, MIT OCW, Oxford, and UPenn ModPo with 25 Drive Library books from Homer and Shakespeare to Borges and Philip K. Dick.
+            </p>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
+                <span>PROGRESS</span>
+                <span id="lit-pct" class="text-[#97bfa9] font-semibold">0%</span>
+              </div>
+              <div class="w-full h-2 bg-zinc-800/80 rounded-full overflow-hidden">
+                <div id="lit-bar" class="h-full bg-[#6b9680] transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="lit-count" class="text-xs text-zinc-500 pt-1">0 completed in this browser</p>
             </div>
-            <div class="w-full h-2 bg-zinc-800/80 rounded-full overflow-hidden">
-              <div id="lit-bar" class="h-full bg-[#6b9680] transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <p id="lit-count" class="text-xs text-zinc-500 pt-1">0 completed in this browser</p>
           </div>
-        </div>
-        <a href="https://tofu-gh.github.io/paideia/literature-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3b5749] text-white text-sm font-medium hover:bg-[#496b5a] transition-colors">
-          Open Literature Track →
-        </a>
-      </article>
+          <a href="https://tofu-gh.github.io/paideia/literature-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3b5749] text-white text-sm font-medium hover:bg-[#496b5a] transition-colors">
+            Open Literature Track →
+          </a>
+        </article>
 
-      <!-- Gnosticism -->
-      <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
-        <div>
-          <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#1c2030] text-[#a3aed9] border border-[#303752] mb-4">Track 02 · 14 Modules</span>
-          <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Gnosticism &amp; Early Christianity</h2>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-            Seminary-and-journal preparation combining Open Yale biblical courses, ESOTERICA, SHWEP, Nag Hammadi &amp; patristic texts, and a four-language track (French, Greek, Coptic, Syriac).
-          </p>
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
-              <span>PROGRESS</span>
-              <span id="gno-pct" class="text-[#a3aed9] font-semibold">0%</span>
+        <!-- Gnosticism -->
+        <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
+          <div>
+            <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#1c2030] text-[#a3aed9] border border-[#303752] mb-4">Track 02 · 14 Modules</span>
+            <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Gnosticism &amp; Early Christianity</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Seminary-and-journal preparation combining Open Yale biblical courses, ESOTERICA, SHWEP, Nag Hammadi, Plotinus, and four sequential language modules (French, Greek, Coptic, Syriac).
+            </p>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
+                <span>PROGRESS</span>
+                <span id="gno-pct" class="text-[#a3aed9] font-semibold">0%</span>
+              </div>
+              <div class="w-full h-2 bg-zinc-800/80 rounded-full overflow-hidden">
+                <div id="gno-bar" class="h-full bg-[#7380ad] transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="gno-count" class="text-xs text-zinc-500 pt-1">0 completed in this browser</p>
             </div>
-            <div class="w-full h-2 bg-zinc-800/80 rounded-full overflow-hidden">
-              <div id="gno-bar" class="h-full bg-[#7380ad] transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <p id="gno-count" class="text-xs text-zinc-500 pt-1">0 completed in this browser</p>
           </div>
-        </div>
-        <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3d4669] text-white text-sm font-medium hover:bg-[#4b5680] transition-colors">
-          Open Gnosticism Track →
-        </a>
-      </article>
+          <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3d4669] text-white text-sm font-medium hover:bg-[#4b5680] transition-colors">
+            Open Gnosticism Track →
+          </a>
+        </article>
 
-      <!-- Philosophy -->
-      <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
-        <div>
-          <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#262018] text-[#d1b892] border border-[#453928] mb-4">Track 03 · 11 Modules</span>
-          <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Philosophy for Independent Scholars</h2>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-            Personal companion to Philosophy Publics—covering Ancient, Medieval, Modern, Phenomenology, French Theory, Critical Theory, Feminist Philosophy, and Capstone essays.
-          </p>
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
-              <span>PROGRESS</span>
-              <span id="phi-pct" class="text-[#d1b892] font-semibold">0%</span>
+        <!-- Philosophy -->
+        <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
+          <div>
+            <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#262018] text-[#d1b892] border border-[#453928] mb-4">Track 03 · 11 Modules</span>
+            <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Philosophy for Independent Scholars</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Personal companion to Philosophy Publics—covering Ancient, Medieval, Modern, Phenomenology, French Theory, Critical Theory, Feminist Philosophy, Yale electives, and Capstone essays.
+            </p>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
+                <span>PROGRESS</span>
+                <span id="phi-pct" class="text-[#d1b892] font-semibold">0%</span>
+              </div>
+              <div class="w-full h-2 bg-zinc-800/80 rounded-full overflow-hidden">
+                <div id="phi-bar" class="h-full bg-[#b0946a] transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="phi-count" class="text-xs text-zinc-500 pt-1">0 completed in this browser</p>
             </div>
-            <div class="w-full h-2 bg-zinc-800/80 rounded-full overflow-hidden">
-              <div id="phi-bar" class="h-full bg-[#b0946a] transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <p id="phi-count" class="text-xs text-zinc-500 pt-1">0 completed in this browser</p>
           </div>
-        </div>
-        <a href="https://tofu-gh.github.io/paideia/philosophy-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#5c4d38] text-white text-sm font-medium hover:bg-[#6e5c44] transition-colors">
-          Open Philosophy Track →
-        </a>
-      </article>
-    </section>
+          <a href="https://tofu-gh.github.io/paideia/philosophy-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#5c4d38] text-white text-sm font-medium hover:bg-[#6e5c44] transition-colors">
+            Open Philosophy Track →
+          </a>
+        </article>
+      </section>
 
-    <!-- Workspace Reference Links -->
-    <section class="bg-[#16181c] border border-zinc-800 rounded-xl p-6">
-      <h2 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">Core Reference Documents &amp; External Portals</h2>
-      <p class="text-sm text-zinc-400 mb-4">All three tracks share your local browser storage when hosted together on GitHub Pages, while your written deliverables and book inventory live in Google Drive.</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
-        <a href="https://drive.google.com/drive/folders/1J7ahEqSzyBYwduAJSrQme3iRyJkCU12J" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Personal Curriculum (Drive) →</a>
-        <a href="https://docs.google.com/document/d/1bieMa2OKNaBzM0xSxRkKadtzVhEF-EdjLFVIkSk1-9s/edit?usp=drivesdk&ouid=105231484633061774104" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Assignment Tracker →</a>
-        <a href="https://docs.google.com/document/d/1TYo-n0WGquugvDz8y9YAXb8VO7oTFZA_u26-nnE0Ut8/edit?usp=drivesdk&ouid=105231484633061774104" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Book &amp; Edition Checklist →</a>
-        <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Philosophy Publics Portal →</a>
+      <!-- Live Assignment Tracker Summary Banner -->
+      <section class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500">Deliverable-Gated Writing Tracker</p>
+          <h2 class="font-serif-display text-2xl font-semibold text-zinc-100">Master Assignment Tracker (2026–2030)</h2>
+          <p class="text-sm text-zinc-400 max-w-2xl">
+            <strong id="ov-assign-done" class="text-zinc-200">0</strong> of <strong id="ov-assign-total" class="text-zinc-200">0</strong> tasks completed · <strong id="ov-words-done" class="text-zinc-200">0</strong> / <strong id="ov-words-total" class="text-zinc-200">67,300</strong> gated words logged.
+          </p>
+        </div>
+        <button type="button" id="open-assignments-btn" class="px-5 py-2.5 rounded-lg bg-zinc-200 text-zinc-950 text-sm font-semibold hover:bg-white transition-colors shrink-0">
+          Open Assignment Tracker →
+        </button>
+      </section>
+
+      <!-- Workspace Reference Links -->
+      <section class="bg-[#16181c] border border-zinc-800 rounded-xl p-6">
+        <h2 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">Core Reference Documents &amp; External Portals</h2>
+        <p class="text-sm text-zinc-400 mb-4">All three tracks and the Assignment Tracker share your local browser storage on GitHub Pages, while your manuscripts and book inventory live in Google Drive.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <a href="https://drive.google.com/drive/folders/1J7ahEqSzyBYwduAJSrQme3iRyJkCU12J" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Personal Curriculum (Drive) →</a>
+          <a href="https://docs.google.com/document/d/1bieMa2OKNaBzM0xSxRkKadtzVhEF-EdjLFVIkSk1-9s/edit?usp=drivesdk&ouid=105231484633061774104" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Google Doc Tracker →</a>
+          <a href="https://docs.google.com/document/d/1TYo-n0WGquugvDz8y9YAXb8VO7oTFZA_u26-nnE0Ut8/edit?usp=drivesdk&ouid=105231484633061774104" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Book &amp; Edition Checklist →</a>
+          <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Philosophy Publics →</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: ASSIGNMENT TRACKER -->
+    <div id="view-assignments" class="hub-view hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-800 pb-6">
+        <div>
+          <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500 mb-2">Deliverable-Gated · SBL &amp; Chicago Standard</p>
+          <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-zinc-100">Assignment &amp; Mastery Gate Tracker</h1>
+          <p class="text-sm text-zinc-400 mt-1">Track Pre-Launch infrastructure, Gate 0 bootcamp sprints, and all four Annual Mastery Gates locally in your browser.</p>
+        </div>
+        <button type="button" id="assign-reset-trigger" class="px-3.5 py-2 rounded-lg border border-[#4a2b30] text-[#d4969e] text-xs font-medium hover:bg-[#29181b] transition-colors shrink-0">Reset Tracker</button>
       </div>
-    </section>
+
+      <!-- In-page reset confirmation -->
+      <div id="assign-reset-box" class="hidden bg-[#29181b] border border-[#4a2b30] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-sm text-[#e3b3b9] font-medium">Reset the Assignment Tracker back to your default pre-launch progress?</p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="assign-reset-cancel" class="px-3 py-1.5 rounded-lg bg-[#16181c] border border-zinc-700 text-xs font-medium text-zinc-300 hover:bg-zinc-800">Cancel</button>
+          <button type="button" id="assign-reset-confirm" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-xs font-medium hover:bg-rose-700">Yes, Reset</button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">DELIVERABLES COMPLETED</div>
+          <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="as-done">0</span> / <span id="as-total">0</span></div>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">GATED WORDS WRITTEN</div>
+          <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="as-words-done">0</span> / <span id="as-words-total">67,300</span></div>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">OVERALL COMPLETION</div>
+          <div class="flex items-center gap-3 mt-1.5">
+            <div class="flex-1 h-2 bg-zinc-800 rounded-full overflow-hidden">
+              <div id="as-bar" class="h-full bg-zinc-200 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="as-pct" class="font-mono-code text-sm font-semibold text-zinc-200">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Filters -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-stage="all" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">All Stages</button>
+        <button type="button" data-stage="prelaunch" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Pre-Launch</button>
+        <button type="button" data-stage="gate0" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Gate 0 Bootcamp</button>
+        <button type="button" data-stage="year1" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Year 1 · Gate 1</button>
+        <button type="button" data-stage="year2" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Year 2 · Gate 2</button>
+        <button type="button" data-stage="year3" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Year 3 · Gate 3</button>
+        <button type="button" data-stage="year4" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Year 4 · Gate 4</button>
+      </div>
+
+      <!-- Assignments List -->
+      <div id="assignments-container" class="space-y-6"></div>
+    </div>
   </main>
 
   <footer class="border-t border-zinc-800 bg-[#16181c]">
@@ -149,6 +225,122 @@
       { key: 'open_gnosticism_degree_v1', total: 45, pctId: 'gno-pct', barId: 'gno-bar', countId: 'gno-count' },
       { key: 'open_philosophy_degree_v1', total: 30, pctId: 'phi-pct', barId: 'phi-bar', countId: 'phi-count' }
     ];
+
+    const ASSIGNMENT_GROUPS = [
+      {
+        id: 'prelaunch',
+        title: 'Pre-Launch Infrastructure (Before Dec 25, 2026)',
+        items: [
+          { id: 'a-pre-1', unit: 'Infra', track: 'General', title: 'NYPL Library Card & Remote Database Access', readings: 'NYPL online portal', words: 0, url: 'https://www.nypl.org/help/library-card', defaultDone: true },
+          { id: 'a-pre-2', unit: 'Infra', track: 'General', title: 'Register Persistent Researcher Identifier (ORCID iD)', readings: 'ORCID registry', words: 0, url: 'https://orcid.org/', defaultDone: true },
+          { id: 'a-pre-3', unit: 'Infra', track: 'Gnosticism', title: 'Enroll in Johannite School', readings: 'Apostolic Johannite Church', words: 0, url: 'https://www.johannite.org/learn/', defaultDone: true },
+          { id: 'a-pre-4', unit: 'Infra', track: 'Philology', title: 'Start Lingvist French Vocabulary Drills', readings: 'Daily French vocabulary bridge', words: 0, url: 'https://lingvist.com/course/learn-french-online/', defaultDone: true },
+          { id: 'a-pre-5', unit: 'Infra', track: 'Philology', title: 'Select & acquire A1/A2 French textbook', readings: 'Complete French All-in-One, Grammaire progressive (A1), or French for Reading', words: 0, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-pre-6', unit: 'Infra', track: 'General', title: 'Receive smartpen (Dec 1) & test-print 1 sheet of 4-up 3×5 cards', readings: 'Test at 100% Actual Size before bulk printing', words: 0, url: 'https://drive.google.com/drive/folders/1J7ahEqSzyBYwduAJSrQme3iRyJkCU12J', defaultDone: false },
+          { id: 'a-pre-7', unit: 'Infra', track: 'General', title: 'Create Obsidian vault folders (00_MOCs through 04_Deliverables)', readings: 'Ready for Gate 0 Sprint 0.1', words: 0, url: 'https://drive.google.com/drive/folders/1J7ahEqSzyBYwduAJSrQme3iRyJkCU12J', defaultDone: false }
+        ]
+      },
+      {
+        id: 'gate0',
+        title: 'Gate 0: Pre-Launch Academic Writing Bootcamp (Nov 27 – Dec 24, 2026)',
+        items: [
+          { id: 'a-g0-1', unit: 'Sprint 0.1', track: 'General', title: '10 standalone concept notes / Zettels in your own words', readings: 'How to Take Smart Notes (Intro, Chs. 1–4, 10–12); How to Read a Book (Chs. 6–11)', words: 0, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
+          { id: 'a-g0-2', unit: 'Sprint 0.2', track: 'General', title: '600-word critical précis (fair summary + focused claim + 2 unpacked quotes)', readings: 'They Say / I Say (Chs. 1–7); John 1:1–18 or Thunder, Perfect Mind', words: 600, url: 'https://drive.google.com/file/d/14pZBaVbivn37LDQHqMZyMnV21vDseZS6/view?usp=drivesdk', defaultDone: false },
+          { id: 'a-g0-3', unit: 'Sprint 0.3', track: 'General', title: '1,200-word mini-research essay with 6–8 SBL footnotes & bibliography', readings: 'The Craft of Research (Parts II–III); SBL Student Supplement', words: 1200, url: 'https://drive.google.com/file/d/1YkiegoO9BXpOdNSw-xfBubAJX3NAAxrG/view?usp=drivesdk', defaultDone: false },
+          { id: 'a-g0-4', unit: 'Sprint 0.4', track: 'General', title: '1,500-word polished comparative practice essay (SBL cited)', readings: 'Short comparative pairing (e.g., Gen 1–3 vs. Hypostasis of the Archons, or Barry lens on Borges)', words: 1500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
+        ]
+      },
+      {
+        id: 'year1',
+        title: 'Year 1 · Mastery Gate 1 (2026–2027) — Foundations, Craft & French',
+        items: [
+          { id: 'a-y1-1', unit: 'Unit 1.1', track: 'Gnosticism', title: '2,500-word Doctrinal Synthesis & Seminary Readiness Dossier', readings: '3 Johannite School courses; Hoeller; van den Broek Chs. 1–2', words: 2500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y1-2', unit: 'Unit 2.1', track: 'Literature', title: '3,000-word Narratology & Craft Portfolio (2,000w essay + 1,000w prose scene)', readings: 'Lodge, Forster, Le Guin, Foster, Pride and Prejudice, Madame Bovary', words: 3000, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
+          { id: 'a-y1-3', unit: 'Unit 2.2', track: 'Literature', title: '3,500-word Theoretical Monograph Essay', readings: 'Barry, Room of One\'s Own, Simulacra and Simulation, Jane Eyre, VALIS / Exegesis', words: 3500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
+          { id: 'a-y1-4', unit: 'Stage 4A.1', track: 'Philology', title: 'Complete A1/A2 French grammar & vocabulary bridge', readings: 'Lingvist French + A1/A2 textbook → French for Reading', words: 0, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y1-5', unit: 'Track 5A–B', track: 'Gnosticism', title: 'Two 1,000-word Exegesis Dossiers (2,000 words total)', readings: 'Gen 1–11, Prov 1–9; John, 1–3 John, Synoptics (NRSVue)', words: 2000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
+        ]
+      },
+      {
+        id: 'year2',
+        title: 'Year 2 · Mastery Gate 2 (2027–2028) — Nag Hammadi, Epic & Koine Greek',
+        items: [
+          { id: 'a-y2-1', unit: 'Unit 1.2', track: 'Gnosticism', title: '4,000-word Intertextual Exegesis Paper (15+ scholarly citations)', readings: 'John, 1–3 John, Revelation; Meyer\'s Nag Hammadi Scriptures (8 core tractates)', words: 4000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y2-2', unit: 'Unit 2.3', track: 'Literature', title: '3,500-word Typological & Myth-Critical Study', readings: 'The Iliad + Willcock Companion; Frankenstein (1831); Frye (Anatomy, Great Code)', words: 3500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
+          { id: 'a-y2-3', unit: 'Stage 3A', track: 'Philology', title: '3,000-word Annotated Greek Translation & Parsing of John 1:1–18 & 1 John 1–3', readings: 'Mounce/Decker, Wallace, NA28/SBLGNT, Perseus & LSJ', words: 3000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y2-4', unit: 'Stage 4A.2', track: 'Philology', title: '2,400-word Francophone Journal Précis Dossier (3 × 800w critiques)', readings: '3 scholarly articles on Érudit & Persée (no machine translation)', words: 2400, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y2-5', unit: 'Track 5C–D', track: 'Gnosticism', title: 'Two 1,000-word Dossiers (Theodicy/Isaiah + Pauline Anthropology)', readings: 'Exodus, Job, Isaiah; Pauline Epistles', words: 2000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
+        ]
+      },
+      {
+        id: 'year3',
+        title: 'Year 3 · Mastery Gate 3 (2028–2029) — Heresiology, Modernism & Sahidic Coptic',
+        items: [
+          { id: 'a-y3-1', unit: 'Unit 1.3', track: 'Gnosticism', title: '3,500-word Polemical-Rhetorical Analysis Essay', readings: 'Irenaeus (I–II), Hippolytus, Pistis Sophia, Plotinus, Corpus Hermeticum, Odes', words: 3500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y3-2', unit: 'Unit 2.4', track: 'Literature', title: '4,500-word Comparative Modernist Poetics Paper', readings: 'Dostoevsky, Conrad, Achebe, Kafka, Mrs. Dalloway, The Sound and the Fury', words: 4500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
+          { id: 'a-y3-3', unit: 'Unit 2.5', track: 'Literature', title: '3,500-word Epistemological & Intertextual Essay', readings: 'One Hundred Years of Solitude, Ficciones', words: 3500, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
+          { id: 'a-y3-4', unit: 'Stage 3B', track: 'Philology', title: '3,500-word Direct Coptic Transcription, Parsing & Translation of Gospel of Thomas 1–25+', readings: 'Lambdin, Layton, Coptic Dictionary Online', words: 3500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y3-5', unit: 'Stage 4B', track: 'Gnosticism', title: '3,500-word Archival Historiography Essay (with ARK permalinks)', readings: 'Gallica (BnF): Doinel, Fabré-Palaprat, Bricaud, Guénon', words: 3500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y3-6', unit: 'Track 5E–G', track: 'Gnosticism', title: '1,000w Apocalyptic Note + two 750w Canonical Synthesis Notes (2,500 words)', readings: 'Ezekiel, Daniel, Revelation; OT Histories & Remaining Prophets', words: 2500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
+        ]
+      },
+      {
+        id: 'year4',
+        title: 'Year 4 · Mastery Gate 4 (2029–2030) — Capstones, Classical Syriac & BCNH',
+        items: [
+          { id: 'a-y4-1', unit: 'Unit 1.4', track: 'Gnosticism', title: '5,000-word Peer-Review-Ready Journal Article Draft (35+ citations)', readings: 'Jonas, Rudolph, Pagels, Pearson, DeConick, Williams, King, Brakke', words: 5000, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y4-2', unit: 'Unit 2.6', track: 'Literature', title: '5,000-word Peer-Review-Ready Comparative Humanities Manuscript', readings: 'Chrétien, Wolfram, Dante Paradiso, Milton Paradise Lost, Blake', words: 5000, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
+          { id: 'a-y4-3', unit: 'Stage 3C', track: 'Philology', title: '2,500-word Syriac Commentary & Translation of Odes 11 & 19 + Hymn of the Pearl 1–40', readings: 'Thackston/Coakley, Payne Smith, CAL', words: 2500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y4-4', unit: 'Stage 4C', track: 'Gnosticism', title: '3,100-word BCNH Critical Commentary Comparison', readings: 'Université Laval BCNH Textes 5, 21, 32', words: 3100, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false },
+          { id: 'a-y4-5', unit: 'Track 5H–I', track: 'Gnosticism', title: 'Two 750-word Synthesis Notes (1,500 words — Complete Bible Sweep)', readings: 'Psalms, Eccl, Song of Solomon, General NT; Deuterocanonicals & 1 Enoch', words: 1500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
+        ]
+      }
+    ];
+
+    const ASSIGN_STORAGE_KEY = 'paideia_assignments_v1';
+    let hubState = {
+      activeTab: 'overview',
+      stageFilter: 'all',
+      completed: {}
+    };
+
+    function getDefaultCompleted() {
+      const map = {};
+      ASSIGNMENT_GROUPS.forEach(g => g.items.forEach(it => {
+        if (it.defaultDone) map[it.id] = true;
+      }));
+      return map;
+    }
+
+    function loadAssignments() {
+      try {
+        const raw = localStorage.getItem(ASSIGN_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            hubState.completed = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      hubState.completed = getDefaultCompleted();
+    }
+
+    function saveAssignments() {
+      try {
+        localStorage.setItem(ASSIGN_STORAGE_KEY, JSON.stringify(hubState.completed));
+      } catch (e) {}
+    }
+
+    function trackBadge(track) {
+      const map = {
+        Literature: 'bg-[#1a2620] text-[#97bfa9] border-[#2f4539]',
+        Gnosticism: 'bg-[#1c2030] text-[#a3aed9] border-[#303752]',
+        Philology: 'bg-[#262018] text-[#d1b892] border-[#453928]',
+        General: 'bg-zinc-800/80 text-zinc-300 border-zinc-700'
+      };
+      return map[track] || map.General;
+    }
 
     function syncHubProgress() {
       TRACKS.forEach(t => {
@@ -169,7 +361,152 @@
       });
     }
 
+    function updateAssignmentStats() {
+      let totalItems = 0, doneItems = 0, totalWords = 0, doneWords = 0;
+      ASSIGNMENT_GROUPS.forEach(g => g.items.forEach(it => {
+        totalItems += 1;
+        totalWords += it.words;
+        if (hubState.completed[it.id]) {
+          doneItems += 1;
+          doneWords += it.words;
+        }
+      }));
+      const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+
+      document.getElementById('ov-assign-done').textContent = String(doneItems);
+      document.getElementById('ov-assign-total').textContent = String(totalItems);
+      document.getElementById('ov-words-done').textContent = doneWords.toLocaleString();
+      document.getElementById('ov-words-total').textContent = totalWords.toLocaleString();
+
+      document.getElementById('as-done').textContent = String(doneItems);
+      document.getElementById('as-total').textContent = String(totalItems);
+      document.getElementById('as-words-done').textContent = doneWords.toLocaleString();
+      document.getElementById('as-words-total').textContent = totalWords.toLocaleString();
+      document.getElementById('as-bar').style.width = `${pct}%`;
+      document.getElementById('as-pct').textContent = `${pct}%`;
+    }
+
+    function renderHubTabs() {
+      document.querySelectorAll('.hub-tab').forEach(btn => {
+        const active = btn.dataset.hubtab === hubState.activeTab;
+        btn.className = `hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
+          active ? 'bg-zinc-200 text-zinc-950 font-semibold' : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
+        }`;
+      });
+      document.querySelectorAll('.hub-view').forEach(v => {
+        v.classList.toggle('hidden', v.id !== `view-${hubState.activeTab}`);
+      });
+    }
+
+    function renderStageFilters() {
+      document.querySelectorAll('.stage-btn').forEach(btn => {
+        const active = btn.dataset.stage === hubState.stageFilter;
+        btn.className = `stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          active ? 'bg-zinc-200 text-zinc-950' : 'bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700'
+        }`;
+      });
+    }
+
+    function renderAssignments() {
+      const container = document.getElementById('assignments-container');
+      const groups = ASSIGNMENT_GROUPS.filter(g => hubState.stageFilter === 'all' || g.id === hubState.stageFilter);
+      container.innerHTML = groups.map(g => {
+        const gDone = g.items.filter(it => hubState.completed[it.id]).length;
+        return `
+          <section class="bg-[#16181c] border border-zinc-800 rounded-xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-zinc-800/80 flex items-center justify-between gap-4">
+              <h2 class="font-serif-display text-lg sm:text-xl font-semibold text-zinc-100">${g.title}</h2>
+              <span class="font-mono-code text-xs text-zinc-400 shrink-0">${gDone}/${g.items.length}</span>
+            </div>
+            <ul class="divide-y divide-zinc-800/70">
+              ${g.items.map(it => {
+                const checked = !!hubState.completed[it.id];
+                return `
+                  <li class="px-5 py-4 flex items-start justify-between gap-4 hover:bg-zinc-800/30 transition-colors">
+                    <label class="flex items-start gap-3.5 cursor-pointer flex-1">
+                      <input type="checkbox" data-assign-id="${it.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-600 bg-zinc-900 text-zinc-200 focus:ring-zinc-500" />
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="font-mono-code text-xs text-zinc-400">${it.unit}</span>
+                          <a href="${it.url}" target="${it.url.startsWith('https://tofu-gh.github.io') ? '_self' : '_blank'}" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-zinc-300'} underline decoration-zinc-700 underline-offset-2">${it.title}</a>
+                          <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${trackBadge(it.track)}">${it.track}</span>
+                          ${it.words > 0 ? `<span class="font-mono-code text-[11px] text-zinc-400">${it.words.toLocaleString()}w</span>` : ''}
+                        </div>
+                        <p class="text-xs text-zinc-500">${it.readings}</p>
+                      </div>
+                    </label>
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+          </section>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('click', e => {
+      const tabBtn = e.target.closest('.hub-tab');
+      if (tabBtn) {
+        hubState.activeTab = tabBtn.dataset.hubtab;
+        renderHubTabs();
+        return;
+      }
+      if (e.target.closest('#hub-brand-btn')) {
+        hubState.activeTab = 'overview';
+        renderHubTabs();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (e.target.closest('#open-assignments-btn')) {
+        hubState.activeTab = 'assignments';
+        renderHubTabs();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const stageBtn = e.target.closest('.stage-btn');
+      if (stageBtn) {
+        hubState.stageFilter = stageBtn.dataset.stage;
+        renderStageFilters();
+        renderAssignments();
+        return;
+      }
+      if (e.target.closest('#assign-reset-trigger')) {
+        document.getElementById('assign-reset-box').classList.remove('hidden');
+        return;
+      }
+      if (e.target.closest('#assign-reset-cancel')) {
+        document.getElementById('assign-reset-box').classList.add('hidden');
+        return;
+      }
+      if (e.target.closest('#assign-reset-confirm')) {
+        hubState.completed = getDefaultCompleted();
+        saveAssignments();
+        document.getElementById('assign-reset-box').classList.add('hidden');
+        updateAssignmentStats();
+        renderAssignments();
+      }
+    });
+
+    document.addEventListener('change', e => {
+      if (e.target.matches('input[type="checkbox"][data-assign-id]')) {
+        const id = e.target.dataset.assignId;
+        if (e.target.checked) {
+          hubState.completed[id] = true;
+        } else {
+          delete hubState.completed[id];
+        }
+        saveAssignments();
+        updateAssignmentStats();
+        renderAssignments();
+      }
+    });
+
+    loadAssignments();
     syncHubProgress();
+    updateAssignmentStats();
+    renderHubTabs();
+    renderStageFilters();
+    renderAssignments();
   </script>
 </body>
 </html>
