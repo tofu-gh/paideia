@@ -24,21 +24,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-30 bg-[#121417]/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <button id="brand-btn" type="button" class="text-left flex items-center gap-2.5 group">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-[#3b5749] text-[#d7ebe0] font-serif-display font-bold text-sm">L</span>
-        <span class="font-serif-display font-semibold text-base sm:text-lg text-zinc-100 group-hover:text-[#97bfa9] transition-colors">Literature</span>
-      </button>
-      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto" aria-label="Primary Navigation">
-        <a href="https://tofu-gh.github.io/paideia/" class="px-2.5 py-1.5 rounded-md text-xs font-mono-code text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors whitespace-nowrap">← Hub</a>
-        <button type="button" data-tab="curriculum" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Curriculum</button>
-        <button type="button" data-tab="mypath" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">My Path</button>
-        <button type="button" data-tab="about" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">About</button>
-              <button type="button" id="sync-open-btn" class="px-2.5 py-1.5 rounded-md border border-zinc-700 bg-zinc-800/80 text-xs font-mono-code text-zinc-300 hover:bg-zinc-700 transition-colors whitespace-nowrap">Sync: Local</button>
-      </nav>
-    </div>
-  </header>
+  <header data-paideia-header data-track="literature" class="sticky top-0 z-30 bg-[#121417]/95 backdrop-blur border-b border-zinc-800"></header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <!-- Hero Banner -->
@@ -61,14 +47,19 @@
           </div>
           <div class="flex items-center justify-between text-sm text-zinc-300">
             <span><strong id="hero-completed-count">0</strong> of <strong id="hero-total-count">0</strong> resources</span>
-            <button type="button" id="jump-mypath-btn" class="text-xs font-medium text-[#97bfa9] hover:underline">Open My Path →</button>
+
           </div>
         </div>
       </div>
     </section>
 
+    <nav class="mb-5 flex items-center gap-2" aria-label="Track navigation">
+      <button type="button" data-tab="mypath" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">My Path</button>
+      <button type="button" data-tab="curriculum" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Curriculum</button>
+    </nav>
+
     <!-- TAB 1: CURRICULUM -->
-    <section id="view-curriculum" class="tab-view space-y-6">
+    <section id="view-curriculum" class="tab-view hidden space-y-6">
       <!-- Filter & Control Bar -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#16181c] border border-zinc-800 rounded-xl p-4">
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by resource type">
@@ -86,13 +77,28 @@
 
       <!-- Modules Container -->
       <div id="modules-container" class="space-y-4"></div>
+      <details class="rounded-xl border border-zinc-800 p-4">
+        <summary class="cursor-pointer text-sm font-semibold text-zinc-200">About this curriculum</summary>
+      <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">
+        <p>
+          <strong>Literature</strong> is a complete, tuition-free B.A.-equivalent course of study in literary craft, world canon, literary theory, and visionary poetics. It follows the 11-module architecture of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#97bfa9] underline">Philosophy for Independent Scholars</a> and the open-source humanities builds on <a href="https://www.reddit.com/r/personalcurriculum/comments/1y1cq9g/philosophy_open_source_curriculum/" target="_blank" rel="noopener noreferrer" class="text-[#97bfa9] underline">r/personalcurriculum</a>.
+        </p>
+        <p>
+          Every module pairs open university lectures and MOOCs (from Open Yale Courses, HarvardX, MIT OpenCourseWare, Oxford Podcasts, UPenn ModPo, and Wesleyan) with primary texts and a concrete written deliverable.
+        </p>
+        <p>
+          Your progress is stored only in your own browser via <code>localStorage</code>—nothing is sent to any external server. You can study this track at your own pace alongside your <strong>Gnosticism &amp; Early Christianity</strong> curriculum and <strong>Philosophy Publics</strong>.
+        </p>
+      </div>
+      </details>
     </section>
 
     <!-- TAB 3: MY PATH -->
-    <section id="view-mypath" class="tab-view hidden space-y-6">
+    <section id="view-mypath" class="tab-view space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-1">My Path &amp; Progress</h2>
+        <p class="mt-2 text-sm"><a href="./index.html#mypath" class="text-zinc-300 underline">All assignments</a><span class="mx-2 text-zinc-500" aria-hidden="true">·</span><a href="./index.html#assessments" class="text-zinc-300 underline">Assessments</a></p>
           <p class="text-zinc-400 text-sm">Saved locally in your browser. Check off courses, lectures, podcasts, and readings as you complete them.</p>
         </div>
         <div class="flex items-center gap-2">
@@ -138,21 +144,7 @@
       <div id="mypath-list" class="bg-[#16181c] border border-zinc-800 rounded-xl divide-y divide-zinc-800/70"></div>
     </section>
 
-    <!-- TAB 4: ABOUT -->
-    <section id="view-about" class="tab-view hidden max-w-3xl space-y-6">
-      <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100">About This Curriculum</h2>
-      <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">
-        <p>
-          <strong>Literature</strong> is a complete, tuition-free B.A.-equivalent course of study in literary craft, world canon, literary theory, and visionary poetics. It follows the 11-module architecture of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#97bfa9] underline">Philosophy for Independent Scholars</a> and the open-source humanities builds on <a href="https://www.reddit.com/r/personalcurriculum/comments/1y1cq9g/philosophy_open_source_curriculum/" target="_blank" rel="noopener noreferrer" class="text-[#97bfa9] underline">r/personalcurriculum</a>.
-        </p>
-        <p>
-          Every module pairs open university lectures and MOOCs (from Open Yale Courses, HarvardX, MIT OpenCourseWare, Oxford Podcasts, UPenn ModPo, and Wesleyan) with primary texts and a concrete written deliverable.
-        </p>
-        <p>
-          Your progress is stored only in your own browser via <code>localStorage</code>—nothing is sent to any external server. You can study this track at your own pace alongside your <strong>Gnosticism &amp; Early Christianity</strong> curriculum and <strong>Philosophy Publics</strong>.
-        </p>
-      </div>
-    </section>
+
   </main>
 
   <footer class="border-t border-zinc-800 bg-[#16181c] mt-12">
@@ -168,12 +160,13 @@
   <script src="./curriculum-path.js"></script>
   <script src="./reading-guidance.js"></script>
   <script src="./reading-plan.js"></script>
+  <script src="./navigation.js"></script>
   <script>
     const MODULES = TRACK_CATALOG.find(track => track.key === 'literature').modules;
 
     const STORAGE_KEY = 'open_lit_degree_v1';
     let state = {
-      activeTab: 'curriculum',
+      activeTab: 'mypath',
       filter: 'all',
       mpFilter: 'remaining',
       expanded: { 'I': true, 'II': true },
@@ -251,6 +244,7 @@
     function renderTabs() {
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const isActive = btn.dataset.tab === state.activeTab;
+        btn.setAttribute('aria-pressed', String(isActive));
         btn.className = `nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
           isActive ? 'bg-[#3b5749] text-white' : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
         }`;
@@ -394,18 +388,7 @@
         return;
       }
 
-      if (e.target.closest('#brand-btn')) {
-        state.activeTab = 'curriculum';
-        renderTabs();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
 
-      if (e.target.closest('#jump-mypath-btn')) {
-        state.activeTab = 'mypath';
-        renderTabs();
-        return;
-      }
 
       const filterBtn = e.target.closest('.filter-btn');
       if (filterBtn) {

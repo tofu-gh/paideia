@@ -23,30 +23,11 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <header class="sticky top-0 z-30 bg-[#121417]/95 backdrop-blur border-b border-zinc-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <button id="hub-brand-btn" type="button" class="flex items-center gap-2.5 text-left group">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-zinc-800 text-zinc-100 font-serif-display font-semibold text-base">Π</span>
-        <span class="font-serif-display font-semibold text-lg sm:text-xl text-zinc-100 group-hover:text-zinc-300 transition-colors">Paideia</span>
-      </button>
-      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto text-sm font-medium" aria-label="Hub Navigation">
-        <button type="button" data-hubtab="overview" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Overview</button>
-        <button type="button" data-hubtab="assignments" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Assignment Tracker</button>
-        <button type="button" data-hubtab="assessments" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Assessments</button>
-        <span class="hidden sm:inline-block h-4 w-px bg-zinc-800 mx-1"></span>
-        <a href="https://tofu-gh.github.io/paideia/literature-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#97bfa9] transition-colors whitespace-nowrap">Literature</a>
-        <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#a3aed9] transition-colors whitespace-nowrap">Gnosticism</a>
-        <a href="https://tofu-gh.github.io/paideia/philosophy-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#d1b892] transition-colors whitespace-nowrap">Philosophy</a>
-        <a href="https://tofu-gh.github.io/paideia/french-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#d6a6a3] transition-colors whitespace-nowrap">French</a>
-        <a href="./creative-writing-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#8bc8d0] transition-colors whitespace-nowrap">Creative Writing</a>
-        <button type="button" id="sync-open-btn" class="px-2.5 py-1.5 rounded-md border border-zinc-700 bg-zinc-800/80 text-xs font-mono-code text-zinc-300 hover:bg-zinc-700 transition-colors whitespace-nowrap">Sync: Local</button>
-      </nav>
-    </div>
-  </header>
+  <header data-paideia-header class="sticky top-0 z-30 bg-[#121417]/95 backdrop-blur border-b border-zinc-800"></header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
     <!-- TAB 1: OVERVIEW -->
-    <div id="view-overview" class="hub-view space-y-12">
+    <div id="view-overview" class="hub-view hidden space-y-12">
       <section class="border-b border-zinc-800 pb-10">
         <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500 font-medium mb-3">Self-Paced Humanities · Deliverable-Gated · Multi-Device GitHub Sync</p>
         <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight max-w-3xl mb-4">
@@ -55,6 +36,18 @@
         <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
           A unified study hub modeled on <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600 underline-offset-2 hover:text-[#d1b892] transition-colors"><em>Philosophy for Independent Scholars</em></a> and <a href="https://annagibson645-prog.github.io/religious-studies-for-brian/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600 underline-offset-2 hover:text-[#a3aed9] transition-colors"><em>The Open Grimoire</em></a>. Each track advances at your own pace through curated open university courses, scholar podcasts, primary texts, and written deliverables.
         </p>
+      </section>
+
+      <section aria-labelledby="overall-progress-title" class="rounded-xl border border-zinc-800 bg-[#16181c] p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 id="overall-progress-title" class="font-serif-display text-2xl font-semibold text-zinc-100">Overall progress</h2>
+            <p class="mt-1 text-sm text-zinc-400">Based on required steps. All five tracks count equally.</p>
+          </div>
+          <span id="overall-progress-percent" class="text-2xl font-semibold tabular-nums text-zinc-100">0%</span>
+        </div>
+        <progress id="overall-progress-bar" max="100" value="0" aria-labelledby="overall-progress-title" class="mt-4 block h-2.5 w-full rounded-full accent-[#97bfa9]"></progress>
+        <ul id="overall-progress-tracks" class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"></ul>
       </section>
 
       <!-- Track Cards -->
@@ -180,12 +173,7 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button type="button" id="open-due-btn" class="px-5 py-2.5 rounded-lg bg-zinc-200 text-zinc-950 text-sm font-semibold hover:bg-white transition-colors">
-            Assignments Due →
-          </button>
-          <button type="button" id="open-assignments-btn" class="px-4 py-2.5 rounded-lg border border-zinc-700 text-zinc-200 text-sm font-medium hover:bg-zinc-800 transition-colors">
-            Full Tracker
-          </button>
+          <a href="#mypath" class="px-5 py-2.5 rounded-lg bg-zinc-200 text-zinc-950 text-sm font-semibold hover:bg-white transition-colors">Open My Path →</a>
         </div>
       </section>
 
@@ -200,24 +188,10 @@
     </div>
 
     <!-- TAB 2: ASSIGNMENT TRACKER -->
-    <div id="view-assignments" class="hub-view hidden space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-800 pb-6">
-        <div>
-          <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500 mb-2">Deliverable-Gated · SBL &amp; Chicago Standard</p>
-          <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-zinc-100">Assignment &amp; Mastery Gate Tracker</h1>
-          <p class="text-sm text-zinc-400 mt-1">Track Setup, Foundations, and Parts I–IV across all four tracks with automatic GitHub Cloud Sync.</p>
-        </div>
-        <button type="button" id="assign-reset-trigger" class="px-3.5 py-2 rounded-lg border border-[#4a2b30] text-[#d4969e] text-xs font-medium hover:bg-[#29181b] transition-colors shrink-0">Reset Tracker</button>
+    <div id="view-mypath" class="hub-view space-y-8">
+      <div class="border-b border-zinc-800 pb-6">
+        <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-zinc-100">My Path</h1>
       </div>
-
-      <div id="assign-reset-box" class="hidden bg-[#29181b] border border-[#4a2b30] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p class="text-sm text-[#e3b3b9] font-medium">Reset the Assignment Tracker back to your default setup progress?</p>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" id="assign-reset-cancel" class="px-3 py-1.5 rounded-lg bg-[#16181c] border border-zinc-700 text-xs font-medium text-zinc-300 hover:bg-zinc-800">Cancel</button>
-          <button type="button" id="assign-reset-confirm" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-xs font-medium hover:bg-rose-700">Yes, Reset</button>
-        </div>
-      </div>
-
 
       <!-- CURRENT STUDY TOPICS -->
       <section id="assignments-due-section" class="bg-[#16181c] border border-zinc-700 rounded-xl p-6 space-y-5 shadow-sm">
@@ -233,6 +207,14 @@
       </section>
 
       <details><summary class="text-sm text-zinc-300 cursor-pointer">Earlier assignment records</summary>
+        <button type="button" id="assign-reset-trigger" class="px-3.5 py-2 rounded-lg border border-[#4a2b30] text-[#d4969e] text-xs font-medium hover:bg-[#29181b] transition-colors shrink-0">Reset Tracker</button>
+      <div id="assign-reset-box" class="hidden bg-[#29181b] border border-[#4a2b30] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-sm text-[#e3b3b9] font-medium">Reset the Assignment Tracker back to your default setup progress?</p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="assign-reset-cancel" class="px-3 py-1.5 rounded-lg bg-[#16181c] border border-zinc-700 text-xs font-medium text-zinc-300 hover:bg-zinc-800">Cancel</button>
+          <button type="button" id="assign-reset-confirm" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-xs font-medium hover:bg-rose-700">Yes, Reset</button>
+        </div>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
           <div class="text-xs font-mono-code text-zinc-500 mb-1">DELIVERABLES COMPLETED</div>
@@ -264,13 +246,12 @@
       </div>
 
       <div id="assignments-container" class="space-y-6 mt-3"></div></details>
-    </div>
-  
-    <!-- TAB 3: ASSESSMENTS & RUBRIC -->
-    <div id="view-assessments" class="hub-view hidden space-y-8">
+      <details id="assessments" class="scroll-mt-24 rounded-xl border border-zinc-800 p-4 sm:p-6">
+        <summary class="cursor-pointer font-serif-display text-xl font-semibold text-zinc-100">Assessments</summary>
+        <div class="mt-5 space-y-8">
       <div class="border-b border-zinc-800 pb-6">
         <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500 mb-2">Pass / Revise Standard · No Letter Grades</p>
-        <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-zinc-100">Assessments &amp; Self-Grading Rubric</h1>
+        <h2 class="font-serif-display text-2xl font-semibold text-zinc-100">Self-Grading Rubric</h2>
         <p class="text-sm text-zinc-400 mt-1 max-w-2xl">Verify mastery before checking off a Part. Run every finished deliverable through the four-point Pass/Revise gate and an adversarial "Reviewer #2" critique.</p>
       </div>
 
@@ -364,6 +345,8 @@
           </div>
         </div>
       </section>
+        </div>
+      </details>
     </div>
   </main>
 
@@ -414,6 +397,7 @@
   <script src="./curriculum-path.js"></script>
   <script src="./reading-guidance.js"></script>
   <script src="./reading-plan.js"></script>
+  <script src="./navigation.js"></script>
   <script>
     const TRACKS = [
       { key: 'open_lit_degree_v1', pctId: 'lit-pct', barId: 'lit-bar', countId: 'lit-count' },
@@ -479,7 +463,7 @@
     ];
 
     const ASSIGN_STORAGE_KEY = 'paideia_assignments_v1';
-    let hubState = { activeTab: 'overview', stageFilter: 'all', completed: {} };
+    let hubState = { activeTab: 'mypath', stageFilter: 'all', completed: {} };
 
     function getDefaultCompleted() {
       const map = {};
@@ -515,29 +499,57 @@
     }
 
     function syncHubProgress() {
-      TRACKS.forEach(t => {
-        const track = TRACK_CATALOG.find(item => item.storageKey === t.key);
+      const progress = TRACKS.map(({ key, pctId, barId, countId }) => {
+        const track = TRACK_CATALOG.find(item => item.storageKey === key);
+        const { completed = {} } = readTrackProgress(key);
+        const saved = completed || {};
         const resources = track.modules.flatMap(module => module.resources);
-        let done = 0;
-        try {
-          const raw = localStorage.getItem(t.key);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.completed && typeof parsed.completed === 'object') {
-              done = resources.filter(resource => parsed.completed[resource.id]).length;
-            }
-          }
-        } catch (e) {}
-        const total = resources.length;
         const steps = PaideiaReading.studyTopics(track.modules).flatMap(group => group.items);
-        const completed = readTrackProgress(t.key).completed || {};
-        const finishedSteps = steps.filter(item => PaideiaReading.isDone(completed, item.id)).length;
-        const pct = total ? Math.round(done / total * 100) : 0;
-        document.getElementById(t.pctId).textContent = `${pct}%`;
-        document.getElementById(t.barId).style.width = `${pct}%`;
-        document.getElementById(t.countId).textContent = `${finishedSteps}/${steps.length} required steps · ${done}/${total} resources`;
+        const finishedSteps = steps.filter(item => PaideiaReading.isDone(saved, item.id)).length;
+        const finishedResources = resources.filter(resource => saved[resource.id]).length;
+        const percent = steps.length ? finishedSteps / steps.length * 100 : 0;
+        const label = formatProgressPercent(percent);
+
+        document.getElementById(pctId).textContent = label;
+        document.getElementById(barId).style.width = percent + '%';
+        document.getElementById(countId).textContent =
+          finishedSteps + '/' + steps.length + ' required steps · ' + finishedResources + '/' + resources.length + ' resources';
+        return { name: track.name, href: track.href, percent, label };
       });
+
+      const overall = progress.reduce((sum, track) => sum + track.percent, 0) / progress.length;
+      document.getElementById('overall-progress-percent').textContent = formatProgressPercent(overall);
+      document.getElementById('overall-progress-bar').value = overall;
+      const list = document.getElementById('overall-progress-tracks');
+      list.replaceChildren(...progress.map(track => {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        const value = document.createElement('span');
+        row.className = 'flex items-center justify-between gap-2 rounded-md bg-[#121417] px-3 py-2 text-sm';
+        link.className = 'text-zinc-300 hover:text-white underline-offset-2 hover:underline';
+        link.href = track.href;
+        link.textContent = track.name;
+        value.className = 'shrink-0 tabular-nums font-semibold text-zinc-100';
+        value.textContent = track.label;
+        row.append(link, value);
+        return row;
+      }));
     }
+
+    function formatProgressPercent(percent) {
+      const rounded = Math.round(percent * 10) / 10;
+      if (percent > 0 && rounded === 0) return '<0.1%';
+      if (percent < 100 && rounded === 100) return '>99.9%';
+      return rounded + '%';
+    }
+
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) syncHubProgress();
+    });
+
+    window.addEventListener('storage', event => {
+      if (event.key === null || TRACKS.some(track => track.key === event.key)) syncHubProgress();
+    });
 
     function updateAssignmentStats() {
       const items = ASSIGNMENT_GROUPS.flatMap(group => group.items);
@@ -558,14 +570,24 @@
     }
 
     function renderHubTabs() {
-      document.querySelectorAll('.hub-tab').forEach(btn => {
-        const active = btn.dataset.hubtab === hubState.activeTab;
-        btn.className = `hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-          active ? 'bg-zinc-200 text-zinc-950 font-semibold' : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
-        }`;
+      const hash = window.location.hash;
+      hubState.activeTab = hash === '#overview' ? 'overview' : 'mypath';
+      document.querySelectorAll('.hub-view').forEach(view => {
+        view.classList.toggle('hidden', view.id !== `view-${hubState.activeTab}`);
       });
-      document.querySelectorAll('.hub-view').forEach(v => v.classList.toggle('hidden', v.id !== `view-${hubState.activeTab}`));
+      const pathLink = document.querySelector('[data-global-path]');
+      if (hubState.activeTab === 'mypath') pathLink.setAttribute('aria-current', 'page');
+      else pathLink.removeAttribute('aria-current');
+      if (hash === '#assessments') {
+        const section = document.getElementById('assessments');
+        section.open = true;
+        section.scrollIntoView({ block: 'start' });
+      } else {
+        window.scrollTo({ top: 0 });
+      }
     }
+
+    window.addEventListener('hashchange', renderHubTabs);
 
     function renderStageFilters() {
       document.querySelectorAll('.stage-btn').forEach(btn => {
@@ -618,10 +640,6 @@
     }
 
     document.addEventListener('click', e => {
-      const tabBtn = e.target.closest('[data-hubtab]');
-      if (tabBtn) { hubState.activeTab = tabBtn.dataset.hubtab; renderHubTabs(); return; }
-      if (e.target.closest('#hub-brand-btn')) { hubState.activeTab = 'overview'; renderHubTabs(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-      if (e.target.closest('#open-assignments-btn')) { hubState.activeTab = 'assignments'; renderHubTabs(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       const stageBtn = e.target.closest('.stage-btn');
       if (stageBtn) { hubState.stageFilter = stageBtn.dataset.stage; renderStageFilters(); renderAssignments(); return; }
       if (e.target.closest('#assign-reset-trigger')) { document.getElementById('assign-reset-box').classList.remove('hidden'); return; }
@@ -706,15 +724,6 @@
 
     }
 
-    document.addEventListener('click', e => {
-      if (e.target.closest('#open-due-btn')) {
-        hubState.activeTab = 'assignments';
-        renderHubTabs();
-        renderAssignmentsDue();
-        const sec = document.getElementById('assignments-due-section');
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
 
     document.addEventListener('change', e => {
       if (e.target.matches('input[type="checkbox"][data-due-track]')) {
