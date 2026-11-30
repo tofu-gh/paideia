@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paideia — Independent Humanities Curriculum</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0e0f11;
+      color: #e6e8ec;
+    }
+    .font-serif-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#16181c] border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-zinc-800 text-zinc-100 font-serif-display font-semibold text-base">Π</span>
+        <span class="font-serif-display font-semibold text-lg sm:text-xl text-zinc-100">Paideia</span>
+      </div>
+      <nav class="flex items-center gap-3 text-sm font-medium text-zinc-400">
+        <a href="https://tofu-gh.github.io/paideia/literature-degree.html" class="hover:text-[#97bfa9] transition-colors">Literature</a>
+        <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="hover:text-[#a3aed9] transition-colors">Gnosticism</a>
+        <a href="https://tofu-gh.github.io/paideia/philosophy-degree.html" class="hover:text-[#d1b892] transition-colors">Philosophy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+    <section class="border-b border-zinc-800 pb-10">
+      <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500 font-medium mb-3">Self-Paced Humanities · Deliverable-Gated · Local Browser Progress</p>
+      <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight max-w-3xl mb-4">
+        Three Independent Tracks in Literature, Gnosticism, and Philosophy
+      </h1>
+      <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+        A unified study hub modeled on <em>Philosophy for Independent Scholars</em> and <em>The Open Grimoire</em>. Each track advances at your own pace through curated open university courses, scholar podcasts, primary texts, and written deliverables.
+      </p>
+    </section>
+
+    <!-- Three Track Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Literature -->
+      <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
+        <div>
+          <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#1a2620] text-[#97bfa9] border border-[#2f4539] mb-4">Track 01 · 11 Modules</span>
+          <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Literature, Theory &amp; Visionary Canon</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+            A full university-equivalent Literature B.A. pairing Open Yale, HarvardX, MIT OCW, Oxford, and UPenn ModPo with 25 Drive Library books from Homer and Dante to Borges and Philip K. Dick.
+          </p>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
+              <span>PROGRESS</span>
+              <span id="lit-pct" class="text-[#97bfa9] font-semibold">0%</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-800/80 rounded-full overflow-hidden">
+              <div id="lit-bar" class="h-full bg-[#6b9680] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="lit-count" class="text-xs text-zinc-500 pt-1">0 completed in this browser</p>
+          </div>
+        </div>
+        <a href="https://tofu-gh.github.io/paideia/literature-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3b5749] text-white text-sm font-medium hover:bg-[#496b5a] transition-colors">
+          Open Literature Track →
+        </a>
+      </article>
+
+      <!-- Gnosticism -->
+      <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
+        <div>
+          <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#1c2030] text-[#a3aed9] border border-[#303752] mb-4">Track 02 · 11 Modules</span>
+          <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Gnosticism &amp; Early Christianity</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+            Seminary-and-journal preparation combining Open Yale biblical courses, ESOTERICA, SHWEP, Nag Hammadi &amp; patristic texts, and a four-language track (French, Greek, Coptic, Syriac).
+          </p>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
+              <span>PROGRESS</span>
+              <span id="gno-pct" class="text-[#a3aed9] font-semibold">0%</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-800/80 rounded-full overflow-hidden">
+              <div id="gno-bar" class="h-full bg-[#7380ad] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="gno-count" class="text-xs text-zinc-500 pt-1">0 completed in this browser</p>
+          </div>
+        </div>
+        <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#3d4669] text-white text-sm font-medium hover:bg-[#4b5680] transition-colors">
+          Open Gnosticism Track →
+        </a>
+      </article>
+
+      <!-- Philosophy -->
+      <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
+        <div>
+          <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#262018] text-[#d1b892] border border-[#453928] mb-4">Track 03 · 11 Modules</span>
+          <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Philosophy for Independent Scholars</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+            Personal companion to Philosophy Publics—covering Ancient, Medieval, Modern, Phenomenology, French Theory, Critical Theory, Feminist Philosophy, and Capstone essays.
+          </p>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
+              <span>PROGRESS</span>
+              <span id="phi-pct" class="text-[#d1b892] font-semibold">0%</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-800/80 rounded-full overflow-hidden">
+              <div id="phi-bar" class="h-full bg-[#b0946a] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="phi-count" class="text-xs text-zinc-500 pt-1">0 completed in this browser</p>
+          </div>
+        </div>
+        <a href="https://tofu-gh.github.io/paideia/philosophy-degree.html" class="block text-center w-full py-2.5 px-4 rounded-lg bg-[#5c4d38] text-white text-sm font-medium hover:bg-[#6e5c44] transition-colors">
+          Open Philosophy Track →
+        </a>
+      </article>
+    </section>
+
+    <!-- Workspace Reference Links -->
+    <section class="bg-[#16181c] border border-zinc-800 rounded-xl p-6">
+      <h2 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">Core Reference Documents &amp; External Portals</h2>
+      <p class="text-sm text-zinc-400 mb-4">All three tracks share your local browser storage when hosted together on GitHub Pages, while your written deliverables and book inventory live in Google Drive.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <a href="https://drive.google.com/drive/folders/1J7ahEqSzyBYwduAJSrQme3iRyJkCU12J" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Personal Curriculum (Drive) →</a>
+        <a href="https://docs.google.com/document/d/1bieMa2OKNaBzM0xSxRkKadtzVhEF-EdjLFVIkSk1-9s/edit?usp=drivesdk&ouid=105231484633061774104" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Assignment Tracker →</a>
+        <a href="https://docs.google.com/document/d/1TYo-n0WGquugvDz8y9YAXb8VO7oTFZA_u26-nnE0Ut8/edit?usp=drivesdk&ouid=105231484633061774104" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Book &amp; Edition Checklist →</a>
+        <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Philosophy Publics Portal →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800 bg-[#16181c]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <span>Paideia · Independent Humanities Curriculum</span>
+      <span>Progress synced locally per browser</span>
+    </div>
+  </footer>
+
+  <script>
+    const TRACKS = [
+      { key: 'open_lit_degree_v1', total: 43, pctId: 'lit-pct', barId: 'lit-bar', countId: 'lit-count' },
+      { key: 'open_gnosticism_degree_v1', total: 32, pctId: 'gno-pct', barId: 'gno-bar', countId: 'gno-count' },
+      { key: 'open_philosophy_degree_v1', total: 24, pctId: 'phi-pct', barId: 'phi-bar', countId: 'phi-count' }
+    ];
+
+    function syncHubProgress() {
+      TRACKS.forEach(t => {
+        let done = 0;
+        try {
+          const raw = localStorage.getItem(t.key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.completed && typeof parsed.completed === 'object') {
+              done = Object.keys(parsed.completed).length;
+            }
+          }
+        } catch (e) {}
+        const pct = t.total ? Math.min(100, Math.round((done / t.total) * 100)) : 0;
+        document.getElementById(t.pctId).textContent = `${pct}%`;
+        document.getElementById(t.barId).style.width = `${pct}%`;
+        document.getElementById(t.countId).textContent = `${done} of ${t.total} resources completed`;
+      });
+    }
+
+    syncHubProgress();
+  </script>
+</body>
+</html>

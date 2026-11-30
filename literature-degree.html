@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Literature for Independent Scholars — Open B.A. Curriculum</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0e0f11;
+      color: #e6e8ec;
+    }
+    .font-serif-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#121417]/95 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button id="brand-btn" type="button" class="text-left flex items-center gap-2.5 group">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-[#3b5749] text-[#d7ebe0] font-serif-display font-bold text-sm">L</span>
+        <span class="font-serif-display font-semibold text-base sm:text-lg text-zinc-100 group-hover:text-[#97bfa9] transition-colors">Literature for Independent Scholars</span>
+      </button>
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto" aria-label="Primary Navigation">
+        <button type="button" data-tab="curriculum" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Curriculum</button>
+        <button type="button" data-tab="paths" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Sample Paths</button>
+        <button type="button" data-tab="mypath" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">My Path</button>
+        <button type="button" data-tab="about" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">About</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Hero Banner -->
+    <section id="hero-section" class="mb-10 pb-8 border-b border-zinc-800">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <p class="font-mono-code text-xs uppercase tracking-wider text-[#97bfa9] font-medium mb-3">Open B.A. in Literature &amp; Critical Theory · Local Browser Progress</p>
+          <h1 class="font-serif-display text-3xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight mb-4">
+            A Free, University-Grade Degree in Literature
+          </h1>
+          <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+            Modeled on <em>Philosophy for Independent Scholars</em> and <em>The Open Grimoire</em>—pairing free courses from Yale, Harvard, MIT, Oxford, and UPenn with your 25-book Google Drive Library and deliverable-gated essays.
+          </p>
+        </div>
+        <div class="lg:col-span-4 bg-[#16181c] border border-zinc-800 rounded-xl p-5 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500 mb-2">
+            <span>MY DEGREE PROGRESS</span>
+            <span id="hero-progress-pct" class="text-[#97bfa9] font-semibold">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-zinc-800/80 rounded-full overflow-hidden mb-3">
+            <div id="hero-progress-bar" class="h-full bg-[#6b9680] transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-sm text-zinc-300">
+            <span><strong id="hero-completed-count">0</strong> of <strong id="hero-total-count">0</strong> resources</span>
+            <button type="button" id="jump-mypath-btn" class="text-xs font-medium text-[#97bfa9] hover:underline">Open My Path →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: CURRICULUM -->
+    <section id="view-curriculum" class="tab-view space-y-6">
+      <!-- Filter & Control Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#16181c] border border-zinc-800 rounded-xl p-4">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by resource type">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">All Resources</button>
+          <button type="button" data-filter="mooc" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">MOOC / Open Course</button>
+          <button type="button" data-filter="video" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Video / Lectures</button>
+          <button type="button" data-filter="podcast" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Podcasts</button>
+          <button type="button" data-filter="drive" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">In Drive Library</button>
+          <button type="button" data-filter="book" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Books Needed</button>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="expand-all-btn" class="px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Expand All</button>
+          <button type="button" id="collapse-all-btn" class="px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- Active Path Banner (hidden by default) -->
+      <div id="active-path-banner" class="hidden flex items-center justify-between gap-4 bg-[#1a2620] border border-[#2f4539] text-[#97bfa9] rounded-xl px-4 py-3 text-sm">
+        <div>
+          <span class="font-semibold">Active Sample Path:</span>
+          <span id="active-path-name"></span>
+        </div>
+        <button type="button" id="clear-path-btn" class="text-xs font-semibold underline hover:text-[#b2d4c1]">Show All 11 Modules</button>
+      </div>
+
+      <!-- Modules Container -->
+      <div id="modules-container" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 2: SAMPLE PATHS -->
+    <section id="view-paths" class="tab-view hidden space-y-6">
+      <div class="max-w-2xl">
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-2">Sample Paths</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">Choose a curated sequence based on your immediate goal—whether you want a complete four-year Literature B.A., a fiction-craft intensive, or a direct bridge into your Gnosticism &amp; Philosophy studies.</p>
+      </div>
+      <div id="paths-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- TAB 3: MY PATH -->
+    <section id="view-mypath" class="tab-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-1">My Path &amp; Progress</h2>
+          <p class="text-zinc-400 text-sm">Saved locally in your browser. Check off courses, lectures, podcasts, and readings as you complete them.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="reset-trigger-btn" class="px-3.5 py-2 rounded-lg border border-[#4a2b30] text-[#d4969e] text-xs font-medium hover:bg-[#29181b]">Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- In-page confirmation banner for reset (no window.confirm) -->
+      <div id="reset-confirm-box" class="hidden bg-[#29181b] border border-[#4a2b30] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-sm text-[#e3b3b9] font-medium">Clear all checked resources from local browser storage? This cannot be undone.</p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="reset-cancel-btn" class="px-3 py-1.5 rounded-lg bg-[#16181c] border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Cancel</button>
+          <button type="button" id="reset-confirm-btn" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-medium hover:bg-rose-800">Yes, Reset</button>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">RESOURCES COMPLETED</div>
+          <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-done">0</span> / <span id="mp-total">0</span></div>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">MODULES STARTED</div>
+          <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-mods-started">0</span> / 11</div>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">DRIVE BOOKS READ</div>
+          <div class="text-2xl font-serif-display font-semibold text-[#97bfa9]"><span id="mp-drive-done">0</span> / <span id="mp-drive-total">0</span></div>
+        </div>
+      </div>
+
+      <!-- My Path Filter -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
+        <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
+        <button type="button" data-mpfilter="drive" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">In Drive Library</button>
+        <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
+      </div>
+
+      <div id="mypath-list" class="bg-[#16181c] border border-zinc-800 rounded-xl divide-y divide-zinc-800/70"></div>
+    </section>
+
+    <!-- TAB 4: ABOUT -->
+    <section id="view-about" class="tab-view hidden max-w-3xl space-y-6">
+      <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100">About This Curriculum</h2>
+      <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">
+        <p>
+          <strong>Literature for Independent Scholars</strong> is a complete, tuition-free B.A.-equivalent course of study in literary craft, world canon, literary theory, and visionary poetics. It follows the 11-module architecture of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#97bfa9] underline">Philosophy for Independent Scholars</a> and the open-source humanities builds on <a href="https://www.reddit.com/r/personalcurriculum/comments/1y1cq9g/philosophy_open_source_curriculum/" target="_blank" rel="noopener noreferrer" class="text-[#97bfa9] underline">r/personalcurriculum</a>.
+        </p>
+        <p>
+          Every module pairs open university lectures and MOOCs (from Open Yale Courses, HarvardX, MIT OpenCourseWare, Oxford Podcasts, UPenn ModPo, and Wesleyan) with your primary texts in Google Drive and a concrete written deliverable.
+        </p>
+        <p>
+          Your progress is stored only in your own browser via <code>localStorage</code>—nothing is sent to any external server. You can study this track at your own pace alongside your <strong>Gnosticism &amp; Early Christianity</strong> curriculum and <strong>Philosophy Publics</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800 bg-[#16181c] mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <span>Literature for Independent Scholars · Modeled on Philosophy Publics &amp; The Open Grimoire</span>
+      <span>Progress saved locally in browser</span>
+    </div>
+  </footer>
+
+  <script>
+    const MODULES = [
+      {
+        id: '00',
+        title: 'Start Here: Reading, Research & Literary Craft',
+        subtitle: 'University Equivalent: First-Year Writing & Critical Reading Seminar',
+        description: 'Build the reading, smart-note, and academic-argumentation habits required for upper-division literary analysis and peer-reviewed writing.',
+        deliverable: '10 standalone Zettels + 600-word critical précis + 1,200-word SBL/MLA research essay + 1,500-word comparative practice essay',
+        resources: [
+          { id: 'r00-1', title: '21L.000J: Writing About Literature', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/', note: 'Text-only syllabus, readings & written assignments (no video lectures)' },
+          { id: 'r00-7', title: 'ENGL 300 Lecture 1: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300/lecture-1', note: 'Filmed Yale lecture on what literature is and how to read critically' },
+          { id: 'r00-8', title: 'CrashCourse Literature: How and Why We Read', creator: 'CrashCourse (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=MSYw502dJNY&list=PL8dPuuaLjXtOeEc9ME62zTfqc0h6Pe8vb', note: 'Short video introduction to close reading and literary analysis' },
+          { id: 'r00-2', title: 'Free Online English Literature & Creative Writing Courses', creator: 'The Open University (OpenLearn)', type: 'mooc', url: 'https://www.open.edu/openlearn/education-development/university-ready/free-online-english-literature-creative-writing-courses', note: 'Critical reading & creative writing refresher modules' },
+          { id: 'r00-3', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'drive', url: 'https://drive.google.com/file/d/1NNDPwIoO0B3HDmq8fP7UrAhi8GI0kHu9/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r00-4', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'drive', url: 'https://drive.google.com/file/d/1MKaC9YQr2NdmkNiD5wbGXJQQq5RJRHdC/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r00-5', title: '"They Say / I Say": The Moves That Matter in Academic Writing', creator: 'Gerald Graff & Cathy Birkenstein', type: 'drive', url: 'https://drive.google.com/file/d/14pZBaVbivn37LDQHqMZyMnV21vDseZS6/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r00-6', title: 'The Craft of Research (5th ed.)', creator: 'Wayne C. Booth et al.', type: 'drive', url: 'https://drive.google.com/file/d/1YkiegoO9BXpOdNSw-xfBubAJX3NAAxrG/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' }
+        ]
+      },
+      {
+        id: '01',
+        title: 'Narrative Craft, Fiction & Formalism',
+        subtitle: 'University Equivalent: Introduction to Fiction & Narratology',
+        description: 'Master point of view, free indirect discourse, pacing, character construction, and structural realism from the perspective of both critic and novelist.',
+        deliverable: '3,000-word Narratology & Craft Portfolio (2,000w formalist essay + 1,000w original prose scene)',
+        resources: [
+          { id: 'r01-1', title: '21L.003: Introduction to Fiction', creator: 'MIT OpenCourseWare (Dr. Wyn Kelley)', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/', note: 'Undergraduate seminar on narrative structure and comparative fiction' },
+          { id: 'r01-2', title: 'The Art of Fiction', creator: 'David Lodge', type: 'drive', url: 'https://drive.google.com/file/d/1QUWkRJUGMgQj8z34nsOaRlybCbWCM6jd/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r01-3', title: 'Aspects of the Novel', creator: 'E.M. Forster', type: 'drive', url: 'https://drive.google.com/file/d/1PQ9IOmv0qX7JqQ2n3YO3geRkdGA08hd1/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r01-4', title: 'Steering the Craft', creator: 'Ursula K. Le Guin', type: 'drive', url: 'https://drive.google.com/file/d/1cX5ke08e8aFTAm3A2zaWVukW0sG1Hryu/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r01-5', title: 'How to Read Literature Like a Professor', creator: 'Thomas C. Foster', type: 'drive', url: 'https://drive.google.com/file/d/1ABAO_HgOQ7nLhxthBd-krgaSGLEqq2Pq/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r01-6', title: 'How Fiction Works', creator: 'James Wood', type: 'drive', url: 'https://drive.google.com/file/d/1UDXIbhxIIHrZfsntw03PyMflhHtCjswc/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r01-7', title: 'Mimesis: The Representation of Reality in Western Literature', creator: 'Erich Auerbach', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Princeton 50th anniversary ed.)' }
+        ]
+      },
+      {
+        id: '02',
+        title: 'Ancient Epic, Classical Myth & World Masterpieces',
+        subtitle: 'University Equivalent: Ancient World Literature & Myth Criticism',
+        description: 'Trace foundational epic poetry from Mesopotamia and Homeric Greece through typological and myth-critical frameworks.',
+        deliverable: '2,500-word Typological & Epic Structure Essay (paired with Module 04 into Frye study)',
+        resources: [
+          { id: 'r02-1', title: 'Ancient Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/ancient-masterpieces-world-literature', note: 'Free audit on edX/Harvard PLL: Gilgamesh, Homer, ancient drama' },
+          { id: 'r02-2', title: 'Literature and History Podcast (Ancient Sequence)', creator: 'Doug Metzger', type: 'podcast', url: 'https://literatureandhistory.com/', note: 'Chronological scholarly audio history with full transcripts' },
+          { id: 'r02-3', title: 'Literature and History Video Lectures', creator: 'Literature and History (YouTube)', type: 'video', url: 'https://www.youtube.com/channel/UCCOniNzU268NUhPmeLDS2-Q/videos', note: 'Companion video episodes on ancient & classical texts' },
+          { id: 'r02-4', title: 'The Iliad (trans. Richmond Lattimore)', creator: 'Homer', type: 'drive', url: 'https://drive.google.com/file/d/1klsfbQ1frT8Ke4toB4od6QpPjF1zKkTE/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r02-5', title: 'A Companion to the Iliad', creator: 'Malcolm M. Willcock', type: 'drive', url: 'https://drive.google.com/file/d/1c-_ICV99TuKupcZRUSusvrTjqYj4m3vl/view?usp=drivesdk', note: 'Currently in [Duplicates to Delete] — move to Literary Criticism' },
+          { id: 'r02-6', title: 'Anatomy of Criticism & The Great Code', creator: 'Northrop Frye', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Princeton / Harcourt)' }
+        ]
+      },
+      {
+        id: '03',
+        title: 'Medieval Grail, Renaissance & Early Modern Drama',
+        subtitle: 'University Equivalent: Medieval Romance, Dante, Shakespeare, Cervantes & Milton',
+        description: 'Study the medieval Grail romances, Dante’s theological cosmos, Shakespearean stagecraft, Cervantes’s meta-novel, and Milton’s epic.',
+        deliverable: '3,500-word Renaissance & Visionary Epic Comparative Essay',
+        resources: [
+          { id: 'r03-1', title: 'ITAL 310: Dante in Translation', creator: 'Open Yale Courses (Prof. Giuseppe Mazzotta)', type: 'video', url: 'https://oyc.yale.edu/italian-language-and-literature/ital-310', note: 'Full 24-lecture Yale course on the Divine Comedy & Vita Nuova' },
+          { id: 'r03-2', title: 'Approaching Shakespeare (32 Lectures)', creator: 'University of Oxford (Prof. Emma Smith)', type: 'podcast', url: 'https://podcasts.ox.ac.uk/series/approaching-shakespeare', note: 'Free Oxford lecture series covering 32 plays' },
+          { id: 'r03-3', title: 'SPAN 300: Cervantes’ Don Quixote', creator: 'Open Yale Courses (Prof. Roberto González Echevarría)', type: 'video', url: 'https://oyc.yale.edu/spanish-and-portuguese/span-300/lecture-2', note: 'Full Yale video/transcript course on the birth of the modern novel' },
+          { id: 'r03-4', title: 'ENGL 220: Milton', creator: 'Open Yale Courses (Prof. John Rogers)', type: 'video', url: 'https://oyc.yale.edu/english/engl-220/lecture-1', note: 'Full Yale course on Paradise Lost, Samson Agonistes, and early poems' },
+          { id: 'r03-5', title: 'Perceval, the Story of the Grail', creator: 'Chrétien de Troyes', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (trans. Burton Raffel or William W. Kibler)' },
+          { id: 'r03-6', title: 'Parzival', creator: 'Wolfram von Eschenbach', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (trans. Cyril Edwards, Oxford World\'s Classics)' },
+          { id: 'r03-7', title: 'Paradiso & Paradise Lost', creator: 'Dante Alighieri & John Milton', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (Hollander Dante / Lewalski or Fowler Milton)' }
+        ]
+      },
+      {
+        id: '04',
+        title: 'The Nineteenth-Century & Romantic Novel',
+        subtitle: 'University Equivalent: 19th-Century British & Continental Fiction',
+        description: 'Examine social realism, Gothic monstrosity, free indirect style, and Romantic prophecy from Austen, Shelley, and Brontë to Flaubert and Blake.',
+        deliverable: '3,500-word Romantic Monstrosity & Realist Voice Essay',
+        resources: [
+          { id: 'r04-1', title: '21L.471: Major English Novels', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-471-major-english-novels-spring-2009/', note: 'Syllabus & readings on the arc of the English novel' },
+          { id: 'r04-2', title: 'CrashCourse Literature Playlist', creator: 'CrashCourse (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=MSYw502dJNY&list=PL8dPuuaLjXtOeEc9ME62zTfqc0h6Pe8vb', note: 'Fast visual refreshers on Frankenstein, Jane Eyre, Pride & Prejudice' },
+          { id: 'r04-3', title: 'Pride and Prejudice', creator: 'Jane Austen', type: 'drive', url: 'https://drive.google.com/file/d/1QxXug0CwzonKWQUMDSN2oMlEGKjbJPYR/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r04-4', title: 'Madame Bovary (trans. Lydia Davis)', creator: 'Gustave Flaubert', type: 'drive', url: 'https://drive.google.com/file/d/1v2c3y84FgybnOT75AgKFpnWoGlZpyDq8/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r04-5', title: 'Jane Eyre', creator: 'Charlotte Brontë', type: 'drive', url: 'https://drive.google.com/file/d/1pJGr8bLYuv1Yz3zY00U9DdMxdxqC_i-O/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r04-6', title: 'Frankenstein (1831 Delphi Classics)', creator: 'Mary Shelley', type: 'drive', url: 'https://drive.google.com/file/d/1uVsN_7b0HF7gk_wh7pn-xlyMU8ZElp8v/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r04-7', title: 'The Complete Poetry and Prose of William Blake', creator: 'David V. Erdman (ed.)', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (University of California Press rev. ed.)' }
+        ]
+      },
+      {
+        id: '05',
+        title: 'Literary Theory & Cultural Criticism',
+        subtitle: 'University Equivalent: 20th-Century Literary Theory & Hermeneutics',
+        description: 'Survey formalism, structuralism, deconstruction, feminist criticism, and postmodern hyperreality—connecting directly to Philosophy Publics.',
+        deliverable: '3,500-word Theoretical Monograph Essay',
+        resources: [
+          { id: 'r05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: '26 full Yale lectures: New Criticism, Semiotics, Deconstruction, Feminism' },
+          { id: 'r05-2', title: '21L.451: Introduction to Literary Theory', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-451-introduction-to-literary-theory-fall-2014/', note: 'MIT undergraduate theory syllabus & readings' },
+          { id: 'r05-3', title: 'Beginning Theory', creator: 'Peter Barry', type: 'drive', url: 'https://drive.google.com/file/d/1wK_o3CJztPYOmaASbmC7Qp4fmlljWIId/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r05-4', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1Ciz_Eq0dROkTwYl2c4737uCjjlOjafHL/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r05-5', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'drive', url: 'https://drive.google.com/file/d/1StQ8M-xPcrNVUWxKsGd7zJkcWqro6oVp/view?usp=drivesdk', note: 'Library / Non-Fiction / Philosophy & Stoicism' },
+          { id: 'r05-6', title: 'The Madwoman in the Attic', creator: 'Sandra M. Gilbert & Susan Gubar', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Yale University Press, 2nd ed.)' }
+        ]
+      },
+      {
+        id: '06',
+        title: 'Modernism, Polyphony & Empire',
+        subtitle: 'University Equivalent: Comparative Modernist Fiction & Postcolonial Studies',
+        description: 'Analyze stream of consciousness, polyphonic dialogue, alienation, and anti-colonial counter-narratives across Russian, European, American, and African novels.',
+        deliverable: '4,500-word Comparative Modernist Poetics Paper',
+        resources: [
+          { id: 'r06-1', title: 'AMST 246: Hemingway, Fitzgerald, Faulkner', creator: 'Open Yale Courses (Prof. Wai Chee Dimock)', type: 'video', url: 'https://oyc.yale.edu/american-studies/amst-246', note: 'Includes full Yale lectures on Faulkner and The Sound and the Fury' },
+          { id: 'r06-2', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Modernism, Flaubert, Baudelaire, Nietzsche, and cultural crisis' },
+          { id: 'r06-3', title: 'Crime and Punishment', creator: 'Fyodor Dostoevsky', type: 'drive', url: 'https://drive.google.com/file/d/1lbC9iUnhtoKmB3r68nDDsH-PGoTI_FJ6/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r06-4', title: 'Heart of Darkness', creator: 'Joseph Conrad', type: 'drive', url: 'https://drive.google.com/file/d/1WZJ44lDRLcWeb5QiytBDG5hOuWCZrTAa/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r06-5', title: 'Things Fall Apart', creator: 'Chinua Achebe', type: 'drive', url: 'https://drive.google.com/file/d/1nlSWKjItoErn4Oru402644n1_Va6yuFi/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r06-6', title: 'The Metamorphosis', creator: 'Franz Kafka', type: 'drive', url: 'https://drive.google.com/file/d/1oCKhXHTNEU8ihPHJ1YcDqlnajcU5ycYN/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r06-7', title: 'Mrs. Dalloway', creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1SnRfN8wpSCh4pP835cQZ0Tt2b3TFKoZb/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r06-8', title: 'The Sound and the Fury', creator: 'William Faulkner', type: 'drive', url: 'https://drive.google.com/file/d/1yvflcNLmrEQj5yvGDnYYDmzgI-U-XtTs/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r06-9', title: "Problems of Dostoevsky's Poetics & Culture and Imperialism", creator: 'Mikhail Bakhtin & Edward Said', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
+        ]
+      },
+      {
+        id: '07',
+        title: 'Modern & Contemporary Poetry',
+        subtitle: 'University Equivalent: 20th-Century Poetics & Close Reading',
+        description: 'Develop ear and scansion through Yeats, Eliot, Pound, Stevens, Bishop, and contemporary experimental poetics.',
+        deliverable: '2,000-word Poetic Scansion & Prosody Close-Reading Portfolio',
+        resources: [
+          { id: 'r07-1', title: 'ENGL 310: Modern Poetry', creator: 'Open Yale Courses (Prof. Langdon Hammer)', type: 'video', url: 'https://oyc.yale.edu/english/engl-310', note: 'Full Yale lecture series on Yeats, Eliot, Frost, Stevens, Moore, Bishop' },
+          { id: 'r07-2', title: 'Modern & Contemporary American Poetry ("ModPo")', creator: 'Coursera / UPenn (Prof. Al Filreis)', type: 'mooc', url: 'https://www.coursera.org/learn/modpo', note: '100% free interactive close-reading course on modernist & postmodern poetry' },
+          { id: 'r07-3', title: '21L.315: Prizewinners (Heaney & Walcott)', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-315-prizewinners-spring-2007/pages/syllabus/', note: 'Seamus Heaney (Beowulf) & Derek Walcott (Omeros)' }
+        ]
+      },
+      {
+        id: '08',
+        title: 'Global, Postmodern & Speculative Literature',
+        subtitle: 'University Equivalent: Latin American Boom, Post-1945 & Speculative Fiction',
+        description: 'Explore archival fiction, Borgesian labyrinths, magical realism, and Philip K. Dick’s Gnostic science fiction.',
+        deliverable: '3,500-word Epistemological & Intertextual Essay',
+        resources: [
+          { id: 'r08-1', title: 'Modern Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/modern-masterpieces-world-literature', note: 'Free audit: Enlightenment to global contemporary literature' },
+          { id: 'r08-2', title: 'ENGL 291: The American Novel Since 1945', creator: 'Open Yale Courses (Prof. Amy Hungerford)', type: 'video', url: 'https://oyc.yale.edu/english/engl-291', note: '26 full Yale lectures on O\'Connor, Nabokov, Pynchon, Morrison, McCarthy' },
+          { id: 'r08-3', title: 'One Hundred Years of Solitude', creator: 'Gabriel García Márquez', type: 'drive', url: 'https://drive.google.com/file/d/1iyryn_zEQ4MUgXfIDwTvyzyrpdLvInm3/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r08-4', title: 'Ficciones', creator: 'Jorge Luis Borges', type: 'drive', url: 'https://drive.google.com/file/d/1s_gCt17rJhellnzU4cPiJGWtcOLgwlMp/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r08-5', title: 'VALIS', creator: 'Philip K. Dick', type: 'drive', url: 'https://drive.google.com/file/d/17TfmffG8XMlo7fJg-WuhEdOZnvX6Sg5O/view?usp=drivesdk', note: 'Library / Fiction / Science Fiction' },
+          { id: 'r08-6', title: 'Myth and Archive, Borges and the Kabbalah & High Weirdness', creator: 'Echevarría, Alazraki & Erik Davis', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
+        ]
+      },
+      {
+        id: '09',
+        title: 'Electives: World Canon, Ethics & Creative Studio',
+        subtitle: 'University Equivalent: Comparative Electives & Fiction Workshop',
+        description: 'Broaden your global range with Harvard’s full World Literature survey, ethical criticism, and applied fiction drafting in NEO.',
+        deliverable: 'Iterative original fiction chapters tested against Lodge, Le Guin, and Wood',
+        resources: [
+          { id: 'r09-1', title: 'Masterpieces of World Literature (Full 12-Week Course)', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/masterpieces-of-world-literature', note: 'Gilgamesh, Odyssey, 1001 Nights, Candide, Pamuk' },
+          { id: 'r09-2', title: '21L.450: Literature and Ethical Values', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-450-literature-and-ethical-values-fall-2002/', note: 'Ethics and narrative judgment across periods' }
+        ]
+      },
+      {
+        id: '10',
+        title: 'Senior Capstone: Comparative Humanities Manuscript',
+        subtitle: 'University Equivalent: Senior Honors Thesis / Journal Submission',
+        description: 'Synthesize primary literary texts, critical theory, and visionary/Gnostic motifs into a publishable academic manuscript.',
+        deliverable: '5,000-word Peer-Review-Ready Comparative Humanities Manuscript (35+ scholarly citations)',
+        resources: [
+          { id: 'r10-1', title: 'Fearful Symmetry, The Holy Grail & The Alternative Trinity', creator: 'Northrop Frye, Richard Barber & A.D. Nuttall', type: 'book', url: 'https://www.nypl.org/', note: 'Capstone secondary apparatus for Blake, Grail, and Milton' }
+        ]
+      }
+    ];
+
+    const SAMPLE_PATHS = [
+      {
+        id: 'full-ba',
+        name: 'The Complete Literature B.A.',
+        modules: ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10'],
+        badge: 'All 11 Modules',
+        summary: 'The full university-equivalent progression from Gate 0 writing craft and ancient epic through modernism, poetry, and your 5,000-word senior capstone.'
+      },
+      {
+        id: 'craft-writer',
+        name: "The Fiction Writer's Craft Path",
+        modules: ['00', '01', '04', '06', '09'],
+        badge: '5 Modules · Creative Focus',
+        summary: 'Built for sharpening your own fiction in NEO: combines Lodge, Forster, Le Guin, and Wood with Austen, Flaubert, Woolf, Faulkner, and MIT\'s fiction courses.'
+      },
+      {
+        id: 'theory-modernism',
+        name: 'The Theory & Modernism Path',
+        modules: ['00', '05', '06', '07', '08'],
+        badge: '5 Modules · Philosophy Bridge',
+        summary: 'Pairs Paul Fry\'s Yale Literary Theory course, ModPo, and Wesleyan\'s Modern/Postmodern MOOC with Dostoevsky, Conrad, Achebe, Baudrillard, and Borges.'
+      },
+      {
+        id: 'visionary-grail',
+        name: 'The Visionary & Grail Path',
+        modules: ['00', '02', '03', '08', '10'],
+        badge: '5 Modules · Gnosticism Bridge',
+        summary: 'Connects Homer, Dante (Yale), Milton (Yale), and medieval Grail romances to Borges and Philip K. Dick\'s VALIS—bridging directly to your Gnosticism track.'
+      }
+    ];
+
+    const STORAGE_KEY = 'open_lit_degree_v1';
+    let state = {
+      activeTab: 'curriculum',
+      filter: 'all',
+      mpFilter: 'remaining',
+      activePathId: null,
+      expanded: { '00': true, '01': true },
+      completed: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.completed && typeof parsed.completed === 'object') state.completed = parsed.completed;
+            if (parsed.expanded && typeof parsed.expanded === 'object') state.expanded = parsed.expanded;
+          }
+        }
+      } catch (e) {
+        // localStorage unavailable in sandboxed context; continue with in-memory state
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completed: state.completed,
+          expanded: state.expanded
+        }));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    function getAllResources() {
+      const list = [];
+      MODULES.forEach(m => {
+        m.resources.forEach(r => {
+          list.push({ ...r, modId: m.id, modTitle: m.title });
+        });
+      });
+      return list;
+    }
+
+    function typeBadge(type) {
+      const map = {
+        mooc: { label: 'MOOC / Open Course', cls: 'bg-[#1c2030] text-[#a3aed9] border-[#303752]' },
+        video: { label: 'Video / Lecture', cls: 'bg-[#262018] text-[#d1b892] border-[#453928]' },
+        podcast: { label: 'Podcast', cls: 'bg-[#241c29] text-[#b99ec9] border-[#3d2f47]' },
+        drive: { label: 'In Drive Library', cls: 'bg-[#1a2620] text-[#97bfa9] border-[#2f4539]' },
+        book: { label: 'Book Needed', cls: 'bg-zinc-800/80 text-zinc-300 border-zinc-800' }
+      };
+      return map[type] || map.book;
+    }
+
+    function updateProgressUI() {
+      const all = getAllResources();
+      const total = all.length;
+      const done = all.filter(r => state.completed[r.id]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('hero-progress-pct').textContent = `${pct}%`;
+      document.getElementById('hero-progress-bar').style.width = `${pct}%`;
+      document.getElementById('hero-completed-count').textContent = String(done);
+      document.getElementById('hero-total-count').textContent = String(total);
+
+      const driveAll = all.filter(r => r.type === 'drive');
+      const driveDone = driveAll.filter(r => state.completed[r.id]).length;
+      const startedMods = MODULES.filter(m => m.resources.some(r => state.completed[r.id])).length;
+
+      document.getElementById('mp-done').textContent = String(done);
+      document.getElementById('mp-total').textContent = String(total);
+      document.getElementById('mp-mods-started').textContent = String(startedMods);
+      document.getElementById('mp-drive-done').textContent = String(driveDone);
+      document.getElementById('mp-drive-total').textContent = String(driveAll.length);
+    }
+
+    function renderTabs() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+          isActive ? 'bg-[#3b5749] text-white' : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
+        }`;
+      });
+      document.querySelectorAll('.tab-view').forEach(view => {
+        view.classList.toggle('hidden', view.id !== `view-${state.activeTab}`);
+      });
+    }
+
+    function renderFilters() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === state.filter;
+        btn.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          isActive ? 'bg-zinc-200 text-zinc-950' : 'bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700'
+        }`;
+      });
+      document.querySelectorAll('.mp-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.mpfilter === state.mpFilter;
+        btn.className = `mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          isActive ? 'bg-zinc-200 text-zinc-950' : 'bg-[#16181c] border border-zinc-800 text-zinc-300 hover:bg-zinc-800/60'
+        }`;
+      });
+    }
+
+    function renderCurriculum() {
+      const container = document.getElementById('modules-container');
+      const activePath = SAMPLE_PATHS.find(p => p.id === state.activePathId);
+      const banner = document.getElementById('active-path-banner');
+      if (activePath) {
+        banner.classList.remove('hidden');
+        document.getElementById('active-path-name').textContent = `${activePath.name} (${activePath.modules.join(' → ')})`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const visibleModules = MODULES.filter(m => !activePath || activePath.modules.includes(m.id));
+      container.innerHTML = visibleModules.map(mod => {
+        const filteredResources = mod.resources.filter(r => state.filter === 'all' || r.type === state.filter);
+        if (state.filter !== 'all' && filteredResources.length === 0) return '';
+        const modDone = mod.resources.filter(r => state.completed[r.id]).length;
+        const isOpen = !!state.expanded[mod.id];
+
+        return `
+          <article class="bg-[#16181c] border border-zinc-800 rounded-xl overflow-hidden shadow-sm">
+            <button type="button" data-toggle-mod="${mod.id}" class="w-full text-left px-5 py-4 flex items-start sm:items-center justify-between gap-4 hover:bg-[#1c1f24] transition-colors">
+              <div class="flex items-start gap-3.5">
+                <span class="font-mono-code text-xs font-semibold px-2.5 py-1 rounded bg-[#1a2620] text-[#97bfa9] border border-[#2f4539] shrink-0 mt-0.5">${mod.id}</span>
+                <div>
+                  <h3 class="font-serif-display text-lg sm:text-xl font-semibold text-zinc-100 leading-snug">${mod.title}</h3>
+                  <p class="text-xs sm:text-sm text-zinc-500 mt-0.5">${mod.subtitle}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="font-mono-code text-xs text-zinc-400">${modDone}/${mod.resources.length}</span>
+                <span class="text-zinc-500 text-sm">${isOpen ? '−' : '+'}</span>
+              </div>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} border-t border-zinc-800/80 px-5 py-5 space-y-4">
+              <p class="text-sm text-zinc-400 leading-relaxed">${mod.description}</p>
+              <div class="bg-[#1c1f24] border border-zinc-800 rounded-lg px-4 py-3 text-xs sm:text-sm text-zinc-200">
+                <span class="font-semibold text-[#97bfa9]">Gated Deliverable:</span> ${mod.deliverable}
+              </div>
+              <ul class="divide-y divide-zinc-800/70">
+                ${filteredResources.map(r => {
+                  const badge = typeBadge(r.type);
+                  const checked = !!state.completed[r.id];
+                  return `
+                    <li class="py-3 flex items-start justify-between gap-4">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1">
+                        <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600" />
+                        <div>
+                          <div class="flex flex-wrap items-center gap-2">
+                            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#97bfa9]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
+                          </div>
+                          <p class="text-xs text-zinc-500 mt-0.5">${r.creator} · ${r.note}</p>
+                        </div>
+                      </label>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPaths() {
+      const container = document.getElementById('paths-container');
+      container.innerHTML = SAMPLE_PATHS.map(p => `
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+          <div>
+            <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#1a2620] text-[#97bfa9] border border-[#2f4539] mb-3">${p.badge}</span>
+            <h3 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">${p.name}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-3">${p.summary}</p>
+            <p class="font-mono-code text-xs text-zinc-500">Sequence: ${p.modules.join(' → ')}</p>
+          </div>
+          <button type="button" data-select-path="${p.id}" class="w-full py-2 px-4 rounded-lg bg-[#3b5749] text-white text-sm font-medium hover:bg-[#496b5a] transition-colors">
+            Load This Path in Curriculum
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderMyPath() {
+      const listEl = document.getElementById('mypath-list');
+      const all = getAllResources();
+      const filtered = all.filter(r => {
+        if (state.mpFilter === 'completed') return !!state.completed[r.id];
+        if (state.mpFilter === 'remaining') return !state.completed[r.id];
+        if (state.mpFilter === 'drive') return r.type === 'drive';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-sm text-zinc-500 text-center">No resources match this filter yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => {
+        const checked = !!state.completed[r.id];
+        const badge = typeBadge(r.type);
+        return `
+          <div class="px-4 py-3.5 flex items-start justify-between gap-4">
+            <label class="flex items-start gap-3 cursor-pointer flex-1">
+              <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600" />
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono-code text-xs text-zinc-500">Mod ${r.modId}</span>
+                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#97bfa9]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
+                </div>
+                <p class="text-xs text-zinc-500 mt-0.5">${r.creator}</p>
+              </div>
+            </label>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderFilters();
+      renderCurriculum();
+      renderPaths();
+      renderMyPath();
+      updateProgressUI();
+    }
+
+    // Event Delegation
+    document.addEventListener('click', e => {
+      const tabBtn = e.target.closest('.nav-tab');
+      if (tabBtn) {
+        state.activeTab = tabBtn.dataset.tab;
+        renderTabs();
+        return;
+      }
+
+      if (e.target.closest('#brand-btn')) {
+        state.activeTab = 'curriculum';
+        renderTabs();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (e.target.closest('#jump-mypath-btn')) {
+        state.activeTab = 'mypath';
+        renderTabs();
+        return;
+      }
+
+      const filterBtn = e.target.closest('.filter-btn');
+      if (filterBtn) {
+        state.filter = filterBtn.dataset.filter;
+        renderFilters();
+        renderCurriculum();
+        return;
+      }
+
+      const mpFilterBtn = e.target.closest('.mp-filter-btn');
+      if (mpFilterBtn) {
+        state.mpFilter = mpFilterBtn.dataset.mpfilter;
+        renderFilters();
+        renderMyPath();
+        return;
+      }
+
+      const toggleMod = e.target.closest('[data-toggle-mod]');
+      if (toggleMod) {
+        const id = toggleMod.dataset.toggleMod;
+        state.expanded[id] = !state.expanded[id];
+        saveState();
+        renderCurriculum();
+        return;
+      }
+
+      if (e.target.closest('#expand-all-btn')) {
+        MODULES.forEach(m => { state.expanded[m.id] = true; });
+        saveState();
+        renderCurriculum();
+        return;
+      }
+
+      if (e.target.closest('#collapse-all-btn')) {
+        MODULES.forEach(m => { state.expanded[m.id] = false; });
+        saveState();
+        renderCurriculum();
+        return;
+      }
+
+      const pathBtn = e.target.closest('[data-select-path]');
+      if (pathBtn) {
+        state.activePathId = pathBtn.dataset.selectPath;
+        const p = SAMPLE_PATHS.find(x => x.id === state.activePathId);
+        if (p) p.modules.forEach(id => { state.expanded[id] = true; });
+        state.activeTab = 'curriculum';
+        saveState();
+        renderAll();
+        return;
+      }
+
+      if (e.target.closest('#clear-path-btn')) {
+        state.activePathId = null;
+        renderCurriculum();
+        return;
+      }
+
+      if (e.target.closest('#reset-trigger-btn')) {
+        document.getElementById('reset-confirm-box').classList.remove('hidden');
+        return;
+      }
+
+      if (e.target.closest('#reset-cancel-btn')) {
+        document.getElementById('reset-confirm-box').classList.add('hidden');
+        return;
+      }
+
+      if (e.target.closest('#reset-confirm-btn')) {
+        state.completed = {};
+        saveState();
+        document.getElementById('reset-confirm-box').classList.add('hidden');
+        renderAll();
+      }
+    });
+
+    document.addEventListener('change', e => {
+      if (e.target.matches('input[type="checkbox"][data-res-id]')) {
+        const id = e.target.dataset.resId;
+        if (e.target.checked) {
+          state.completed[id] = true;
+        } else {
+          delete state.completed[id];
+        }
+        saveState();
+        updateProgressUI();
+        renderCurriculum();
+        renderMyPath();
+      }
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>

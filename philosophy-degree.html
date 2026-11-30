@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philosophy for Independent Scholars — Personal Mirror &amp; Tracker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0e0f11;
+      color: #e6e8ec;
+    }
+    .font-serif-display {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#121417]/95 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button id="brand-btn" type="button" class="text-left flex items-center gap-2.5 group">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-[#5c4d38] text-[#efe3cf] font-serif-display font-semibold text-base">P</span>
+        <span class="font-serif-display font-semibold text-lg sm:text-xl text-zinc-100 group-hover:text-[#d1b892] transition-colors">Philosophy for Independent Scholars</span>
+      </button>
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto" aria-label="Primary Navigation">
+        <button type="button" data-tab="curriculum" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Curriculum</button>
+        <button type="button" data-tab="paths" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Sample Paths</button>
+        <button type="button" data-tab="mypath" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">My Path</button>
+        <button type="button" data-tab="about" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">About</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Hero Banner -->
+    <section id="hero-section" class="mb-10 pb-8 border-b border-zinc-800">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <p class="font-mono-code text-xs uppercase tracking-wider text-[#d1b892] font-medium mb-3">Personal Drive Edition · Continental &amp; Classical Philosophy B.A.</p>
+          <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight mb-4">
+            A Free, Self-Directed B.A. in Philosophy
+          </h1>
+          <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+            Your personal Drive-hosted companion to <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#d1b892] underline">Philosophy Publics</a>—covering all 11 modules from the Presocratics to Poststructuralism, paired with free university lectures, podcasts, and your Drive Library texts.
+          </p>
+        </div>
+        <div class="lg:col-span-4 bg-[#16181c] border border-zinc-800 rounded-xl p-5 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500 mb-2">
+            <span>MY PHILOSOPHY PROGRESS</span>
+            <span id="hero-progress-pct" class="text-[#d1b892] font-semibold">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-zinc-800/80 rounded-full overflow-hidden mb-3">
+            <div id="hero-progress-bar" class="h-full bg-[#b0946a] transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-sm text-zinc-300">
+            <span><strong id="hero-completed-count">0</strong> of <strong id="hero-total-count">0</strong> resources</span>
+            <button type="button" id="jump-mypath-btn" class="text-xs font-medium text-[#d1b892] hover:underline">Open My Path →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: CURRICULUM -->
+    <section id="view-curriculum" class="tab-view space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#16181c] border border-zinc-800 rounded-xl p-4">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by resource type">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">All Resources</button>
+          <button type="button" data-filter="mooc" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Open Courses</button>
+          <button type="button" data-filter="video" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Video / Lectures</button>
+          <button type="button" data-filter="podcast" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Podcasts</button>
+          <button type="button" data-filter="drive" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">In Drive Library</button>
+          <button type="button" data-filter="portal" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Official Portal</button>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="expand-all-btn" class="px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Expand All</button>
+          <button type="button" id="collapse-all-btn" class="px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Collapse All</button>
+        </div>
+      </div>
+
+      <div id="active-path-banner" class="hidden flex items-center justify-between gap-4 bg-[#262018] border border-[#453928] text-[#d1b892] rounded-xl px-4 py-3 text-sm">
+        <div>
+          <span class="font-semibold">Active Sample Path:</span>
+          <span id="active-path-name"></span>
+        </div>
+        <button type="button" id="clear-path-btn" class="text-xs font-semibold underline hover:text-[#d1b892]">Show All 11 Modules</button>
+      </div>
+
+      <div id="modules-container" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 2: SAMPLE PATHS -->
+    <section id="view-paths" class="tab-view hidden space-y-6">
+      <div class="max-w-2xl">
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-2">Sample Paths</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">Pick a sequence tailored to how you want to pair Philosophy with your Literature and Gnosticism tracks.</p>
+      </div>
+      <div id="paths-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- TAB 3: MY PATH -->
+    <section id="view-mypath" class="tab-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-1">My Path &amp; Progress</h2>
+          <p class="text-zinc-400 text-sm">Saved locally in your browser. Check off lectures, podcasts, and readings as you complete them.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="reset-trigger-btn" class="px-3.5 py-2 rounded-lg border border-[#4a2b30] text-[#d4969e] text-xs font-medium hover:bg-[#29181b]">Reset Progress</button>
+        </div>
+      </div>
+
+      <div id="reset-confirm-box" class="hidden bg-[#29181b] border border-[#4a2b30] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-sm text-[#e3b3b9] font-medium">Clear all checked resources from local browser storage? This cannot be undone.</p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="reset-cancel-btn" class="px-3 py-1.5 rounded-lg bg-[#16181c] border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Cancel</button>
+          <button type="button" id="reset-confirm-btn" class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-medium hover:bg-rose-800">Yes, Reset</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">RESOURCES COMPLETED</div>
+          <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-done">0</span> / <span id="mp-total">0</span></div>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">MODULES STARTED</div>
+          <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-mods-started">0</span> / 11</div>
+        </div>
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">DRIVE BOOKS LINKED</div>
+          <div class="text-2xl font-serif-display font-semibold text-[#d1b892]"><span id="mp-drive-done">0</span> / <span id="mp-drive-total">0</span></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
+        <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
+        <button type="button" data-mpfilter="drive" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">In Drive Library</button>
+        <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
+      </div>
+
+      <div id="mypath-list" class="bg-[#16181c] border border-zinc-800 rounded-xl divide-y divide-zinc-800/70"></div>
+    </section>
+
+    <!-- TAB 4: ABOUT -->
+    <section id="view-about" class="tab-view hidden max-w-3xl space-y-6">
+      <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100">About This Personal Mirror</h2>
+      <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">
+        <p>
+          This Drive-hosted tracker mirrors the 11-section structure of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#d1b892] underline">Philosophy for Independent Scholars</a> (CC BY-NC-SA 4.0) so you have a unified, self-contained reference alongside your <strong>Literature</strong> and <strong>Gnosticism</strong> curriculums.
+        </p>
+        <p>
+          Each module links directly to the Philosophy Publics portal, vetted free university courses (HarvardX, Coursera/Wesleyan, Open Yale, MIT OCW), long-running scholar podcasts (<em>History of Philosophy Without Any Gaps</em>, <em>Philosophize This!</em>, <em>SHWEP</em>), and relevant books already in your Google Drive Library.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800 bg-[#16181c] mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <span>Philosophy for Independent Scholars · Personal Drive Companion</span>
+      <span>Progress saved locally in browser</span>
+    </div>
+  </footer>
+
+  <script>
+    const MODULES = [
+      {
+        id: '00',
+        title: 'Start Here',
+        subtitle: '4 core resources · Orientation & Fast Tour',
+        description: 'What philosophy is, what Continental philosophy is, and a fast tour of the whole history before you begin.',
+        deliverable: 'Short 600-word synthesis note mapping Ancient, Modern, and Continental traditions in your Zettelkasten',
+        resources: [
+          { id: 'p00-1', title: 'Philosophy for Independent Scholars — Start Here', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official 11-section syllabus & resource portal' },
+          { id: 'p00-2', title: 'Philosophize This! (Chronological Tour)', creator: 'Stephen West', type: 'podcast', url: 'https://podcasts.apple.com/us/podcast/philosophize-this/id659155419', note: 'Accessible chronological tour from Presocratics to Poststructuralism' },
+          { id: 'p00-3', title: 'History of Philosophy Without Any Gaps', creator: 'Prof. Peter Adamson (LMU / KCL)', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Comprehensive university-level audio history of philosophy' }
+        ]
+      },
+      {
+        id: '01',
+        title: 'Ancient Philosophy',
+        subtitle: '4 core resources · Presocratics to Hellenistic Schools',
+        description: 'The Presocratics, Socrates, Plato, Aristotle, and the Hellenistic schools (Stoicism, Epicureanism, Skepticism).',
+        deliverable: '1,500-word essay comparing Platonic forms or Stoic ethics with early Christian/Gnostic ontology',
+        resources: [
+          { id: 'p01-1', title: 'History of Philosophy Without Any Gaps: Classical & Hellenistic', creator: 'Prof. Peter Adamson', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Episodes covering Presocratics, Plato, Aristotle, and Plotinus' },
+          { id: 'p01-2', title: 'Philosophy Publics: Section 01 Ancient Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '4 curated core university seminar resources' }
+        ]
+      },
+      {
+        id: '02',
+        title: 'Medieval Philosophy',
+        subtitle: '4 core resources · Augustine to Scotus',
+        description: 'Christian, Islamic, and Jewish philosophy from Augustine, Avicenna, and Maimonides to Aquinas and Duns Scotus.',
+        deliverable: '1,500-word comparative note on medieval metaphysics, negative theology, or universals',
+        resources: [
+          { id: 'p02-1', title: 'SHWEP: Neoplatonism & Medieval Esotericism', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Plotinus, Proclus, Pseudo-Dionysius, and medieval philosophical mysticism' },
+          { id: 'p02-2', title: 'Philosophy Publics: Section 02 Medieval Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '4 curated core resources on Christian, Islamic & Jewish thought' }
+        ]
+      },
+      {
+        id: '03',
+        title: 'Modern Philosophy',
+        subtitle: '10 core resources · Descartes to Nietzsche',
+        description: 'The new science, rationalism & empiricism, Kant\'s critical revolution, Hegel, Marx, and Nietzsche\'s death of God.',
+        deliverable: '2,500-word essay on Kantian critique, Hegelian dialectic, or Nietzschean genealogy',
+        resources: [
+          { id: 'p03-1', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Enlightenment, Kant, Hegel, Marx, and Nietzsche' },
+          { id: 'p03-2', title: 'Justice (Kant, Locke, Mill, Aristotle, Rawls)', creator: 'HarvardX (Prof. Michael Sandel)', type: 'mooc', url: 'https://pll.harvard.edu/course/justice', note: 'Free Harvard course on modern moral & political philosophy' },
+          { id: 'p03-3', title: 'Philosophy Publics: Section 03 Modern Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated core seminar & lecture resources' }
+        ]
+      },
+      {
+        id: '04',
+        title: 'Phenomenology & Existentialism',
+        subtitle: '10 core resources · Husserl to Fanon',
+        description: 'Husserl, Heidegger, Merleau-Ponty, Sartre, Beauvoir, Kierkegaard, and Frantz Fanon on consciousness, being, and freedom.',
+        deliverable: '2,500-word phenomenological or existentialist analysis essay',
+        resources: [
+          { id: 'p04-1', title: 'Hubert Dreyfus on Husserl & Heidegger (Bryan Magee)', creator: 'UC Berkeley / BBC', type: 'video', url: 'https://www.youtube.com/watch?v=H4_Tsjmqxak', note: 'Clear breakdown of intentionality, Being and Time, and phenomenology' },
+          { id: 'p04-2', title: 'Hubert Dreyfus on Kierkegaard (Fear and Trembling)', creator: 'UC Berkeley Lectures', type: 'video', url: 'https://www.youtube.com/watch?v=dKIWraaouu4', note: 'Existentialism in philosophy and literature' },
+          { id: 'p04-3', title: 'Philosophy Publics: Section 04 Phenomenology & Existentialism', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated core resources' }
+        ]
+      },
+      {
+        id: '05',
+        title: 'French Theory',
+        subtitle: '8 core resources · Structuralism to Deleuze & Baudrillard',
+        description: 'Structuralism, Lacan, Foucault, Levinas, Derrida, Deleuze, and Baudrillard on language, power, differance, and simulation.',
+        deliverable: '3,000-word theoretical essay (pairs directly with Literature Mod 05)',
+        resources: [
+          { id: 'p05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: 'Full Yale lectures on Saussure, Lacan, Derrida, de Man, and Foucault' },
+          { id: 'p05-2', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'drive', url: 'https://drive.google.com/file/d/1StQ8M-xPcrNVUWxKsGd7zJkcWqro6oVp/view?usp=drivesdk', note: 'Library / Non-Fiction / Philosophy & Stoicism' },
+          { id: 'p05-3', title: 'Philosophy Publics: Section 05 French Theory', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '8 curated core resources' }
+        ]
+      },
+      {
+        id: '06',
+        title: 'Critical Theory & Decolonial Thought',
+        subtitle: '6 core resources · Frankfurt School to Africana Philosophy',
+        description: 'The Frankfurt School, Walter Benjamin, psychoanalysis, and anticolonial and Africana philosophy.',
+        deliverable: '2,500-word critique bridging critical theory with your Modernism & Empire readings',
+        resources: [
+          { id: 'p06-1', title: 'Dr. Justin Sledge on Marx, Hegel & Esoteric Modernity', creator: 'ESOTERICA / Varn Vlog', type: 'podcast', url: 'https://varnvlog.buzzsprout.com/1777565/episodes/15586291-unraveling-the-esoteric-threads-exploring-marx-hegel-and-modernity-with-dr-justin-sledge', note: 'Historical materialism, Hegel, and modernity' },
+          { id: 'p06-2', title: 'Philosophy Publics: Section 06 Critical Theory & Decolonial Thought', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '6 curated core resources' }
+        ]
+      },
+      {
+        id: '07',
+        title: 'Feminist Philosophy',
+        subtitle: '9 core resources · Beauvoir and After',
+        description: 'Sexual difference, gender, embodiment, oppression, and feminist critical theory.',
+        deliverable: '2,000-word essay connecting Woolf or Beauvoir to contemporary feminist theory',
+        resources: [
+          { id: 'p07-1', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1Ciz_Eq0dROkTwYl2c4737uCjjlOjafHL/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'p07-2', title: 'Philosophy Publics: Section 07 Feminist Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '9 curated core resources' }
+        ]
+      },
+      {
+        id: '08',
+        title: 'Electives',
+        subtitle: 'Philosophy Beyond the Core Sequence',
+        description: 'Go deeper or sideways into philosophy courses outside the main Continental sequence.',
+        deliverable: 'Optional 1,500-word elective seminar paper',
+        resources: [
+          { id: 'p08-1', title: 'Philosophy Publics: Section 08 Electives', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Curated elective courses outside the core sequence' }
+        ]
+      },
+      {
+        id: '09',
+        title: 'Interdisciplinary Electives',
+        subtitle: 'Philosophy with History, Science, Religion & Art',
+        description: 'Philosophy in conversation with history, science, religion, and art—your direct bridge to Literature and Gnosticism.',
+        deliverable: '2,000-word interdisciplinary synthesis linking philosophy with Gnosticism or literary ethics',
+        resources: [
+          { id: 'p09-1', title: '21L.450: Literature and Ethical Values', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-450-literature-and-ethical-values-fall-2002/', note: 'History of ethical speculation in literature' },
+          { id: 'p09-2', title: 'ESOTERICA: Philosophical Foundations of Western Esotericism', creator: 'Dr. Justin Sledge (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=ULXb3h3nxnQ', note: 'Neoplatonism, Hermeticism, and philosophical mysticism' },
+          { id: 'p09-3', title: 'Philosophy Publics: Section 09 Interdisciplinary Electives', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official interdisciplinary elective list' }
+        ]
+      },
+      {
+        id: '10',
+        title: 'Capstone',
+        subtitle: '2 core resources · Write & Share a Philosophical Essay',
+        description: 'Write and share a rigorous philosophical essay synthesizing your reading across the curriculum.',
+        deliverable: '4,000–5,000 word Philosophical Essay (publishable or Zettelkasten-backed capstone)',
+        resources: [
+          { id: 'p10-1', title: 'Philosophy Publics: Section 10 Capstone', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '2 core capstone resources & essay guidelines' }
+        ]
+      }
+    ];
+
+    const SAMPLE_PATHS = [
+      {
+        id: 'full-ba',
+        name: 'Complete Philosophy Publics B.A.',
+        modules: ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10'],
+        badge: 'All 11 Modules',
+        summary: 'Work through the entire 11-section Philosophy Publics arc from Ancient Greece through Continental thought to the Capstone.'
+      },
+      {
+        id: 'lit-theory-bridge',
+        name: 'The Literature & Theory Bridge',
+        modules: ['00', '03', '04', '05', '07', '09'],
+        badge: '6 Modules · Pairs with Literature',
+        summary: 'Focuses on Modern Philosophy, Existentialism, French Theory (Baudrillard, Derrida, Foucault), and Feminist Philosophy.'
+      },
+      {
+        id: 'gnostic-metaphysics',
+        name: 'The Ancient & Esoteric Metaphysics Path',
+        modules: ['00', '01', '02', '04', '09'],
+        badge: '5 Modules · Pairs with Gnosticism',
+        summary: 'Connects Plato, Neoplatonism, Medieval negative theology, and Heidegger/Sledge directly to your Gnosticism & Heresiology track.'
+      }
+    ];
+
+    const STORAGE_KEY = 'open_philosophy_degree_v1';
+    let state = {
+      activeTab: 'curriculum',
+      filter: 'all',
+      mpFilter: 'remaining',
+      activePathId: null,
+      expanded: { '00': true, '01': true },
+      completed: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.completed && typeof parsed.completed === 'object') state.completed = parsed.completed;
+            if (parsed.expanded && typeof parsed.expanded === 'object') state.expanded = parsed.expanded;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completed: state.completed,
+          expanded: state.expanded
+        }));
+      } catch (e) {}
+    }
+
+    function getAllResources() {
+      const list = [];
+      MODULES.forEach(m => {
+        m.resources.forEach(r => {
+          list.push({ ...r, modId: m.id, modTitle: m.title });
+        });
+      });
+      return list;
+    }
+
+    function typeBadge(type) {
+      const map = {
+        mooc: { label: 'Open Course', cls: 'bg-[#1c2030] text-[#a3aed9] border-[#303752]' },
+        video: { label: 'Video / Lecture', cls: 'bg-[#262018] text-[#d1b892] border-[#453928]' },
+        podcast: { label: 'Podcast', cls: 'bg-[#241c29] text-[#b99ec9] border-[#3d2f47]' },
+        drive: { label: 'In Drive Library', cls: 'bg-[#1a2620] text-[#97bfa9] border-[#2f4539]' },
+        portal: { label: 'Official Portal', cls: 'bg-zinc-800/80 text-zinc-200 border-zinc-700' }
+      };
+      return map[type] || map.portal;
+    }
+
+    function updateProgressUI() {
+      const all = getAllResources();
+      const total = all.length;
+      const done = all.filter(r => state.completed[r.id]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('hero-progress-pct').textContent = `${pct}%`;
+      document.getElementById('hero-progress-bar').style.width = `${pct}%`;
+      document.getElementById('hero-completed-count').textContent = String(done);
+      document.getElementById('hero-total-count').textContent = String(total);
+
+      const driveAll = all.filter(r => r.type === 'drive');
+      const driveDone = driveAll.filter(r => state.completed[r.id]).length;
+      const startedMods = MODULES.filter(m => m.resources.some(r => state.completed[r.id])).length;
+
+      document.getElementById('mp-done').textContent = String(done);
+      document.getElementById('mp-total').textContent = String(total);
+      document.getElementById('mp-mods-started').textContent = String(startedMods);
+      document.getElementById('mp-drive-done').textContent = String(driveDone);
+      document.getElementById('mp-drive-total').textContent = String(driveAll.length);
+    }
+
+    function renderTabs() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+          isActive ? 'bg-[#5c4d38] text-zinc-100' : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800'
+        }`;
+      });
+      document.querySelectorAll('.tab-view').forEach(view => {
+        view.classList.toggle('hidden', view.id !== `view-${state.activeTab}`);
+      });
+    }
+
+    function renderFilters() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === state.filter;
+        btn.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          isActive ? 'bg-[#5c4d38] text-zinc-100' : 'bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700'
+        }`;
+      });
+      document.querySelectorAll('.mp-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.mpfilter === state.mpFilter;
+        btn.className = `mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          isActive ? 'bg-[#5c4d38] text-zinc-100' : 'bg-[#16181c] border border-zinc-800 text-zinc-300 hover:bg-zinc-800/60'
+        }`;
+      });
+    }
+
+    function renderCurriculum() {
+      const container = document.getElementById('modules-container');
+      const activePath = SAMPLE_PATHS.find(p => p.id === state.activePathId);
+      const banner = document.getElementById('active-path-banner');
+      if (activePath) {
+        banner.classList.remove('hidden');
+        document.getElementById('active-path-name').textContent = `${activePath.name} (${activePath.modules.join(' → ')})`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const visibleModules = MODULES.filter(m => !activePath || activePath.modules.includes(m.id));
+      container.innerHTML = visibleModules.map(mod => {
+        const filteredResources = mod.resources.filter(r => state.filter === 'all' || r.type === state.filter);
+        if (state.filter !== 'all' && filteredResources.length === 0) return '';
+        const modDone = mod.resources.filter(r => state.completed[r.id]).length;
+        const isOpen = !!state.expanded[mod.id];
+
+        return `
+          <article class="bg-[#16181c] border border-zinc-800 rounded-xl overflow-hidden shadow-sm">
+            <button type="button" data-toggle-mod="${mod.id}" class="w-full text-left px-5 py-4 flex items-start sm:items-center justify-between gap-4 hover:bg-[#1c1f24] transition-colors">
+              <div class="flex items-start gap-3.5">
+                <span class="font-mono-code text-xs font-semibold px-2.5 py-1 rounded bg-[#262018] text-[#d1b892] border border-[#453928] shrink-0 mt-0.5">${mod.id}</span>
+                <div>
+                  <h3 class="font-serif-display text-lg sm:text-xl font-semibold text-zinc-100 leading-snug">${mod.title}</h3>
+                  <p class="text-xs sm:text-sm text-zinc-500 mt-0.5">${mod.subtitle}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="font-mono-code text-xs text-zinc-400">${modDone}/${mod.resources.length}</span>
+                <span class="text-zinc-500 text-sm">${isOpen ? '−' : '+'}</span>
+              </div>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} border-t border-zinc-800/80 px-5 py-5 space-y-4">
+              <p class="text-sm text-zinc-400 leading-relaxed">${mod.description}</p>
+              <div class="bg-[#1c1f24] border border-zinc-800 rounded-lg px-4 py-3 text-xs sm:text-sm text-zinc-200">
+                <span class="font-semibold text-[#d1b892]">Deliverable Gate:</span> ${mod.deliverable}
+              </div>
+              <ul class="divide-y divide-zinc-800/70">
+                ${filteredResources.map(r => {
+                  const badge = typeBadge(r.type);
+                  const checked = !!state.completed[r.id];
+                  return `
+                    <li class="py-3 flex items-start justify-between gap-4">
+                      <label class="flex items-start gap-3 cursor-pointer flex-1">
+                        <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-700 text-amber-700 focus:ring-amber-600" />
+                        <div>
+                          <div class="flex flex-wrap items-center gap-2">
+                            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#d1b892]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
+                          </div>
+                          <p class="text-xs text-zinc-500 mt-0.5">${r.creator} · ${r.note}</p>
+                        </div>
+                      </label>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPaths() {
+      const container = document.getElementById('paths-container');
+      container.innerHTML = SAMPLE_PATHS.map(p => `
+        <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+          <div>
+            <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#262018] text-[#d1b892] border border-[#453928] mb-3">${p.badge}</span>
+            <h3 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">${p.name}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-3">${p.summary}</p>
+            <p class="font-mono-code text-xs text-zinc-500">Sequence: ${p.modules.join(' → ')}</p>
+          </div>
+          <button type="button" data-select-path="${p.id}" class="w-full py-2 px-4 rounded-lg bg-[#5c4d38] text-white text-sm font-medium hover:bg-[#6e5c44] transition-colors">
+            Load This Path in Curriculum
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderMyPath() {
+      const listEl = document.getElementById('mypath-list');
+      const all = getAllResources();
+      const filtered = all.filter(r => {
+        if (state.mpFilter === 'completed') return !!state.completed[r.id];
+        if (state.mpFilter === 'remaining') return !state.completed[r.id];
+        if (state.mpFilter === 'drive') return r.type === 'drive';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-sm text-zinc-500 text-center">No resources match this filter yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => {
+        const checked = !!state.completed[r.id];
+        const badge = typeBadge(r.type);
+        return `
+          <div class="px-4 py-3.5 flex items-start justify-between gap-4">
+            <label class="flex items-start gap-3 cursor-pointer flex-1">
+              <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-700 text-amber-700 focus:ring-amber-600" />
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono-code text-xs text-zinc-500">Mod ${r.modId}</span>
+                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-[#d1b892]'} underline decoration-zinc-600 underline-offset-2">${r.title}</a>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${badge.cls}">${badge.label}</span>
+                </div>
+                <p class="text-xs text-zinc-500 mt-0.5">${r.creator}</p>
+              </div>
+            </label>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderFilters();
+      renderCurriculum();
+      renderPaths();
+      renderMyPath();
+      updateProgressUI();
+    }
+
+    document.addEventListener('click', e => {
+      const tabBtn = e.target.closest('.nav-tab');
+      if (tabBtn) {
+        state.activeTab = tabBtn.dataset.tab;
+        renderTabs();
+        return;
+      }
+
+      if (e.target.closest('#brand-btn')) {
+        state.activeTab = 'curriculum';
+        renderTabs();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (e.target.closest('#jump-mypath-btn')) {
+        state.activeTab = 'mypath';
+        renderTabs();
+        return;
+      }
+
+      const filterBtn = e.target.closest('.filter-btn');
+      if (filterBtn) {
+        state.filter = filterBtn.dataset.filter;
+        renderFilters();
+        renderCurriculum();
+        return;
+      }
+
+      const mpFilterBtn = e.target.closest('.mp-filter-btn');
+      if (mpFilterBtn) {
+        state.mpFilter = mpFilterBtn.dataset.mpfilter;
+        renderFilters();
+        renderMyPath();
+        return;
+      }
+
+      const toggleMod = e.target.closest('[data-toggle-mod]');
+      if (toggleMod) {
+        const id = toggleMod.dataset.toggleMod;
+        state.expanded[id] = !state.expanded[id];
+        saveState();
+        renderCurriculum();
+        return;
+      }
+
+      if (e.target.closest('#expand-all-btn')) {
+        MODULES.forEach(m => { state.expanded[m.id] = true; });
+        saveState();
+        renderCurriculum();
+        return;
+      }
+
+      if (e.target.closest('#collapse-all-btn')) {
+        MODULES.forEach(m => { state.expanded[m.id] = false; });
+        saveState();
+        renderCurriculum();
+        return;
+      }
+
+      const pathBtn = e.target.closest('[data-select-path]');
+      if (pathBtn) {
+        state.activePathId = pathBtn.dataset.selectPath;
+        const p = SAMPLE_PATHS.find(x => x.id === state.activePathId);
+        if (p) p.modules.forEach(id => { state.expanded[id] = true; });
+        state.activeTab = 'curriculum';
+        saveState();
+        renderAll();
+        return;
+      }
+
+      if (e.target.closest('#clear-path-btn')) {
+        state.activePathId = null;
+        renderCurriculum();
+        return;
+      }
+
+      if (e.target.closest('#reset-trigger-btn')) {
+        document.getElementById('reset-confirm-box').classList.remove('hidden');
+        return;
+      }
+
+      if (e.target.closest('#reset-cancel-btn')) {
+        document.getElementById('reset-confirm-box').classList.add('hidden');
+        return;
+      }
+
+      if (e.target.closest('#reset-confirm-btn')) {
+        state.completed = {};
+        saveState();
+        document.getElementById('reset-confirm-box').classList.add('hidden');
+        renderAll();
+      }
+    });
+
+    document.addEventListener('change', e => {
+      if (e.target.matches('input[type="checkbox"][data-res-id]')) {
+        const id = e.target.dataset.resId;
+        if (e.target.checked) {
+          state.completed[id] = true;
+        } else {
+          delete state.completed[id];
+        }
+        saveState();
+        updateProgressUI();
+        renderCurriculum();
+        renderMyPath();
+      }
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
