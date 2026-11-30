@@ -36,6 +36,7 @@
         <button type="button" data-tab="paths" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">Sample Paths</button>
         <button type="button" data-tab="mypath" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">My Path</button>
         <button type="button" data-tab="about" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap">About</button>
+              <button type="button" id="sync-open-btn" class="px-2.5 py-1.5 rounded-md border border-zinc-700 bg-zinc-800/80 text-xs font-mono-code text-zinc-300 hover:bg-zinc-700 transition-colors whitespace-nowrap">Sync: Local</button>
       </nav>
     </div>
   </header>
@@ -730,5 +731,266 @@
     loadState();
     renderAll();
   </script>
+
+  <!-- Cloud Sync Modal -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#16181c] border border-zinc-800 rounded-xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="font-serif-display text-2xl font-semibold text-zinc-100">GitHub Cloud Sync</h2>
+          <p class="text-xs text-zinc-400 mt-1">Syncs <code>progress.json</code> in <code>tofu-gh/paideia</code> across all your devices.</p>
+        </div>
+        <button type="button" id="sync-close-btn" class="text-zinc-400 hover:text-zinc-100 text-lg leading-none px-1">×</button>
+      </div>
+
+      <div class="space-y-2">
+        <label for="sync-token-input" class="block text-xs font-mono-code text-zinc-400">FINE-GRAINED GITHUB TOKEN (SAVED ONLY IN THIS BROWSER)</label>
+        <input id="sync-token-input" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-lg bg-[#0e0f11] border border-zinc-700 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-zinc-400" />
+        <p id="sync-status-msg" class="text-xs text-zinc-400 min-h-[1rem]"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="sync-save-token-btn" class="px-3.5 py-2 rounded-lg bg-zinc-200 text-zinc-950 text-xs font-semibold hover:bg-white transition-colors">Save &amp; Sync Now</button>
+        <button type="button" id="sync-pull-btn" class="px-3 py-2 rounded-lg border border-zinc-700 text-xs font-medium text-zinc-300 hover:bg-zinc-800">Pull from GitHub</button>
+        <button type="button" id="sync-clear-token-btn" class="px-3 py-2 rounded-lg border border-[#4a2b30] text-xs font-medium text-[#d4969e] hover:bg-[#29181b]">Disconnect</button>
+      </div>
+
+      <div class="pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
+        <span class="text-xs text-zinc-500">Manual JSON backup:</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="sync-export-btn" class="px-2.5 py-1.5 rounded-md border border-zinc-700 text-xs text-zinc-300 hover:bg-zinc-800">Export</button>
+          <label class="px-2.5 py-1.5 rounded-md border border-zinc-700 text-xs text-zinc-300 hover:bg-zinc-800 cursor-pointer">
+            Import
+            <input id="sync-import-input" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const GH_OWNER = 'tofu-gh';
+      const GH_REPO = 'paideia';
+      const GH_PATH = 'progress.json';
+      const TOKEN_KEY = 'paideia_gh_token';
+      const SECTION = 'gnosticism';
+      const KEYS = {
+        literature: 'open_lit_degree_v1',
+        gnosticism: 'open_gnosticism_degree_v1',
+        philosophy: 'open_philosophy_degree_v1',
+        assignments: 'paideia_assignments_v1'
+      };
+
+      let syncTimer = null;
+
+      function getToken() {
+        try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+      }
+      function setToken(val) {
+        try {
+          if (val) localStorage.setItem(TOKEN_KEY, val.trim());
+          else localStorage.removeItem(TOKEN_KEY);
+        } catch (e) {}
+      }
+      function setStatus(pillText, detailText) {
+        const btn = document.getElementById('sync-open-btn');
+        const msg = document.getElementById('sync-status-msg');
+        if (btn && pillText) btn.textContent = pillText;
+        if (msg && detailText !== undefined) msg.textContent = detailText;
+      }
+
+      function readLocalAll() {
+        const out = { updatedAt: new Date().toISOString() };
+        ['literature', 'gnosticism', 'philosophy'].forEach(k => {
+          try {
+            const raw = localStorage.getItem(KEYS[k]);
+            out[k] = raw ? JSON.parse(raw) : { completed: {}, expanded: { '00': true, '01': true } };
+          } catch (e) {
+            out[k] = { completed: {}, expanded: { '00': true, '01': true } };
+          }
+        });
+        try {
+          const rawA = localStorage.getItem(KEYS.assignments);
+          out.assignments = { completed: rawA ? JSON.parse(rawA) : {} };
+        } catch (e) {
+          out.assignments = { completed: {} };
+        }
+        return out;
+      }
+
+      function applyRemoteAll(data) {
+        if (!data || typeof data !== 'object') return;
+        ['literature', 'gnosticism', 'philosophy'].forEach(k => {
+          if (data[k] && typeof data[k] === 'object') {
+            try { localStorage.setItem(KEYS[k], JSON.stringify(data[k])); } catch (e) {}
+          }
+        });
+        if (data.assignments && data.assignments.completed && typeof data.assignments.completed === 'object') {
+          try { localStorage.setItem(KEYS.assignments, JSON.stringify(data.assignments.completed)); } catch (e) {}
+        }
+        // Refresh in-page state cleanly
+        if (SECTION === 'hub') {
+          if (typeof loadAssignments === 'function') loadAssignments();
+          if (typeof syncHubProgress === 'function') syncHubProgress();
+          if (typeof updateAssignmentStats === 'function') updateAssignmentStats();
+          if (typeof renderAssignments === 'function') renderAssignments();
+        } else {
+          if (typeof loadState === 'function') loadState();
+          if (typeof renderAll === 'function') renderAll();
+        }
+      }
+
+      function b64EncodeUnicode(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+      function b64DecodeUnicode(b64) {
+        return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+      }
+
+      async function fetchRemoteFile() {
+        const token = getToken();
+        const headers = { 'Accept': 'application/vnd.github+json' };
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+        const url = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH + '?t=' + Date.now();
+        const res = await fetch(url, { headers, cache: 'no-store' });
+        if (res.status === 404) return { sha: null, data: null };
+        if (!res.ok) throw new Error('GitHub HTTP ' + res.status);
+        const json = await res.json();
+        const decoded = JSON.parse(b64DecodeUnicode(json.content || ''));
+        return { sha: json.sha, data: decoded };
+      }
+
+      async function pullProgress(silent) {
+        if (!silent) setStatus('Syncing…', 'Pulling progress.json from GitHub…');
+        try {
+          const { data } = await fetchRemoteFile();
+          if (data) {
+            applyRemoteAll(data);
+            const hasTok = !!getToken();
+            setStatus(hasTok ? 'Synced ✓' : 'Read-Only', hasTok ? 'Synced from GitHub (' + (data.updatedAt || 'now').slice(0, 16).replace('T', ' ') + ' UTC).' : 'Loaded from GitHub. Add your token to save changes back.');
+          } else {
+            setStatus(getToken() ? 'Sync Ready' : 'Sync: Local', 'No remote progress.json found yet.');
+          }
+        } catch (e) {
+          setStatus(getToken() ? 'Sync Offline' : 'Sync: Local', 'Could not reach GitHub API (' + e.message + '). Using local browser data.');
+        }
+      }
+
+      async function pushProgress() {
+        const token = getToken();
+        if (!token) {
+          setStatus('Sync: Local', 'Saved locally. Open Sync to add your GitHub token for multi-device sync.');
+          return;
+        }
+        setStatus('Syncing…', 'Saving progress.json to GitHub…');
+        try {
+          const { sha, data: remoteData } = await fetchRemoteFile();
+          const localAll = readLocalAll();
+          const merged = (remoteData && typeof remoteData === 'object') ? Object.assign({}, remoteData) : localAll;
+          merged.updatedAt = new Date().toISOString();
+          if (SECTION === 'hub') {
+            merged.assignments = localAll.assignments;
+          } else {
+            merged[SECTION] = localAll[SECTION];
+          }
+          const body = {
+            message: 'Sync Paideia progress (' + SECTION + ')',
+            content: b64EncodeUnicode(JSON.stringify(merged, null, 2))
+          };
+          if (sha) body.sha = sha;
+          const res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH, {
+            method: 'PUT',
+            headers: {
+              'Authorization': 'Bearer ' + token,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) throw new Error('GitHub HTTP ' + res.status);
+          setStatus('Synced ✓', 'Saved to tofu-gh/paideia/progress.json.');
+        } catch (e) {
+          setStatus('Sync Error', 'Save failed (' + e.message + '). Check token permissions.');
+        }
+      }
+
+      function schedulePush() {
+        if (!getToken()) return;
+        setStatus('Syncing…');
+        if (syncTimer) clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => { pushProgress(); }, 700);
+      }
+
+      // Wire modal controls
+      document.addEventListener('click', e => {
+        if (e.target.closest('#sync-open-btn')) {
+          const inp = document.getElementById('sync-token-input');
+          if (inp) inp.value = getToken();
+          document.getElementById('sync-modal').classList.remove('hidden');
+          return;
+        }
+        if (e.target.closest('#sync-close-btn') || e.target.id === 'sync-modal') {
+          document.getElementById('sync-modal').classList.add('hidden');
+          return;
+        }
+        if (e.target.closest('#sync-save-token-btn')) {
+          const val = (document.getElementById('sync-token-input').value || '').trim();
+          setToken(val);
+          if (val) pushProgress();
+          else setStatus('Sync: Local', 'Token cleared.');
+          return;
+        }
+        if (e.target.closest('#sync-pull-btn')) {
+          pullProgress(false);
+          return;
+        }
+        if (e.target.closest('#sync-clear-token-btn')) {
+          setToken('');
+          document.getElementById('sync-token-input').value = '';
+          setStatus('Sync: Local', 'Disconnected from GitHub. Progress remains saved locally.');
+          return;
+        }
+        if (e.target.closest('#sync-export-btn')) {
+          const blob = new Blob([JSON.stringify(readLocalAll(), null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'paideia-progress.json';
+          a.click();
+          URL.revokeObjectURL(a.href);
+          setStatus(null, 'Exported paideia-progress.json.');
+          return;
+        }
+        if (e.target.closest('#reset-confirm-btn') || e.target.closest('#assign-reset-confirm')) {
+          schedulePush();
+        }
+      });
+
+      document.addEventListener('change', e => {
+        if (e.target.matches('input[type="checkbox"][data-res-id], input[type="checkbox"][data-assign-id]')) {
+          schedulePush();
+          return;
+        }
+        if (e.target.id === 'sync-import-input' && e.target.files && e.target.files[0]) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              applyRemoteAll(parsed);
+              setStatus(null, 'Imported progress successfully.');
+              schedulePush();
+            } catch (err) {
+              setStatus(null, 'Invalid JSON file.');
+            }
+          };
+          reader.readAsText(e.target.files[0]);
+        }
+      });
+
+      // Initial pull on load
+      pullProgress(true);
+    })();
+  </script>
+
 </body>
 </html>
