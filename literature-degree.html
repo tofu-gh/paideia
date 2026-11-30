@@ -130,9 +130,11 @@
         <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
         <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
         <button type="button" data-mpfilter="books" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Books</button>
+        <button type="button" data-mpfilter="electives" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Electives</button>
         <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
       </div>
 
+      <p id="required-path-progress" class="text-sm text-zinc-400 mb-3"></p>
       <div id="mypath-list" class="bg-[#16181c] border border-zinc-800 rounded-xl divide-y divide-zinc-800/70"></div>
     </section>
 
@@ -161,198 +163,12 @@
   </footer>
 
   <script src="./literature-courses.js"></script>
+  <script src="./creative-writing.js"></script>
+  <script src="./track-catalog.js"></script>
+  <script src="./curriculum-path.js"></script>
   <script src="./reading-plan.js"></script>
   <script>
-    const MODULES = [
-      {
-        id: 'I',
-        title: 'Start Here: Reading, Research & Literary Craft',
-        subtitle: 'University Equivalent: Foundations: Writing & Critical Reading',
-        description: 'Build the reading, smart-note, and academic-argumentation habits required for upper-division literary analysis and peer-reviewed writing.',
-        deliverable: '10 standalone Zettels + 600-word critical précis + 1,200-word research essay + 1,500-word comparative practice essay',
-        resources: [
-          { id: 'r00-1', title: '21L.000J: Writing About Literature', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/', note: 'Text-only syllabus, readings & written assignments (no video lectures)' },
-          { id: 'r00-7', title: 'ENGL 300 Lecture 1: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300/lecture-1', note: 'Filmed Yale lecture on what literature is and how to read critically' },
-          { id: 'r00-8', title: 'Crash Course Literature (45 videos)', creator: 'CrashCourse (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=MSYw502dJNY&list=PL8dPuuaLjXtOeEc9ME62zTfqc0h6Pe8vb', note: 'Four seasons, starting with How and Why We Read' },
-          { id: 'r00-2', title: 'Free Online English Literature & Creative Writing Courses', creator: 'The Open University (OpenLearn)', type: 'mooc', url: 'https://www.open.edu/openlearn/education-development/university-ready/free-online-english-literature-creative-writing-courses', note: 'Critical reading & creative writing refresher modules' },
-          { id: 'r00-3', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Read%20a%20Book', note: 'Public catalog search' },
-          { id: 'r00-4', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Take%20Smart%20Notes', note: 'Public catalog search' },
-          { id: 'r00-5', title: '"They Say / I Say": The Moves That Matter in Academic Writing', creator: 'Gerald Graff & Cathy Birkenstein', type: 'book', url: 'https://search.worldcat.org/search?q=%22They%20Say%20/%20I%20Say%22%3A%20The%20Moves%20That%20Matter%20in%20Academic%20Writing', note: 'Public catalog search' },
-          { id: 'r00-6', title: 'The Craft of Research (5th ed.)', creator: 'Wayne C. Booth et al.', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Craft%20of%20Research%20%285th%20ed.%29', note: 'Public catalog search' }
-        ]
-      },
-      {
-        id: 'II',
-        title: 'Narrative Craft, Fiction & Formalism',
-        subtitle: 'University Equivalent: Introduction to Fiction & Narratology',
-        description: 'Master point of view, free indirect discourse, pacing, character construction, and structural realism from the perspective of both critic and novelist.',
-        deliverable: '3,000-word Narratology & Craft Portfolio (2,000w formalist essay + 1,000w original prose scene)',
-        resources: [
-          { id: 'r01-1', title: '21L.003: Introduction to Fiction', creator: 'MIT OpenCourseWare (Dr. Wyn Kelley)', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/', note: 'Undergraduate seminar syllabus on narrative structure and comparative fiction' },
-          { id: 'r01-2', title: 'The Art of Fiction', creator: 'David Lodge', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Art%20of%20Fiction', note: 'Public catalog search' },
-          { id: 'r01-3', title: 'Aspects of the Novel', creator: 'E.M. Forster', type: 'book', url: 'https://search.worldcat.org/search?q=Aspects%20of%20the%20Novel', note: 'Public catalog search' },
-          { id: 'r01-4', title: 'Steering the Craft', creator: 'Ursula K. Le Guin', type: 'book', url: 'https://search.worldcat.org/search?q=Steering%20the%20Craft', note: 'Public catalog search' },
-          { id: 'r01-5', title: 'How to Read Literature Like a Professor', creator: 'Thomas C. Foster', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Read%20Literature%20Like%20a%20Professor', note: 'Public catalog search' },
-          { id: 'r01-6', title: 'How Fiction Works', creator: 'James Wood', type: 'book', url: 'https://search.worldcat.org/search?q=How%20Fiction%20Works', note: 'Public catalog search' },
-          { id: 'r01-7', title: 'Mimesis: The Representation of Reality in Western Literature', creator: 'Erich Auerbach', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Princeton 50th anniversary ed.)' }
-        ]
-      },
-      {
-        id: 'III',
-        title: 'Ancient Epic & Greek Tragedy',
-        subtitle: 'University Equivalent: Classical Antiquity, Homer & Tragedy',
-        description: 'Trace foundational epic poetry and Attic tragedy—from Gilgamesh and Homer to Sophocles, Euripides, and Northrop Frye\'s myth criticism.',
-        deliverable: '3,000-word Typological & Tragic Structure Study',
-        resources: [
-          { id: 'r02-1', title: 'Ancient Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/ancient-masterpieces-world-literature', note: 'Free audit: Gilgamesh, Homer, and world epics' },
-          { id: 'r02-7', title: '21L.422: Tragedy (Sophocles, Euripides, Nietzsche, Ibsen)', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-422-tragedy-fall-2002/pages/readings/', note: 'Full reading sequence: Antigone, Oedipus Rex, Hippolytus, Birth of Tragedy' },
-          { id: 'r02-2', title: 'Literature and History Podcast (Ancient Sequence)', creator: 'Doug Metzger', type: 'podcast', url: 'https://literatureandhistory.com/', note: 'Chronological scholarly audio history with full transcripts' },
-          { id: 'r02-4', title: 'The Iliad (trans. Richmond Lattimore)', creator: 'Homer', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Iliad%20%28trans.%20Richmond%20Lattimore%29', note: 'Public catalog search' },
-          { id: 'r02-5', title: 'A Companion to the Iliad', creator: 'Malcolm M. Willcock', type: 'book', url: 'https://search.worldcat.org/search?q=A%20Companion%20to%20the%20Iliad', note: 'Public catalog search' },
-          { id: 'r02-6', title: 'Anatomy of Criticism & The Great Code', creator: 'Northrop Frye', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Princeton / Harcourt)' }
-        ]
-      },
-      {
-        id: 'IV',
-        title: 'Medieval Romance & Dante',
-        subtitle: 'University Equivalent: Medieval Literature & The Divine Comedy',
-        description: 'Explore Arthurian Grail romances and Dante\'s theological-poetic synthesis of medieval ethics, exile, and visionary cosmos.',
-        deliverable: '2,500-word Allegory & Grail Typology Essay',
-        resources: [
-          { id: 'r03-1', title: 'ITAL 310: Dante in Translation', creator: 'Open Yale Courses (Prof. Giuseppe Mazzotta)', type: 'video', url: 'https://oyc.yale.edu/italian-language-and-literature/ital-310', note: 'Full 24-lecture Yale course on the Divine Comedy & Vita Nuova' },
-          { id: 'r03-5', title: 'Perceval, the Story of the Grail', creator: 'Chrétien de Troyes', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (trans. Burton Raffel or William W. Kibler)' },
-          { id: 'r03-6', title: 'Parzival', creator: 'Wolfram von Eschenbach', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (trans. Cyril Edwards, Oxford World\'s Classics)' },
-          { id: 'r03-7', title: 'Paradiso (The Divine Comedy)', creator: 'Dante Alighieri', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (trans. Robert & Jean Hollander or Allen Mandelbaum)' }
-        ]
-      },
-      {
-        id: 'V',
-        title: 'Shakespeare & Early Modern Drama',
-        subtitle: 'University Equivalent: Shakespeare & English Renaissance Theatre',
-        description: 'Study Shakespearean dramaturgy, metatheatricality, historical contexts of the afterlife, and performance across tragedy, comedy, and romance.',
-        deliverable: '2,500-word Dramaturgical & Close-Reading Essay on 2–3 Plays',
-        resources: [
-          { id: 'r04s-1', title: 'Approaching Shakespeare (32 Lectures)', creator: 'University of Oxford (Prof. Emma Smith)', type: 'podcast', url: 'https://podcasts.ox.ac.uk/series/approaching-shakespeare', note: 'Free Oxford audio lecture series covering 32 plays' },
-          { id: 'r04s-6', title: 'Shakespeare?s Life and Work', creator: 'HarvardX', type: 'mooc', url: 'https://www.edx.org/learn/shakespeare/harvard-university-shakespeare-s-life-and-work', note: 'HarvardX Shakespeare XSeries' },
-          { id: 'r04s-7', title: 'Shakespeare?s The Merchant of Venice: Shylock', creator: 'HarvardX', type: 'mooc', url: 'https://www.edx.org/learn/shakespeare/harvard-university-shakespeare-s-the-merchant-of-venice-shylock', note: 'HarvardX Shakespeare XSeries' },
-          { id: 'r04s-2', title: "Shakespeare's Hamlet: The Ghost", creator: 'HarvardX (Prof. Stephen Greenblatt)', type: 'mooc', url: 'https://pll.harvard.edu/course/shakespeares-hamlet-ghost', note: 'Free audit: Renaissance conceptions of the afterlife, mourning, and theatre' },
-          { id: 'r04s-3', title: "Shakespeare's Othello: The Moor", creator: 'HarvardX (Prof. Stephen Greenblatt)', type: 'mooc', url: 'https://pll.harvard.edu/course/shakespeares-othello-moor', note: 'Free audit: storytelling, power, and performance in Venice & London' },
-          { id: 'r04s-5', title: '21L.703: English Renaissance Drama', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/', note: 'Seminar calendar and readings' },
-          { id: 'r04s-4', title: '21L.009: Shakespeare', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-009-shakespeare-spring-2004/', note: 'Essay prompts, exam questions, and Renaissance theater context' }
-        ]
-      },
-      {
-        id: 'VI',
-        title: 'Early Modern Epic & the Birth of the Novel',
-        subtitle: 'University Equivalent: Cervantes & John Milton',
-        description: 'Examine the twin pillars of seventeenth-century literature: Cervantes\'s meta-fictional invention of the modern novel and Milton\'s revolutionary theological epic.',
-        deliverable: '3,000-word Essay on Narrative Self-Invention or Miltonic Poetics',
-        resources: [
-          { id: 'r05e-1', title: 'SPAN 300: Cervantes’ Don Quixote', creator: 'Open Yale Courses (Prof. Roberto González Echevarría)', type: 'video', url: 'https://oyc.yale.edu/spanish-and-portuguese/span-300', note: 'Full Yale video/transcript course on realism, irony, and the first modern novel' },
-          { id: 'r05e-2', title: 'ENGL 220: Milton', creator: 'Open Yale Courses (Prof. John Rogers)', type: 'video', url: 'https://oyc.yale.edu/english/engl-220', note: 'Full Yale video course on Paradise Lost, Samson Agonistes, and early poems' },
-          { id: 'r05e-3', title: 'Paradise Lost', creator: 'John Milton', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (ed. Barbara K. Lewalski or Alastair Fowler)' }
-        ]
-      },
-      {
-        id: 'VII',
-        title: 'Romanticism, Gothic & the 19th-Century Novel',
-        subtitle: 'University Equivalent: 19th-Century British & Continental Fiction',
-        description: 'Analyze social realism, Gothic monstrosity, free indirect style, and Romantic prophecy from Austen, Shelley, and Brontë to Flaubert and William Blake.',
-        deliverable: '3,500-word Romantic Monstrosity & Realist Voice Essay',
-        resources: [
-          { id: 'r04-1', title: '21L.471: Major English Novels', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-471-major-english-novels-spring-2009/', note: 'Syllabus & readings on the arc of the English novel' },
-          { id: 'r04-3', title: 'Pride and Prejudice', creator: 'Jane Austen', type: 'book', url: 'https://search.worldcat.org/search?q=Pride%20and%20Prejudice', note: 'Public catalog search' },
-          { id: 'r04-4', title: 'Madame Bovary (trans. Lydia Davis)', creator: 'Gustave Flaubert', type: 'book', url: 'https://search.worldcat.org/search?q=Madame%20Bovary%20%28trans.%20Lydia%20Davis%29', note: 'Public catalog search' },
-          { id: 'r04-5', title: 'Jane Eyre', creator: 'Charlotte Brontë', type: 'book', url: 'https://search.worldcat.org/search?q=Jane%20Eyre', note: 'Public catalog search' },
-          { id: 'r04-6', title: 'Frankenstein (1831 Delphi Classics)', creator: 'Mary Shelley', type: 'book', url: 'https://search.worldcat.org/search?q=Frankenstein%20%281831%20Delphi%20Classics%29', note: 'Public catalog search' },
-          { id: 'r04-7', title: 'The Complete Poetry and Prose of William Blake', creator: 'David V. Erdman (ed.)', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (University of California Press rev. ed.)' }
-        ]
-      },
-      {
-        id: 'VIII',
-        title: 'Literary Theory & Cultural Criticism',
-        subtitle: 'University Equivalent: 20th-Century Literary Theory & Hermeneutics',
-        description: 'Survey formalism, structuralism, deconstruction, feminist criticism, and postmodern hyperreality—connecting directly to Philosophy Publics.',
-        deliverable: '3,500-word Theoretical Monograph Essay',
-        resources: [
-          { id: 'r05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: '26 full Yale lectures: New Criticism, Semiotics, Deconstruction, Feminism' },
-          { id: 'r05-2', title: '21L.451: Introduction to Literary Theory', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-451-introduction-to-literary-theory-fall-2014/', note: 'MIT undergraduate theory syllabus & readings' },
-          { id: 'r05-3', title: 'Beginning Theory', creator: 'Peter Barry', type: 'book', url: 'https://search.worldcat.org/search?q=Beginning%20Theory', note: 'Public catalog search' },
-          { id: 'r05-4', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'book', url: 'https://search.worldcat.org/search?q=A%20Room%20of%20One%27s%20Own', note: 'Public catalog search' },
-          { id: 'r05-5', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'book', url: 'https://search.worldcat.org/search?q=Simulacra%20and%20Simulation', note: 'Public catalog search' },
-          { id: 'r05-6', title: 'The Madwoman in the Attic', creator: 'Sandra M. Gilbert & Susan Gubar', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Yale University Press, 2nd ed.)' }
-        ]
-      },
-      {
-        id: 'IX',
-        title: 'Modernism, Polyphony & Empire',
-        subtitle: 'University Equivalent: Comparative Modernist Fiction & Postcolonial Studies',
-        description: 'Analyze stream of consciousness, polyphonic dialogue, alienation, and anti-colonial counter-narratives across Russian, European, American, and African novels.',
-        deliverable: '4,500-word Comparative Modernist Poetics Paper',
-        resources: [
-          { id: 'r06-1', title: 'AMST 246: Hemingway, Fitzgerald, Faulkner', creator: 'Open Yale Courses (Prof. Wai Chee Dimock)', type: 'video', url: 'https://oyc.yale.edu/american-studies/amst-246', note: 'Includes full Yale lectures on Faulkner and The Sound and the Fury' },
-          { id: 'r06-2', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Modernism, Flaubert, Baudelaire, Nietzsche, and cultural crisis' },
-          { id: 'r06-10', title: 'The Modern and the Postmodern (Part 2)', creator: 'Wesleyan University', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-2', note: 'Continuation of Part 1' },
-          { id: 'r06-3', title: 'Crime and Punishment', creator: 'Fyodor Dostoevsky', type: 'book', url: 'https://search.worldcat.org/search?q=Crime%20and%20Punishment', note: 'Public catalog search' },
-          { id: 'r06-4', title: 'Heart of Darkness', creator: 'Joseph Conrad', type: 'book', url: 'https://search.worldcat.org/search?q=Heart%20of%20Darkness', note: 'Public catalog search' },
-          { id: 'r06-5', title: 'Things Fall Apart', creator: 'Chinua Achebe', type: 'book', url: 'https://search.worldcat.org/search?q=Things%20Fall%20Apart', note: 'Public catalog search' },
-          { id: 'r06-6', title: 'The Metamorphosis', creator: 'Franz Kafka', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Metamorphosis', note: 'Public catalog search' },
-          { id: 'r06-7', title: 'Mrs. Dalloway', creator: 'Virginia Woolf', type: 'book', url: 'https://search.worldcat.org/search?q=Mrs.%20Dalloway', note: 'Public catalog search' },
-          { id: 'r06-8', title: 'The Sound and the Fury', creator: 'William Faulkner', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Sound%20and%20the%20Fury', note: 'Public catalog search' },
-          { id: 'r06-9', title: "Problems of Dostoevsky's Poetics & Culture and Imperialism", creator: 'Mikhail Bakhtin & Edward Said', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
-        ]
-      },
-      {
-        id: 'X',
-        title: 'Modern & Contemporary Poetry',
-        subtitle: 'University Equivalent: 20th-Century Poetics & Close Reading',
-        description: 'Develop ear and scansion through Yeats, Eliot, Pound, Stevens, Bishop, Heaney, Walcott, and contemporary experimental poetics.',
-        deliverable: '2,000-word Poetic Scansion & Prosody Close-Reading Portfolio',
-        resources: [
-          { id: 'r07-1', title: 'ENGL 310: Modern Poetry', creator: 'Open Yale Courses (Prof. Langdon Hammer)', type: 'video', url: 'https://oyc.yale.edu/english/engl-310', note: 'Full Yale lecture series on Yeats, Eliot, Frost, Stevens, Moore, Bishop' },
-          { id: 'r07-2', title: 'Modern & Contemporary American Poetry ("ModPo")', creator: 'Coursera / UPenn (Prof. Al Filreis)', type: 'mooc', url: 'https://www.coursera.org/learn/modpo', note: '100% free interactive close-reading course on modernist & postmodern poetry' },
-          { id: 'r07-3', title: '21L.315: Prizewinners (Heaney & Walcott)', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-315-prizewinners-spring-2007/pages/syllabus/', note: 'Seamus Heaney (Beowulf) & Derek Walcott (Omeros)' }
-        ]
-      },
-      {
-        id: 'XI',
-        title: 'Post-1945, Latin American Boom & Speculative Fiction',
-        subtitle: 'University Equivalent: Postwar American, Latin American & Speculative Novels',
-        description: 'Explore archival fiction, Borgesian labyrinths, magical realism, post-1945 American fiction, and Philip K. Dick\'s Gnostic science fiction.',
-        deliverable: '3,500-word Epistemological & Intertextual Essay',
-        resources: [
-          { id: 'r08-1', title: 'Modern Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/modern-masterpieces-world-literature', note: 'Free audit: Enlightenment to global contemporary literature' },
-          { id: 'r08-2', title: 'ENGL 291: The American Novel Since 1945', creator: 'Open Yale Courses (Prof. Amy Hungerford)', type: 'video', url: 'https://oyc.yale.edu/english/engl-291', note: '26 full Yale lectures on O\'Connor, Nabokov, Pynchon, Morrison, McCarthy' },
-          { id: 'r08-3', title: 'One Hundred Years of Solitude', creator: 'Gabriel García Márquez', type: 'book', url: 'https://search.worldcat.org/search?q=One%20Hundred%20Years%20of%20Solitude', note: 'Public catalog search' },
-          { id: 'r08-4', title: 'Ficciones', creator: 'Jorge Luis Borges', type: 'book', url: 'https://search.worldcat.org/search?q=Ficciones', note: 'Public catalog search' },
-          { id: 'r08-5', title: 'VALIS', creator: 'Philip K. Dick', type: 'book', url: 'https://search.worldcat.org/search?q=VALIS', note: 'Public catalog search' },
-          { id: 'r08-7', title: 'The Divine Invasion', creator: 'Philip K. Dick', type: 'book', url: 'https://www.loa.org/books/305-valis-amp-later-novels/', note: 'VALIS trilogy, book 2' },
-          { id: 'r08-8', title: 'The Transmigration of Timothy Archer', creator: 'Philip K. Dick', type: 'book', url: 'https://www.loa.org/books/305-valis-amp-later-novels/', note: 'VALIS trilogy, book 3' },
-          { id: 'r08-6', title: 'Myth and Archive, Borges and the Kabbalah & High Weirdness', creator: 'Echevarría, Alazraki & Erik Davis', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
-        ]
-      },
-      {
-        id: 'XII',
-        title: 'Electives: World Canon, Ethics & Creative Studio',
-        subtitle: 'University Equivalent: Comparative Electives & Fiction Workshop',
-        description: 'Broaden your global range with Harvard\'s full World Literature survey, ethical criticism, and applied fiction drafting in NEO.',
-        deliverable: 'Iterative original fiction chapters tested against Lodge, Le Guin, and Wood',
-        resources: [
-          { id: 'r09-1', title: 'Masterpieces of World Literature (Full Course)', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/masterpieces-of-world-literature', note: 'Gilgamesh, Odyssey, 1001 Nights, Candide, Pamuk' },
-          { id: 'r09-2', title: '21L.450: Literature and Ethical Values', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-450-literature-and-ethical-values-fall-2002/', note: 'Ethics and narrative judgment across periods' }
-        ]
-      },
-      {
-        id: 'XIII',
-        title: 'Senior Capstone: Comparative Humanities Manuscript',
-        subtitle: 'University Equivalent: Senior Honors Thesis / Journal Submission',
-        description: 'Synthesize primary literary texts, critical theory, and visionary/Gnostic motifs into a publishable academic manuscript.',
-        deliverable: '5,000-word Peer-Review-Ready Comparative Humanities Manuscript (35+ scholarly citations)',
-        resources: [
-          { id: 'r10-1', title: 'Fearful Symmetry, The Holy Grail & The Alternative Trinity', creator: 'Northrop Frye, Richard Barber & A.D. Nuttall', type: 'book', url: 'https://www.nypl.org/', note: 'Capstone secondary apparatus for Blake, Grail, and Milton' }
-        ]
-      }
-    ];
+    const MODULES = TRACK_CATALOG.find(track => track.key === 'literature').modules;
 
     const STORAGE_KEY = 'open_lit_degree_v1';
     let state = {
@@ -515,11 +331,17 @@
 
     function renderMyPath() {
       const listEl = document.getElementById('mypath-list');
+      const required = PaideiaReading.studyTopics(MODULES).flatMap(group => group.items);
+      document.getElementById('required-path-progress').textContent =
+        required.filter(item => PaideiaReading.isDone(state.completed, item.id)).length +
+        ' of ' + required.length + ' required steps complete';
       const current = PaideiaReading.currentTopic(MODULES, state.completed);
       const currentIds = new Set(current?.items.map(item => item.id));
-      const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
+      const all = PaideiaReading.studyTopics(MODULES, true).flatMap(group =>
         group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
+        if (state.mpFilter === 'electives') return !!r.group.elective;
+        if (r.group.elective && state.mpFilter === 'remaining') return false;
         if (state.mpFilter === 'books') return r.type === 'book';
         if (state.mpFilter === 'completed') return PaideiaReading.isDone(state.completed, r.id);
         if (state.mpFilter === 'remaining') return !PaideiaReading.isDone(state.completed, r.id);
@@ -536,10 +358,10 @@
         const checked = PaideiaReading.isDone(state.completed, r.id);
         const badge = r.type === "exercise" ? { label: "Practice", cls: "bg-zinc-800 text-zinc-300" } : typeBadge(r.type);
         return `
-          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}</h3>` : ''}
+          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}${r.group.elective ? " (elective)" : ""}</h3>` : ''}
           <div class="px-4 py-3.5 flex items-start justify-between gap-4">
             <label class="flex items-start gap-3 cursor-pointer flex-1">
-              <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600" />
+              <input type="checkbox" data-res-id="${r.id}" ${r.id.startsWith("assessment:") && !checked && !currentIds.has(r.id) ? "disabled" : ""} ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600" />
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   ${currentIds.has(r.id) ? '<span class="text-xs font-medium text-zinc-200">Current topic</span>' : ''}

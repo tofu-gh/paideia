@@ -116,9 +116,11 @@
         <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
         <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
         <button type="button" data-mpfilter="books" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Books</button>
+        <button type="button" data-mpfilter="electives" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Electives</button>
         <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
       </div>
 
+      <p id="required-path-progress" class="text-sm text-zinc-400 mb-3"></p>
       <div id="mypath-list" class="bg-[#16181c] border border-zinc-800 rounded-xl divide-y divide-zinc-800/70"></div>
     </section>
 
@@ -174,80 +176,12 @@
   </div>
 
   <script src="./track-courses.js"></script>
+  <script src="./creative-writing.js"></script>
+  <script src="./track-catalog.js"></script>
+  <script src="./curriculum-path.js"></script>
   <script src="./reading-plan.js"></script>
   <script>
-    const MODULES = [
-      {
-        id: 'I',
-        title: 'Foundations (A1)',
-        subtitle: 'Core Pronunciation, Vocabulary & First-Semester Grammar',
-        description: 'Build core French syntax, high-frequency vocabulary, and listening comprehension from scratch.',
-        deliverable: 'Complete core A1 grammar chapters and establish daily Lingvist vocabulary drills',
-        resources: [
-          { id: 'f01-1', title: 'Lingvist French', creator: 'Lingvist', type: 'mooc', url: 'https://lingvist.com/course/learn-french-online/', note: 'Daily spaced-repetition vocabulary drills' },
-          { id: 'f01-2', title: 'Français interactif (Open University Course)', creator: 'University of Texas at Austin (COERLL)', type: 'mooc', url: 'https://www.laits.utexas.edu/fi/', note: '320 videos, phonetics audio, and free downloadable PDF textbook' },
-          { id: 'f01-3', title: "Tex's French Grammar", creator: 'University of Texas at Austin', type: 'mooc', url: 'https://www.laits.utexas.edu/tex/', note: 'Comprehensive free grammar reference with self-correcting exercises' },
-          { id: 'f01-4', title: 'TV5MONDE Apprendre — Niveau A1 Débutant', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/a1-debutant', note: 'Free interactive video listening exercises' }
-        ]
-      },
-      {
-        id: 'II',
-        title: 'Elementary Consolidation (A2)',
-        subtitle: 'Past Tenses, Pronouns & Structured Grammar',
-        description: 'Consolidate passé composé, imparfait, object pronouns, and everyday reading fluency.',
-        deliverable: 'Complete A1/A2 grammar workbook exercises and 5 short French-to-English summaries',
-        resources: [
-          { id: 'f02-1', title: 'TV5MONDE Apprendre — Niveau A2 Élémentaire', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/a2-elementaire', note: 'Free interactive A2 video & comprehension drills' },
-          { id: 'f02-2', title: 'Practice Makes Perfect: Complete French All-in-One (3rd ed.)', creator: 'Annie Heminway', type: 'book', url: 'https://www.vitalsource.com/products/practice-makes-perfect-complete-french-annie-heminway-v9781260121049', note: 'Choose 1 structured grammar workbook' },
-          { id: 'f02-3', title: 'Grammaire progressive du français — Niveau débutant (A1) / intermédiaire (A2/B1)', creator: 'Maïa Grégoire (CLE International)', type: 'book', url: 'https://www.cle-international.com/grammaire-progressive-du-francais-niveau-debutant-a1-livre-audio-telechargeable-appli-web-9782090398502', note: 'Alternative structured French grammar series + Corrigés' }
-        ]
-      },
-      {
-        id: 'III',
-        title: 'Academic Reading Bridge (B1)',
-        subtitle: 'Programmed Reading for Humanities Scholarship',
-        description: 'Transition from conversational French to decoding complex academic prose, literary tenses (passé simple), and scholarly syntax.',
-        deliverable: 'Complete French for Reading and translate 2 short humanities excerpts without machine translation',
-        resources: [
-          { id: 'f03-1', title: 'French for Reading', creator: 'Karl C. Sandberg & Eddison C. Tatham', type: 'book', url: 'https://www.biblio.com/9780133316032', note: 'Gold-standard programmed textbook for graduate reading exams' },
-          { id: 'f03-2', title: 'TV5MONDE Apprendre — Niveau B1 Intermédiaire', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/b1-intermediaire', note: 'Free B1 news, history, and culture comprehension exercises' }
-        ]
-      },
-      {
-        id: 'IV',
-        title: 'Francophone Academic Journals (B2)',
-        subtitle: 'Independent Reading of Peer-Reviewed Scholarship',
-        description: 'Read and critique peer-reviewed French religious studies, literary criticism, and philosophy articles directly in French.',
-        deliverable: '2,400-word Francophone Journal Précis Dossier (3 × 800w critiques without machine translation)',
-        resources: [
-          { id: 'f04-1', title: 'Érudit — Laval théologique et philosophique', creator: 'Érudit', type: 'archive', url: 'https://www.erudit.org/fr/revues/ltp/1994-v50-n2-ltp2149/400847ar.pdf', note: 'Open-access Francophone theology & philosophy articles' },
-          { id: 'f04-2', title: 'Persée Digital Humanities Portal', creator: 'Persée', type: 'archive', url: 'https://info.persee.fr/persee-portal/?lang=en', note: 'Open-access archive of French humanities journals' },
-          { id: 'f04-3', title: 'TV5MONDE Apprendre — Niveau B2 Avancé', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/b2-avance', note: 'Advanced comprehension & critical analysis exercises' }
-        ]
-      },
-      {
-        id: 'V',
-        title: 'Nineteenth-Century Archival Primary Texts',
-        subtitle: 'BnF Gallica & Neo-Gnostic / Literary Sources',
-        description: 'Work directly with nineteenth-century French digitized books and periodicals from the Bibliothèque nationale de France.',
-        deliverable: '3,500-word Archival Historiography Essay citing Gallica ARK permalinks',
-        resources: [
-          { id: 'f05-1', title: 'Gallica (BnF) — 19th-C French Gnostic & Literary Works', creator: 'Bibliothèque nationale de France', type: 'archive', url: 'https://gallica.bnf.fr/accueil/en/html/accueil-en', note: 'Free archival scans: Doinel, Fabré-Palaprat, Bricaud, Guénon, Flaubert' },
-          { id: 'f05-2', title: 'Gnostic Philosophy & Western Esotericism', creator: 'Tobias Churton; Faivre & Hanegraaff', type: 'book', url: 'https://www.nypl.org/', note: 'Secondary context for the French esoteric revival (NYPL / print)' }
-        ]
-      },
-      {
-        id: 'VI',
-        title: 'Critical Editions & Commentary',
-        subtitle: 'Université Laval BCNH & Pléiade Apparatus',
-        description: 'Engage the premier Francophone critical commentaries on Nag Hammadi and compare their philological choices against English translations.',
-        deliverable: '3,100-word BCNH Critical Commentary Comparison',
-        resources: [
-          { id: 'f06-1', title: 'Université Laval BCNH Critical Editions', creator: 'Bibliothèque copte de Nag Hammadi', type: 'archive', url: 'https://www.naghammadi.org/en/bcnh', note: 'Textes 5, 21, 32 (pair with NYPL / Interlibrary Loan)' },
-          { id: 'f06-2', title: 'Écrits gnostiques (Bibliothèque de la Pléiade)', creator: 'Jean-Pierre Mahé & Paul-Hubert Poirier (eds.)', type: 'book', url: 'https://www.nypl.org/', note: 'Consult via NYPL / Interlibrary Loan' }
-        ]
-      }
-    ];
+    const MODULES = TRACK_CATALOG.find(track => track.key === 'french').modules;
 
     const STORAGE_KEY = 'open_french_degree_v1';
     let state = {
@@ -394,9 +328,13 @@
 
     function renderMyPath() {
       const listEl = document.getElementById('mypath-list');
+      const required = PaideiaReading.studyTopics(MODULES).flatMap(group => group.items);
+      document.getElementById('required-path-progress').textContent =
+        required.filter(item => PaideiaReading.isDone(state.completed, item.id)).length +
+        ' of ' + required.length + ' required steps complete';
       const current = PaideiaReading.currentTopic(MODULES, state.completed);
       const currentIds = new Set(current?.items.map(item => item.id));
-      const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
+      const all = PaideiaReading.studyTopics(MODULES, true).flatMap(group =>
         group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
         if (state.mpFilter === 'books') return r.type === 'book' || r.type === 'drive';
@@ -413,10 +351,10 @@
         const checked = PaideiaReading.isDone(state.completed, r.id);
         const badge = r.type === "exercise" ? { label: "Practice", cls: "bg-zinc-800 text-zinc-300" } : typeBadge(r.type);
         return `
-          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}</h3>` : ''}
+          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}${r.group.elective ? " (elective)" : ""}</h3>` : ''}
           <div class="px-4 py-3.5 flex items-start justify-between gap-4">
             <label class="flex items-start gap-3 cursor-pointer flex-1">
-              <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-600 text-[#b57b78]" />
+              <input type="checkbox" data-res-id="${r.id}" ${r.id.startsWith("assessment:") && !checked && !currentIds.has(r.id) ? "disabled" : ""} ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-600 text-[#b57b78]" />
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   ${currentIds.has(r.id) ? '<span class="text-xs font-medium text-zinc-200">Current topic</span>' : ''}

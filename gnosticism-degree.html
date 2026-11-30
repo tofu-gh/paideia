@@ -131,9 +131,11 @@
         <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
         <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
         <button type="button" data-mpfilter="books" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Books</button>
+        <button type="button" data-mpfilter="electives" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Electives</button>
         <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
       </div>
 
+      <p id="required-path-progress" class="text-sm text-zinc-400 mb-3"></p>
       <div id="mypath-list" class="bg-[#16181c] border border-zinc-800 rounded-xl divide-y divide-zinc-800/70"></div>
     </section>
 
@@ -162,124 +164,12 @@
   </footer>
 
   <script src="./track-courses.js"></script>
+  <script src="./creative-writing.js"></script>
+  <script src="./track-catalog.js"></script>
+  <script src="./curriculum-path.js"></script>
   <script src="./reading-plan.js"></script>
   <script>
-    const MODULES = [
-      {
-        id: 'I',
-        title: 'Foundations & Johannite Orientation',
-        subtitle: 'Foundational Craft & Apostolic Johannite Theology',
-        description: 'Establish SBL citation rigor, Zettelkasten synthesis habits, and foundational Apostolic Johannite theology before diving into primary texts.',
-        deliverable: '10 Zettels + 600w précis + 1,200w essay + 1,500w comparative essay + 2,500w Doctrinal Synthesis Dossier',
-        resources: [
-          { id: 'g00-1', title: 'Johannite School (3 Core Courses)', creator: 'Apostolic Johannite Church', type: 'mooc', url: 'https://www.johannite.org/learn/', note: 'Foundational seminary preparation coursework' },
-          { id: 'g00-2', title: 'Student Supplement for The SBL Handbook of Style', creator: 'Society of Biblical Literature', type: 'archive', url: 'https://www.svots.edu/sites/default/files/sblhsrevised2_09.pdf', note: 'Free PDF citation standard for all papers' },
-          { id: 'g00-3', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Take%20Smart%20Notes', note: 'Public catalog search' },
-          { id: 'g00-4', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Read%20a%20Book', note: 'Public catalog search' },
-          { id: 'g00-5', title: '"They Say / I Say" & The Craft of Research', creator: 'Graff/Birkenstein & Booth et al.', type: 'book', url: 'https://search.worldcat.org/search?q=%22They%20Say%20/%20I%20Say%22%20%26%20The%20Craft%20of%20Research', note: 'Public catalog search' },
-          { id: 'g00-6', title: 'Gnosticism: New Light on the Ancient Tradition of Inner Knowing', creator: 'Stephan A. Hoeller', type: 'book', url: 'https://search.worldcat.org/search?q=Gnosticism%3A%20New%20Light%20on%20the%20Ancient%20Tradition%20of%20Inner%20Knowing', note: 'Public catalog search' },
-          { id: 'g00-7', title: 'Gnostic Religion in Antiquity', creator: 'Roelof van den Broek', type: 'book', url: 'https://search.worldcat.org/search?q=Gnostic%20Religion%20in%20Antiquity', note: 'Public catalog search' }
-        ]
-      },
-      {
-        id: 'II',
-        title: 'Hebrew Bible & Ancient Near Eastern Matrix',
-        subtitle: 'Creation, Wisdom, Prophecy & Theodicy',
-        description: 'Read Genesis 1–11, Exodus, Wisdom literature (Proverbs, Job), Isaiah, Ezekiel, and Daniel in their Ancient Near Eastern historical setting.',
-        deliverable: 'Two 1,000w Exegesis Dossiers (Creation/Wisdom & Theodicy/Isaiah) + canonical synthesis notes',
-        resources: [
-          { id: 'g01-1', title: 'RLST 145: Introduction to the Old Testament (Hebrew Bible)', creator: 'Open Yale Courses (Prof. Christine Hayes)', type: 'video', url: 'https://oyc.yale.edu/religious-studies/rlst-145', note: '24 full Yale lectures on Genesis, Wisdom, Prophecy, and Apocalypticism' },
-          { id: 'g01-2', title: 'The SBL Study Bible (NRSVue)', creator: 'Society of Biblical Literature', type: 'book', url: 'https://search.worldcat.org/search?q=The%20SBL%20Study%20Bible%20%28NRSVue%29', note: 'Public catalog search' }
-        ]
-      },
-      {
-        id: 'III',
-        title: 'Second Temple Apocalypticism & Dead Sea Scrolls',
-        subtitle: 'Enochic Judaism & Early Mystical Ascent',
-        description: 'Bridge the Hebrew Bible and Nag Hammadi through 1 Enoch, Philo of Alexandria, and the Dead Sea Scrolls.',
-        deliverable: '1,000w Apocalyptic & Enochic Ascent Dossier',
-        resources: [
-          { id: 'g01-3', title: '1 Enoch: The Hermeneia Translation', creator: 'George W.E. Nickelsburg & James C. VanderKam', type: 'book', url: 'https://search.worldcat.org/search?q=1%20Enoch%3A%20The%20Hermeneia%20Translation', note: 'Public catalog search' },
-          { id: 'g02a-1', title: 'The Dead Sea Scrolls & Nag Hammadi Library (with Prof. Dylan Burns)', creator: 'ESOTERICA (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=DA1ShMHbjzU', note: 'Scholarly comparison of Qumran apocalypticism and Nag Hammadi' },
-          { id: 'g02a-2', title: 'SHWEP Episode 57: The Esoteric Philo', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/the-esoteric-philo/', note: 'Philo of Alexandria, Middle Platonism, and Logos theology' }
-        ]
-      },
-      {
-        id: 'IV',
-        title: 'The Johannine & Pauline Core',
-        subtitle: 'Early Christian Diversity & Community Context',
-        description: 'Examine early Christian diversity, Pauline anthropology, and the Johannine community as the historical matrix for later Gnostic exegesis.',
-        deliverable: '1,000w Johannine Exegesis Dossier + 1,000w Pauline Anthropology Dossier',
-        resources: [
-          { id: 'g02-1', title: 'RLST 152: Introduction to the New Testament History and Literature', creator: 'Open Yale Courses (Prof. Dale B. Martin)', type: 'video', url: 'https://oyc.yale.edu/religious-studies/rlst-152', note: '26 full Yale lectures: Paul, Synoptics, Johannine Christianity, Revelation' },
-          { id: 'g02-2', title: 'Religions of the Ancient Mediterranean Podcast', creator: 'Prof. Philip A. Harland (York University)', type: 'podcast', url: 'https://www.philipharland.com/Blog/religions-of-the-ancient-mediterannean-podcast-collection-page/', note: 'Series on Paul, Greco-Roman associations, and early Christianities' },
-          { id: 'g02-3', title: 'The Community of the Beloved Disciple', creator: 'Raymond E. Brown', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Paulist Press)' }
-        ]
-      },
-      {
-        id: 'V',
-        title: 'Nag Hammadi & Classical Gnosticism',
-        subtitle: 'Sethian, Valentinian & Thomasine Tractates',
-        description: 'Engage primary Nag Hammadi codices alongside specialist scholarship on Sethian and Valentinian systems.',
-        deliverable: '4,000-word Intertextual Exegesis Paper (15+ scholarly citations)',
-        resources: [
-          { id: 'g03-1', title: 'ESOTERICA: Gnosticism & Nag Hammadi Series', creator: 'Dr. Justin Sledge (YouTube)', type: 'video', url: 'https://www.youtube.com/@TheEsotericaChannel/videos', note: 'Scholarly lectures on Sethianism, Valentinianism, Gospel of Judas, and Hermetica' },
-          { id: 'g04n-1', title: 'SHWEP Episode 118: Dylan Burns on Sethian Gnosticism', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/dylan-burns-on-sethian-gnosticism/', note: 'Deep dive into Sethian Platonizing treatises and ritual' },
-          { id: 'g03-2', title: 'The Nag Hammadi Scriptures (Revised ed.)', creator: 'Marvin Meyer (ed.)', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Nag%20Hammadi%20Scriptures%20%28Revised%20ed.%29', note: 'Public catalog search' },
-          { id: 'g03-3', title: 'The Nag Hammadi Library (EPUB)', creator: 'James M. Robinson (ed.)', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Nag%20Hammadi%20Library%20%28EPUB%29', note: 'Public catalog search' },
-          { id: 'g03-4', title: 'The Gnostic Scriptures', creator: 'Bentley Layton & David Brakke', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Gnostic%20Scriptures', note: 'Public catalog search' },
-          { id: 'g03-5', title: 'The Gnosis Archive (Nag Hammadi Library)', creator: 'Gnosis.org', type: 'archive', url: 'http://www.gnosis.org/naghamm/nhl.html', note: 'Free online cross-reference archive' }
-        ]
-      },
-      {
-        id: 'VI',
-        title: 'Heresiology & Patristic Polemics',
-        subtitle: 'Irenaeus & Hippolytus',
-        description: 'Read Irenaeus and Hippolytus critically to separate heresiological rhetoric from underlying Gnostic myth and ritual.',
-        deliverable: '3,500-word Polemical-Rhetorical Analysis Essay (shared with Part VII)',
-        resources: [
-          { id: 'g04-1', title: 'SHWEP: Secret History of Western Esotericism Podcast', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Selected episodes on Gnosticism and second-century Christian debates' },
-          { id: 'g04-2', title: 'Refutation of All Heresies', creator: 'Hippolytus of Rome (trans. M. David Litwa)', type: 'book', url: 'https://search.worldcat.org/search?q=Refutation%20of%20All%20Heresies', note: 'Public catalog search' },
-          { id: 'g04-3', title: 'Against Heresies (Books I–II)', creator: 'Irenaeus of Lyons (trans. Dominic J. Unger)', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (ACW 55/64)' }
-        ]
-      },
-      {
-        id: 'VII',
-        title: 'Plotinus, Hermeticism & Late Antique Ascent',
-        subtitle: 'Neoplatonism, Theurgy & Pistis Sophia',
-        description: 'Examine Plotinus\'s philosophical critique of the Gnostics alongside Pistis Sophia, the Corpus Hermeticum, and the Odes of Solomon.',
-        deliverable: 'Integrated into Part VI\'s 3,500w Polemical & Ascent Analysis Essay',
-        resources: [
-          { id: 'g06p-1', title: 'SHWEP: Jean-Marc Narbonne on Plotinus in Dialogue with the Gnostics', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/jean-marc-narbonne-on-plotinus-in-dialogue-with-the-gnostics/', note: 'Detailed analysis of Enneads II.9 (Against the Gnostics) and Sethian ascent' },
-          { id: 'g06p-2', title: 'SHWEP Episode 111: Introducing Plotinus', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/the-philosopher-of-our-time-introducing-plotinus/', note: 'Neoplatonic metaphysics of the One, Intellect, and Soul' },
-          { id: 'g05-1', title: 'Pistis Sophia', creator: 'Schmidt/MacDermot & Mead', type: 'book', url: 'https://search.worldcat.org/search?q=Pistis%20Sophia', note: 'Public catalog search' },
-          { id: 'g05-2', title: 'Hermetica: Greek Corpus Hermeticum & Latin Asclepius', creator: 'Brian P. Copenhaver', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Cambridge University Press)' },
-          { id: 'g05-3', title: 'The Odes of Solomon, The Egyptian Hermes & Hermetic Spirituality', creator: 'Charlesworth/Lattke, Fowden & Hanegraaff', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
-        ]
-      },
-      {
-        id: 'VIII',
-        title: 'Modern Gnostic Historiography & Reception',
-        subtitle: 'Category Critique & Visionary Exegesis',
-        description: 'Master the modern academic debate over "Gnosticism" (Jonas, Pagels, Williams, King, Brakke) alongside Philip K. Dick\'s Exegesis.',
-        deliverable: 'Historiography review feeding directly into Part XII Capstone Manuscript',
-        resources: [
-          { id: 'g06-1', title: 'The Gnostic Religion, Gnosis & The Gnostic Gospels', creator: 'Hans Jonas, Kurt Rudolph & Elaine Pagels', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Classic historiography)' },
-          { id: 'g06-2', title: 'Rethinking "Gnosticism", What Is Gnosticism? & The Gnostics', creator: 'Michael A. Williams, Karen L. King & David Brakke', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Deconstruction & reconstruction of the category)' },
-          { id: 'g08-1', title: 'The Exegesis of Philip K. Dick', creator: 'Philip K. Dick', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Exegesis%20of%20Philip%20K.%20Dick', note: 'Public catalog search' }
-        ]
-      },
-      {
-        id: 'XII',
-        title: 'Capstone: Peer-Review-Ready Journal Manuscript',
-        subtitle: 'Original Primary-Source Scholarship',
-        description: 'Produce a publication-grade religious studies article integrating primary texts in translation with modern historiography.',
-        deliverable: '5,000-word Peer-Review-Ready Religious Studies Article Draft (35+ SBL citations)',
-        resources: [
-          { id: 'g10-1', title: 'SBL Style & ORCID Submission Checklist', creator: 'ORCID & SBL', type: 'archive', url: 'https://orcid.org/', note: 'Final manuscript formatting and journal submission prep' }
-        ]
-      }
-    ];
+    const MODULES = TRACK_CATALOG.find(track => track.key === 'gnosticism').modules;
 
     const STORAGE_KEY = 'open_gnosticism_degree_v1';
     let state = {
@@ -439,11 +329,17 @@
 
     function renderMyPath() {
       const listEl = document.getElementById('mypath-list');
+      const required = PaideiaReading.studyTopics(MODULES).flatMap(group => group.items);
+      document.getElementById('required-path-progress').textContent =
+        required.filter(item => PaideiaReading.isDone(state.completed, item.id)).length +
+        ' of ' + required.length + ' required steps complete';
       const current = PaideiaReading.currentTopic(MODULES, state.completed);
       const currentIds = new Set(current?.items.map(item => item.id));
-      const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
+      const all = PaideiaReading.studyTopics(MODULES, true).flatMap(group =>
         group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
+        if (state.mpFilter === 'electives') return !!r.group.elective;
+        if (r.group.elective && state.mpFilter === 'remaining') return false;
         if (state.mpFilter === 'books') return r.type === 'book';
         if (state.mpFilter === 'completed') return PaideiaReading.isDone(state.completed, r.id);
         if (state.mpFilter === 'remaining') return !PaideiaReading.isDone(state.completed, r.id);
@@ -460,10 +356,10 @@
         const checked = PaideiaReading.isDone(state.completed, r.id);
         const badge = r.type === "exercise" ? { label: "Practice", cls: "bg-zinc-800 text-zinc-300" } : typeBadge(r.type);
         return `
-          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}</h3>` : ''}
+          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}${r.group.elective ? " (elective)" : ""}</h3>` : ''}
           <div class="px-4 py-3.5 flex items-start justify-between gap-4">
             <label class="flex items-start gap-3 cursor-pointer flex-1">
-              <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-700 focus:ring-indigo-600" />
+              <input type="checkbox" data-res-id="${r.id}" ${r.id.startsWith("assessment:") && !checked && !currentIds.has(r.id) ? "disabled" : ""} ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-700 focus:ring-indigo-600" />
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   ${currentIds.has(r.id) ? '<span class="text-xs font-medium text-zinc-200">Current topic</span>' : ''}

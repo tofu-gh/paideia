@@ -93,7 +93,6 @@ const PaideiaReading = (() => {
     'r10-1': ['Fearful Symmetry, opening chapter', 'The Holy Grail, opening chapter', 'The Alternative Trinity, opening chapter'],
     'g00-2': ['Sections on biblical citations and abbreviations', 'Sections on footnotes and bibliography; format one sample of each'],
     'g00-3': ['Introduction and Chapter 1', 'Chapters 2–3', 'Chapters 4–6', 'Chapters 7–9', 'Chapters 10–12', 'Chapters 13–14'],
-    'g00-4': ['Chapters 1–2', 'Chapters 3–5', 'Chapters 6–8', 'Chapters 9–12', 'Chapters 13–16', 'Chapters 17–19', 'Chapters 20–21'],
     'g00-5': ['They Say / I Say, Introduction and Chapters 1–3', 'They Say / I Say, Chapters 4–7', 'The Craft of Research, Chapters 1–4', 'The Craft of Research, Chapters 5–8'],
     'g00-6': ['Introduction and Chapter 1', 'Chapters 2–3', 'Chapters 4–5', 'Chapters 6–7', 'Chapter 8 through the end'],
     'g00-7': ['Introduction and Chapter 1', 'Chapters 2–3', 'Chapter 4 through the end'],
@@ -181,6 +180,7 @@ const PaideiaReading = (() => {
   };
 
   const additionalBooks = [
+    ...paideiaCurriculum.books,
     ["p00-1", "p00-books-1", "The Problems of Philosophy", "Bertrand Russell", "https://search.worldcat.org/search?q=The%20Problems%20of%20Philosophy%20Bertrand%20Russell", ["Chapters 1–2", "Chapters 3–5", "Chapters 6–8", "Chapters 9–11", "Chapters 12–15"]],
     ["p00-1", "p00-books-2", "Think", "Simon Blackburn", "https://search.worldcat.org/search?q=Think%20Simon%20Blackburn", ["Knowledge", "Mind", "Free Will", "The Self", "Reasoning"]],
     ["p01-1", "p01-books-1", "Symposium", "Plato", "https://search.worldcat.org/search?q=Symposium%20Plato", ["172a–180b", "180c–201c", "201d–212c", "212d–223d"]],
@@ -229,7 +229,7 @@ const PaideiaReading = (() => {
       const ids = new Set(module.resources.map(resource => resource.id));
       for (const [anchor, id, title, creator, url] of additionalBooks) {
         if (ids.has(anchor) && !ids.has(id)) {
-          module.resources.push({ id, title, creator, url, type: 'book', note: 'Library catalog lookup. Assigned portions are in My Path.' });
+          module.resources.push({ id, title, creator, url, type: ['cw-brooks-audio', 'f-restaurant', 'p-medieval-series'].includes(id) ? 'podcast' : 'book', note: 'Assigned portions are in My Path.' });
         }
       }
     }
@@ -256,7 +256,7 @@ const PaideiaReading = (() => {
     ["Justice and the heavens",["r03-7:2","r03-1:17"]],
     ["Francis and Dominic",["r03-7:3","r03-1:18"]],
     ["Cacciaguida and exile",["r03-7:4","r03-1:19"]],
-    ["Faith and hope",["r03-7:5","r03-1:21"]],
+    ["Faith and hope",["r03-7:5","r03-1:20","r03-1:21"]],
     ["Angels and creation",["r03-7:6","r03-1:22"]],
     ["Dante’s final vision",["r03-7:7","r03-1:23"]],
     ["The fallen angels",["r05e-3:1","r05e-2:9"]],
@@ -335,13 +335,23 @@ const PaideiaReading = (() => {
     const plan = course || plans[resource.id]?.map(item => typeof item === 'string' ? { portion: item } : item);
     if (!plan) return [resource];
     const kind = course ? (resource.id === 'g00-1' ? 'Course' : 'Lecture') : 'Reading';
-    return plan.map((item, i) => ({
-      ...resource,
-      ...item,
-      id: resource.id + (course ? ':lesson:' : ':reading:') + (i + 1),
-      url: item.url || readingLinks[resource.id] || resource.url,
-      sequence: (item.kind || kind) + ' ' + (i + 1) + ' of ' + plan.length
-    }));
+    return plan.flatMap((item, i) => {
+      const base = {
+        ...resource,
+        ...item,
+        id: resource.id + (course ? ':lesson:' : ':reading:') + (i + 1),
+        url: item.url || readingLinks[resource.id] || resource.url,
+        sequence: (item.kind || kind) + ' ' + (i + 1) + ' of ' + plan.length
+      };
+      const parts = paideiaCurriculum.splits[resource.id]?.[i];
+      if (!parts) return [base];
+      return parts.map((portion, j) => ({
+        ...base,
+        id: base.id + '.part-' + (j + 1),
+        portion: resource.id === 'g00-1' ? base.portion + ' · ' + portion : portion,
+        sequence: 'Part ' + (j + 1) + ' of ' + parts.length
+      }));
+    });
   }
 
   const literatureIntro = 'r05-1:lesson:1';
@@ -349,13 +359,13 @@ const PaideiaReading = (() => {
   const parentId = id => id.split(':')[0];
 
   function isDone(completed, id) {
-    if (id.startsWith("exercise:")) return !!completed[id];
+    if (/^(exercise|assessment):/.test(id)) return !!completed[id];
     if (id === literatureIntro && completed[foundationIntro]) return true;
-    return !!(completed[id] || completed[parentId(id)]);
+    return !!(completed[id] || completed[id.split(".part-")[0]] || completed[parentId(id)]);
   }
 
   function setDone(completed, id, checked) {
-    if (id.startsWith("exercise:")) {
+    if (/^(exercise|assessment):/.test(id)) {
       if (checked) completed[id] = true;
       else delete completed[id];
       return;
@@ -370,13 +380,22 @@ const PaideiaReading = (() => {
       if (checked) completed[id] = true;
       else {
         delete completed[id];
-        if (hasPlan({ id })) items.forEach(item => delete completed[item.id]);
+        if (hasPlan({ id })) items.forEach(item => {
+          delete completed[item.id];
+          delete completed[item.id.split('.part-')[0]];
+        });
       }
       return;
     }
     if (completed[resourceId]) {
       items.forEach(item => { completed[item.id] = true; });
       delete completed[resourceId];
+    }
+    const previousId = id.split(".part-")[0];
+    if (previousId !== id && completed[previousId]) {
+      items.filter(item => item.id.startsWith(previousId + ".part-"))
+        .forEach(item => { completed[item.id] = true; });
+      delete completed[previousId];
     }
     if (checked) completed[id] = true;
     else delete completed[id];
@@ -391,42 +410,84 @@ const PaideiaReading = (() => {
     return Object.hasOwn(plans, resource.id) || Object.hasOwn(coursePlans, resource.id);
   }
 
-  function moduleTopics(module) {
-    const remaining = new Map(module.resources.flatMap(steps).map(item => [
-      item.id.replace(/:(?:reading|lesson):/, ':'), item
-    ]));
+  const electiveIds = new Set(paideiaCurriculum.electives);
+  const requiredIds = new Set(paideiaCurriculum.required);
+  const revisedTopics = new Set(paideiaCurriculum.groups.map(([topic]) => topic));
+  const referenceFor = id => id.replace(/:(?:reading|lesson):/, ':').replace('.part-', '.');
+  const orderedFirst = [
+    'Dante’s departure and guides', 'Judgment and desire in the Inferno', 'Violence and fraud',
+    'The last circles', 'Dante begins the ascent of Purgatory', 'The terraces and the Earthly Paradise',
+    'The opening cantos of Paradiso', 'Justice and the heavens', 'Francis and Dominic',
+    'Cacciaguida and exile', 'Faith and hope', 'Angels and creation', 'Dante’s final vision',
+    'Orienting ancient evidence', 'The SBL style check', 'Testing an argument',
+    'The Gospel of Thomas', 'Who gets to describe Barbelo?'
+  ];
+
+  function moduleTopics(module, includeElectives) {
+    const firstId = module.resources.some(resource => resource.id === 'g00-2')
+      ? 'g00-1' : module.resources[0]?.id;
+    const all = module.resources.flatMap(steps);
+    const remaining = new Map(all.map(item => [referenceFor(item.id), item]));
+    const positions = new Map([...remaining.keys()].map((key, index) => [key, index]));
     const groups = [];
-    for (const [topic, references, exercise] of topicGroups) {
+    const optional = item => (electiveIds.has(parentId(item.id)) || electiveIds.has(referenceFor(item.id))) &&
+      !requiredIds.has(referenceFor(item.id));
+    const definitions = [
+      ...paideiaCurriculum.groups,
+      ...topicGroups.filter(([topic]) => !revisedTopics.has(topic) &&
+        !['Johannite theology and ancient Gnosticism', 'Personal identity over time',
+          'Food and ordering', 'Point of view and distance', 'Narrator and reader'].includes(topic))
+    ];
+
+    for (const [topic, ids, exercise] of definitions) {
+      const references = ids.flatMap(id => id === 'cw-poems:1'
+        ? ['cw-poems:1.1', 'cw-poems:1.2', 'cw-poems:1.3'] : [id]);
       if (!references.every(reference => remaining.has(reference))) continue;
-      const items = references.map(reference => {
-        const item = remaining.get(reference);
-        remaining.delete(reference);
-        return item;
-      });
+      const items = references.map(reference => remaining.get(reference));
+      const elective = items.every(optional);
+      references.forEach(reference => remaining.delete(reference));
       if (exercise) items.push({ id: 'exercise:' + references[0], title: exercise, type: 'exercise' });
-      groups.push({ topic, items });
+      const priority = orderedFirst.indexOf(topic);
+      const position = priority < 0 ? positions.get(references[0]) : priority - orderedFirst.length;
+      groups.push({ topic, items, position, elective });
     }
-    const items = [...remaining.values()];
-    const isReading = item => ['book', 'drive'].includes(item.type);
-    const orderedItems = [...items.filter(isReading), ...items.filter(item => !isReading(item))];
-    for (const item of orderedItems) {
-      groups.push({ topic: item.portion || item.title, items: [item] });
+
+    for (const [reference, item] of remaining) {
+      groups.push({ topic: item.portion || item.title, items: [item],
+        position: positions.get(reference), elective: optional(item) });
     }
-    return groups.map(({ topic, items }) => ({
-      topic, modId: module.id, items
-    }));
+    groups.sort((a, b) => a.position - b.position);
+
+    const workshop = firstId?.startsWith('cw-');
+    const french = firstId?.startsWith('f');
+    const prompts = [
+      ['Draft', module.deliverable],
+      ['Feedback', french
+        ? 'Share your recording or written work. Ask your partner which details were clear and where they needed clarification.'
+        : 'Ask a reader to identify a clear moment and a confusing one. Record their evidence and choose a change.'],
+      ['Revise', workshop
+        ? 'Revise the structure or form in response to the reader. Save both versions and explain an important decision.'
+        : 'Revise in response to feedback. Submit the finished work and explain one change.'],
+      ...(workshop ? [['Line edit and submit',
+        'Read the revision aloud. Line-edit for clarity and rhythm, then save the draft, feedback, revision and decision memo.']] : [])
+    ];
+    const assessments = module.deliverable ? prompts.map(([topic, title], i) => ({
+      topic: topic + ' · ' + module.title,
+      items: [{ id: 'assessment:' + firstId + ':' + (i + 1), title, type: 'exercise' }]
+    })) : [];
+    return [...groups.filter(group => !group.elective), ...assessments,
+      ...(includeElectives ? groups.filter(group => group.elective) : [])]
+      .map(group => ({ ...group, modId: module.id }));
   }
 
-  function studyTopics(modules) {
-    return modules.flatMap(moduleTopics);
+  function studyTopics(modules, includeElectives = false) {
+    return modules.flatMap(module => moduleTopics(module, includeElectives));
   }
 
   function currentTopic(modules, completed) {
-    for (const module of modules) {
-      for (const group of moduleTopics(module)) {
-        const items = group.items.filter(item => !isDone(completed, item.id));
-        if (items.length) return { ...group, items };
-      }
+    for (const group of studyTopics(modules)) {
+      const items = group.items.filter(item => !isDone(completed, item.id));
+      if (items.length) return { ...group, items };
     }
     return null;
   }

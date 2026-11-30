@@ -114,9 +114,11 @@
         <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
         <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
         <button type="button" data-mpfilter="books" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Books</button>
+        <button type="button" data-mpfilter="electives" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Electives</button>
         <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
       </div>
 
+      <p id="required-path-progress" class="text-sm text-zinc-400 mb-3"></p>
       <div id="mypath-list" class="bg-[#16181c] border border-zinc-800 rounded-xl divide-y divide-zinc-800/70"></div>
     </section>
 
@@ -172,9 +174,11 @@
   </div>
 
   <script src="./creative-writing.js"></script>
+  <script src="./curriculum-path.js"></script>
   <script src="./reading-plan.js"></script>
   <script>
     const MODULES = creativeWritingModules;
+    PaideiaReading.addBooks(MODULES);
 
     const STORAGE_KEY = 'open_creative_writing_degree_v1';
     let state = {
@@ -218,7 +222,7 @@
         exercise: { label: 'Practice', cls: 'bg-zinc-800 text-zinc-300' },
         mooc: { label: 'Open Course', cls: 'bg-[#1c2030] text-[#a3aed9] border-[#303752]' },
         archive: { label: 'Free Archive', cls: 'bg-[#19232b] text-[#8db4cf] border-[#2b3c4a]' },
-        book: { label: 'Book Needed', cls: 'bg-zinc-800/80 text-zinc-300 border-zinc-700' }
+        book: { label: 'Reading', cls: 'bg-zinc-800/80 text-zinc-300 border-zinc-700' }
       };
       return map[type] || map.book;
     }
@@ -322,9 +326,13 @@
 
     function renderMyPath() {
       const listEl = document.getElementById('mypath-list');
+      const required = PaideiaReading.studyTopics(MODULES).flatMap(group => group.items);
+      document.getElementById('required-path-progress').textContent =
+        required.filter(item => PaideiaReading.isDone(state.completed, item.id)).length +
+        ' of ' + required.length + ' required steps complete';
       const current = PaideiaReading.currentTopic(MODULES, state.completed);
       const currentIds = new Set(current?.items.map(item => item.id));
-      const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
+      const all = PaideiaReading.studyTopics(MODULES, true).flatMap(group =>
         group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
         if (state.mpFilter === 'books') return r.type === 'book' || r.type === 'drive';
@@ -341,10 +349,10 @@
         const checked = PaideiaReading.isDone(state.completed, r.id);
         const badge = r.type === "exercise" ? { label: "Practice", cls: "bg-zinc-800 text-zinc-300" } : typeBadge(r.type);
         return `
-          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}</h3>` : ''}
+          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}${r.group.elective ? " (elective)" : ""}</h3>` : ''}
           <div class="px-4 py-3.5 flex items-start justify-between gap-4">
             <label class="flex items-start gap-3 cursor-pointer flex-1">
-              <input type="checkbox" data-res-id="${r.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-600 text-[#69a9b3]" />
+              <input type="checkbox" data-res-id="${r.id}" ${r.id.startsWith("assessment:") && !checked && !currentIds.has(r.id) ? "disabled" : ""} ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-600 text-[#69a9b3]" />
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   ${currentIds.has(r.id) ? '<span class="text-xs font-medium text-zinc-200">Current topic</span>' : ''}
