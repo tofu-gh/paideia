@@ -48,7 +48,8 @@ const PaideiaReading = (() => {
   };
 
   const plans = {
-    'r00-3': ['Chapters 1–2', 'Chapters 3–5', 'Chapters 6–8', 'Chapters 9–12', 'Chapters 13–16', 'Chapters 17–19', 'Chapters 20–21'],
+    ...(typeof creativeWritingReadings === 'undefined' ? {} : creativeWritingReadings),
+    'r00-3': ['Chapters 1–2', 'Chapters 3–5', 'Chapters 6–8', 'Chapters 9–11', 'Chapters 13–16', 'Chapters 17–19', 'Chapters 20–21', 'Chapter 12'],
     'r00-4': ['Introduction and Chapter 1', 'Chapters 2–3', 'Chapters 4–6', 'Chapters 7–9', 'Chapters 10–12', 'Chapters 13–14'],
     'r00-5': ['Introduction and Chapter 1', 'Chapters 2–3', 'Chapters 4–5', 'Chapters 6–7', 'Chapters 8–10'],
     'r00-6': ['Chapters 1–2', 'Chapters 3–4', 'Chapters 5–6', 'Chapters 7–9', 'Chapters 10–12', 'Chapters 13–14', 'Chapters 15–17'],
@@ -179,10 +180,68 @@ const PaideiaReading = (() => {
     'f06-2': ['Read the French translation of the opening of the Secret Book of John', 'Compare the French and English translations of its creation account']
   };
 
+  const additionalBooks = [
+    ["p00-1", "p00-books-1", "The Problems of Philosophy", "Bertrand Russell", "https://search.worldcat.org/search?q=The%20Problems%20of%20Philosophy%20Bertrand%20Russell", ["Chapters 1–2", "Chapters 3–5", "Chapters 6–8", "Chapters 9–11", "Chapters 12–15"]],
+    ["p00-1", "p00-books-2", "Think", "Simon Blackburn", "https://search.worldcat.org/search?q=Think%20Simon%20Blackburn", ["Knowledge", "Mind", "Free Will", "The Self", "Reasoning"]],
+    ["p01-1", "p01-books-1", "Symposium", "Plato", "https://search.worldcat.org/search?q=Symposium%20Plato", ["172a–180b", "180c–201c", "201d–212c", "212d–223d"]],
+    ["p01-1", "p01-books-2", "Discourses", "Epictetus", "https://search.worldcat.org/search?q=Discourses%20Epictetus", ["Book I, chapters 1 and 4", "Book II, chapters 5 and 18", "Book III, chapters 2 and 12", "Book IV, chapter 1"]],
+    ["p01-1", "p01-books-3", "On the Nature of Things", "Lucretius", "https://search.worldcat.org/search?q=On%20the%20Nature%20of%20Things%20Lucretius", ["Book I, opening through the argument against creation from nothing", "Book II, the swerve and atomic motion", "Book III, the argument against fearing death"]],
+    ["p02-1", "p02-books-1", "The Consolation of Philosophy", "Boethius", "https://search.worldcat.org/search?q=The%20Consolation%20of%20Philosophy%20Boethius", ["Book I", "Book II", "Book III", "Book IV", "Book V"]],
+    ["p02-1", "p02-books-2", "The Decisive Treatise", "Averroes", "https://search.worldcat.org/search?q=The%20Decisive%20Treatise%20Averroes", ["Opening argument on the status of philosophy", "Demonstration, interpretation, and audiences"]],
+    ["p02-1", "p02-books-3", "The Guide of the Perplexed", "Maimonides", "https://search.worldcat.org/search?q=The%20Guide%20of%20the%20Perplexed%20Maimonides", ["Part I, chapters 50 and 56–60", "Part II, chapters 13 and 25"]],
+    ["p03-1", "p03-books-1", "Ethics", "Baruch Spinoza", "https://search.worldcat.org/search?q=Ethics%20Baruch%20Spinoza", ["Part I, definitions and propositions 1–15", "Part I, appendix", "Part III, preface and propositions 1–9", "Part V, propositions 1–10"]],
+    ["p03-1", "p03-books-2", "An Enquiry Concerning Human Understanding", "David Hume", "https://search.worldcat.org/search?q=An%20Enquiry%20Concerning%20Human%20Understanding%20David%20Hume", ["Sections I–III", "Sections IV–V", "Section VII", "Section X", "Section XII"]],
+    ["p03-1", "p03-books-3", "On the Genealogy of Morality", "Friedrich Nietzsche", "https://search.worldcat.org/search?q=On%20the%20Genealogy%20of%20Morality%20Friedrich%20Nietzsche", ["Preface", "First Essay, sections 1–10", "First Essay, sections 11–17", "Second Essay, sections 1–8", "Third Essay, sections 11–15"]],
+    ["p03-1", "p03-books-4", "Leviathan", "Thomas Hobbes", "https://search.worldcat.org/search?q=Leviathan%20Thomas%20Hobbes", ["Chapters 13–14", "Chapters 15–16", "Chapters 17–18"]],
+    ["p04-1", "p04-books-1", "Existentialism Is a Humanism", "Jean-Paul Sartre", "https://search.worldcat.org/search?q=Existentialism%20Is%20a%20Humanism%20Jean-Paul%20Sartre", ["The lecture through the discussion of abandonment", "From the example of the student through the end of the lecture"]],
+    ["p04-1", "p04-books-2", "Phenomenology of Perception", "Maurice Merleau-Ponty", "https://search.worldcat.org/search?q=Phenomenology%20of%20Perception%20Maurice%20Merleau-Ponty", ["Preface", "Part One, The Body, opening chapter", "Part One, The Spatiality of One’s Own Body and Motility"]],
+    ["p05-1", "p05-books-1", "Of Grammatology", "Jacques Derrida", "https://search.worldcat.org/search?q=Of%20Grammatology%20Jacques%20Derrida", ["Part I, The End of the Book and the Beginning of Writing", "Part I, Linguistics and Grammatology"]],
+    ["p05-1", "p05-books-2", "The Order of Things", "Michel Foucault", "https://search.worldcat.org/search?q=The%20Order%20of%20Things%20Michel%20Foucault", ["Preface", "Chapter 1, Las Meninas", "Chapter 10, The Human Sciences"]],
+    ["p06-1", "p06-books-1", "The Souls of Black Folk", "W. E. B. Du Bois", "https://search.worldcat.org/search?q=The%20Souls%20of%20Black%20Folk%20W.%20E.%20B.%20Du%20Bois", ["The Forethought and Of Our Spiritual Strivings", "Of the Dawn of Freedom", "Of Mr. Booker T. Washington and Others", "Of the Sorrow Songs"]],
+    ["p06-1", "p06-books-2", "Orientalism", "Edward Said", "https://search.worldcat.org/search?q=Orientalism%20Edward%20Said", ["Introduction", "Chapter 1, Knowing the Oriental", "Chapter 1, Imaginative Geography and Its Representations"]],
+    ["p06-1", "p06-books-3", "Capital, Volume I", "Karl Marx", "https://search.worldcat.org/search?q=Capital%2C%20Volume%20I%20Karl%20Marx", ["Chapter 1, sections 1–2", "Chapter 1, section 4", "Chapter 10, sections 1–3"]],
+    ["p07-1", "p07-books-1", "Feminist Theory: From Margin to Center", "bell hooks", "https://search.worldcat.org/search?q=Feminist%20Theory%3A%20From%20Margin%20to%20Center%20bell%20hooks", ["Chapter 1, Black Women: Shaping Feminist Theory", "Chapter 2, Feminism: A Movement to End Sexist Oppression", "Chapter 4, Sisterhood: Political Solidarity Between Women"]],
+    ["p07-1", "p07-books-2", "Gender Trouble", "Judith Butler", "https://search.worldcat.org/search?q=Gender%20Trouble%20Judith%20Butler", ["Preface to the original edition", "Chapter 1, opening sections on women and feminism", "Chapter 1, concluding sections on identity and agency"]],
+    ["p08-1", "p08-books-1", "Reasons and Persons", "Derek Parfit", "https://search.worldcat.org/search?q=Reasons%20and%20Persons%20Derek%20Parfit", ["Part III, chapter 10", "Part III, chapter 11", "Part IV, chapter 16"]],
+    ["p09-1", "p09-books-1", "Love’s Knowledge", "Martha C. Nussbaum", "https://search.worldcat.org/search?q=Love%E2%80%99s%20Knowledge%20Martha%20C.%20Nussbaum", ["Introduction", "The essay Flawed Crystals: James’s The Golden Bowl and Literature as Moral Philosophy"]],
+    ["r02-1", "r02-books-1", "The Odyssey", "Homer", "https://search.worldcat.org/search?q=The%20Odyssey%20Homer", ["Books 1–4", "Books 5–8", "Books 9–12", "Books 13–16", "Books 17–20", "Books 21–24"]],
+    ["r03-1", "r03-books-1", "Inferno", "Dante Alighieri", "https://search.worldcat.org/search?q=Inferno%20Dante%20Alighieri", ["Cantos 1–5", "Cantos 6–11", "Cantos 12–17", "Cantos 18–23", "Cantos 24–29", "Cantos 30–34"]],
+    ["r03-1", "r03-books-2", "Purgatorio", "Dante Alighieri", "https://search.worldcat.org/search?q=Purgatorio%20Dante%20Alighieri", ["Cantos 1–6", "Cantos 7–12", "Cantos 13–18", "Cantos 19–24", "Cantos 25–30", "Cantos 31–33"]],
+    ["r04s-1", "r04s-books-1", "Hamlet", "William Shakespeare", "https://search.worldcat.org/search?q=Hamlet%20William%20Shakespeare", ["Acts 1–2", "Act 3", "Acts 4–5"]],
+    ["r05e-1", "r05e-books-1", "Don Quixote", "Miguel de Cervantes", "https://search.worldcat.org/search?q=Don%20Quixote%20Miguel%20de%20Cervantes", ["Part I, prologue and chapters 1–10", "Part I, chapters 11–20", "Part I, chapters 21–35", "Part I, chapters 36–52", "Part II, prologue and chapters 1–11", "Part II, chapters 12–35", "Part II, chapters 36–53", "Part II, chapters 54–74"]],
+    ["r06-1", "r06-books-1", "The Great Gatsby", "F. Scott Fitzgerald", "https://search.worldcat.org/search?q=The%20Great%20Gatsby%20F.%20Scott%20Fitzgerald", ["Chapters 1–3", "Chapters 4–6", "Chapters 7–9"]],
+    ["r07-1", "r07-books-1", "North", "Seamus Heaney", "https://search.worldcat.org/search?q=North%20Seamus%20Heaney", ["Mossbawn: Two Poems in Dedication", "Bog Queen, The Grauballe Man, and Punishment", "Whatever You Say Say Nothing and Exposure"]],
+    ["g02a-1", "g02a-books-1", "The Dead Sea Scrolls Today", "James C. VanderKam", "https://search.worldcat.org/search?q=The%20Dead%20Sea%20Scrolls%20Today%20James%20C.%20VanderKam", ["The discovery of the scrolls", "The Qumran community", "The scrolls and the Hebrew Bible"]],
+    ["g03-1", "g03-books-1", "The Gospel of Mary of Magdala", "Karen L. King", "https://search.worldcat.org/search?q=The%20Gospel%20of%20Mary%20of%20Magdala%20Karen%20L.%20King", ["Read the surviving Gospel of Mary in translation", "Review the commentary on Mary’s authority and the disciples’ dispute"]],
+    ["g03-1", "g03-books-2", "Ancient Gnosticism: Traditions and Literature", "Birger A. Pearson", "https://search.worldcat.org/search?q=Ancient%20Gnosticism%3A%20Traditions%20and%20Literature%20Birger%20A.%20Pearson", ["Opening discussion of what counts as Gnosticism", "Discussion of Sethian texts", "Discussion of Valentinian traditions"]],
+    ["g06-1", "g06-books-1", "The Gnostic New Age", "April D. DeConick", "https://search.worldcat.org/search?q=The%20Gnostic%20New%20Age%20April%20D.%20DeConick", ["Introduction", "Read the first chapter and map its argument", "Read the next chapter and compare its framing with the introduction"]],
+    ["f01-1", "f01-books-1", "Le Petit Nicolas", "René Goscinny and Jean-Jacques Sempé", "https://search.worldcat.org/search?q=Le%20Petit%20Nicolas%20Ren%C3%A9%20Goscinny%20and%20Jean-Jacques%20Semp%C3%A9", ["Un souvenir qu’on va chérir", "Les cow-boys", "Le Bouillon"]],
+    ["f02-1", "f02-books-1", "Le Petit Prince", "Antoine de Saint-Exupéry", "https://search.worldcat.org/search?q=Le%20Petit%20Prince%20Antoine%20de%20Saint-Exup%C3%A9ry", ["Chapters 1–4", "Chapters 5–9", "Chapters 10–15", "Chapters 16–21", "Chapters 22–27"]],
+    ["f03-1", "f03-books-1", "Candide", "Voltaire", "https://search.worldcat.org/search?q=Candide%20Voltaire", ["Chapters 1–6", "Chapters 7–12", "Chapters 13–18", "Chapters 19–24", "Chapters 25–30"]],
+    ["f04-1", "f04-books-1", "L’Étranger", "Albert Camus", "https://search.worldcat.org/search?q=L%E2%80%99%C3%89tranger%20Albert%20Camus", ["Part I, chapters 1–3", "Part I, chapters 4–6", "Part II, chapters 1–3", "Part II, chapters 4–5"]],
+    ["f05-1", "f05-books-1", "Trois contes", "Gustave Flaubert", "https://search.worldcat.org/search?q=Trois%20contes%20Gustave%20Flaubert", ["Un cœur simple, opening through Virginie’s departure", "Un cœur simple, from Virginie’s departure to the end", "La Légende de saint Julien l’Hospitalier", "Hérodias"]]
+  ];
+
+  for (const [, id, , , , portions] of additionalBooks) plans[id] = portions;
+
+  function addBooks(modules) {
+    for (const module of modules) {
+      const ids = new Set(module.resources.map(resource => resource.id));
+      for (const [anchor, id, title, creator, url] of additionalBooks) {
+        if (ids.has(anchor) && !ids.has(id)) {
+          module.resources.push({ id, title, creator, url, type: 'book', note: 'Library catalog lookup. Assigned portions are in My Path.' });
+        }
+      }
+    }
+  }
+
   // Pair related resources by their stable installment IDs.
   const topicGroups = [
-    ["Close reading",["r00-3:1","r00-8:1","r00-7"],"Annotate a paragraph and explain how one word shapes your interpretation."],
-    ["Reading and note-taking",["r00-3:2","r00-4:1"]],
+    ...(typeof creativeWritingTopics === 'undefined' ? [] : creativeWritingTopics),
+    ["Levels of reading and close reading",["r00-3:1","r00-3:2","r00-8:1","r00-7"],"Annotate a paragraph and explain how one word shapes your interpretation."],
+    ["Analytical reading in practice",["r00-3:3","r00-3:4"],"Apply the analytical reading questions to a course text. Identify its main argument and explain where you agree or disagree."],
+    ["Deepening analytical reading",["r00-3:8","r00-3:5"]],
+    ["Reading and note-taking",["r00-4:1"]],
     ["Story and plot",["r01-3:1","r01-3:3"],"Outline a scene in chronological order and in the order the reader learns what happened."],
     ["Narration and point of view",["r01-6:1","r01-6:2"]],
     ["Achilles withdraws",["r02-4:1"]],
@@ -255,7 +314,16 @@ const PaideiaReading = (() => {
     ["Heidegger and being-in-the-world",["p04-b2:3","p04-b2:4","p04-1"]],
     ["Foucault on punishment and discipline",["p05-b1:1","p05-b1:2"]],
     ["Colonial violence and liberation",["p06-b1:1","p06-b1:2"]],
-    ["Beauvoir and the construction of womanhood",["p07-b1:1","p07-2:1"]]
+    ["Beauvoir and the construction of womanhood",["p07-b1:1","p07-2:1"]],
+    ["Epic homecoming and reputation", ["r02-books-1:1", "r02-2:12"]],
+    ["Dante enters the Inferno", ["r03-books-1:1", "r03-1:3"]],
+    ["Dante begins the ascent of Purgatory", ["r03-books-2:1", "r03-1:10"]],
+    ["Cervantes and the invention of Don Quixote", ["r05e-books-1:1", "r05e-1:2"]],
+    ["Gatsby and the narrator", ["r06-books-1:1", "r06-1:4"]],
+    ["Qumran and the Dead Sea Scrolls", ["g02a-books-1:1", "g02a-1"]],
+    ["Writing and deconstruction", ["p05-books-1:1", "p05-1:10"]],
+    ["The commodity and its value", ["p06-books-3:1", "p06-1"]],
+    ["Personal identity over time", ["p08-books-1:1", "p08-2:9"]]
   ];
 
   const readingLinks = {
@@ -338,7 +406,10 @@ const PaideiaReading = (() => {
       if (exercise) items.push({ id: 'exercise:' + references[0], title: exercise, type: 'exercise' });
       groups.push({ topic, items });
     }
-    for (const item of remaining.values()) {
+    const items = [...remaining.values()];
+    const isReading = item => ['book', 'drive'].includes(item.type);
+    const orderedItems = [...items.filter(isReading), ...items.filter(item => !isReading(item))];
+    for (const item of orderedItems) {
       groups.push({ topic: item.portion || item.title, items: [item] });
     }
     return groups.map(({ topic, items }) => ({
@@ -360,5 +431,5 @@ const PaideiaReading = (() => {
     return null;
   }
 
-  return { isDone, setDone, studyTopics, currentTopic };
+  return { addBooks, isDone, setDone, studyTopics, currentTopic };
 })();

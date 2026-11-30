@@ -115,6 +115,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
         <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
+        <button type="button" data-mpfilter="books" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Books</button>
         <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
       </div>
 
@@ -398,6 +399,7 @@
       const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
         group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
+        if (state.mpFilter === 'books') return r.type === 'book' || r.type === 'drive';
         if (state.mpFilter === 'completed') return PaideiaReading.isDone(state.completed, r.id);
         if (state.mpFilter === 'remaining') return !PaideiaReading.isDone(state.completed, r.id);
         return true;
@@ -466,6 +468,7 @@
       }
     });
 
+    PaideiaReading.addBooks(MODULES);
     loadState();
     renderAll();
   </script>
@@ -482,6 +485,7 @@
         gnosticism: 'open_gnosticism_degree_v1',
         philosophy: 'open_philosophy_degree_v1',
         french: 'open_french_degree_v1',
+        creativeWriting: 'open_creative_writing_degree_v1',
         assignments: 'paideia_assignments_v1'
       };
       let syncTimer = null;
@@ -496,7 +500,7 @@
       }
       function readLocalAll() {
         const out = { updatedAt: new Date().toISOString() };
-        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french', 'creativeWriting'].forEach(k => {
           try { const raw = localStorage.getItem(KEYS[k]); out[k] = raw ? JSON.parse(raw) : { completed: {}, expanded: {} }; }
           catch (e) { out[k] = { completed: {}, expanded: {} }; }
         });
@@ -506,7 +510,7 @@
       }
       function applyRemoteAll(data) {
         if (!data || typeof data !== 'object') return;
-        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french', 'creativeWriting'].forEach(k => {
           if (data[k] && typeof data[k] === 'object') { try { localStorage.setItem(KEYS[k], JSON.stringify(data[k])); } catch (e) {} }
         });
         if (data.assignments && data.assignments.completed && typeof data.assignments.completed === 'object') {

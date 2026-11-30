@@ -31,7 +31,6 @@
       </button>
       <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto text-sm font-medium" aria-label="Hub Navigation">
         <button type="button" data-hubtab="overview" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Overview</button>
-        <button type="button" data-hubtab="core" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Core</button>
         <button type="button" data-hubtab="assignments" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Assignment Tracker</button>
         <button type="button" data-hubtab="assessments" class="hub-tab px-3 py-1.5 rounded-md transition-colors whitespace-nowrap">Assessments</button>
         <span class="hidden sm:inline-block h-4 w-px bg-zinc-800 mx-1"></span>
@@ -39,6 +38,7 @@
         <a href="https://tofu-gh.github.io/paideia/gnosticism-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#a3aed9] transition-colors whitespace-nowrap">Gnosticism</a>
         <a href="https://tofu-gh.github.io/paideia/philosophy-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#d1b892] transition-colors whitespace-nowrap">Philosophy</a>
         <a href="https://tofu-gh.github.io/paideia/french-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#d6a6a3] transition-colors whitespace-nowrap">French</a>
+        <a href="./creative-writing-degree.html" class="px-2.5 py-1.5 rounded-md text-zinc-400 hover:text-[#8bc8d0] transition-colors whitespace-nowrap">Creative Writing</a>
         <button type="button" id="sync-open-btn" class="px-2.5 py-1.5 rounded-md border border-zinc-700 bg-zinc-800/80 text-xs font-mono-code text-zinc-300 hover:bg-zinc-700 transition-colors whitespace-nowrap">Sync: Local</button>
       </nav>
     </div>
@@ -50,14 +50,14 @@
       <section class="border-b border-zinc-800 pb-10">
         <p class="font-mono-code text-xs uppercase tracking-wider text-zinc-500 font-medium mb-3">Self-Paced Humanities · Deliverable-Gated · Multi-Device GitHub Sync</p>
         <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight max-w-3xl mb-4">
-          Four Independent Tracks in Literature, Gnosticism, Philosophy, and French
+          Five independent tracks in Literature, Gnosticism, Philosophy, French, and Creative Writing
         </h1>
         <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
           A unified study hub modeled on <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600 underline-offset-2 hover:text-[#d1b892] transition-colors"><em>Philosophy for Independent Scholars</em></a> and <a href="https://annagibson645-prog.github.io/religious-studies-for-brian/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 underline decoration-zinc-600 underline-offset-2 hover:text-[#a3aed9] transition-colors"><em>The Open Grimoire</em></a>. Each track advances at your own pace through curated open university courses, scholar podcasts, primary texts, and written deliverables.
         </p>
       </section>
 
-      <!-- Four Track Cards -->
+      <!-- Track Cards -->
       <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Literature -->
         <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 flex flex-col justify-between gap-6 shadow-sm">
@@ -65,7 +65,7 @@
             <span class="inline-block font-mono-code text-xs px-2.5 py-1 rounded bg-[#1a2620] text-[#97bfa9] border border-[#2f4539] mb-4">13 Parts</span>
             <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Literature</h2>
             <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-              Open Yale, HarvardX, MIT OCW, Oxford, and UPenn ModPo paired with 25 Drive Library books from Homer and Shakespeare through modernism, Borges, and Philip K. Dick.
+              Open Yale, HarvardX, MIT OCW, Oxford, and UPenn ModPo paired with 25 books from Homer and Shakespeare through modernism, Borges, and Philip K. Dick.
             </p>
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500">
@@ -154,6 +154,20 @@
             Open French →
           </a>
         </article>
+        <article class="bg-[#16181c] border border-zinc-800 rounded-xl p-5 flex flex-col justify-between gap-5">
+          <div>
+            <h2 class="font-serif-display text-2xl font-semibold text-zinc-100 mb-2">Creative Writing</h2>
+            <p class="text-sm text-zinc-400 mb-5">Read as a writer, draft fiction and nonfiction, experiment with poetry, and revise a portfolio.</p>
+            <div class="flex items-center justify-between text-xs font-mono-code text-zinc-400">
+              <span>PROGRESS</span><span id="cw-pct" class="text-[#8bc8d0]">0%</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden mt-1">
+              <div id="cw-bar" class="h-full bg-[#69a9b3]" style="width: 0%"></div>
+            </div>
+            <p id="cw-count" class="text-xs text-zinc-500 pt-1">0 completed</p>
+          </div>
+          <a href="./creative-writing-degree.html" class="block text-center py-2.5 px-4 rounded-lg bg-[#315762] hover:bg-[#3d6a76] text-white text-sm font-medium">Open Creative Writing</a>
+        </article>
       </section>
 
       <!-- Live Assignment Tracker Summary Banner -->
@@ -175,34 +189,11 @@
         </div>
       </section>
 
-      <button type="button" data-hubtab="core" class="text-zinc-200 underline">Core workflow &amp; foundations →</button>
-    </div>
-
-    <div id="view-core" class="hub-view hidden space-y-6">
-      <section class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 space-y-4">
-        <h1 class="font-serif-display text-3xl font-semibold text-zinc-100">Core</h1>
-        <h2 class="font-serif-display text-xl font-semibold text-zinc-100">Notes workflow</h2>
-        <ol class="list-decimal pl-5 space-y-2 text-sm text-zinc-300">
-          <li><strong>Capture with Neo.</strong> Write the source title, page or passage, and date on each page. Export a page image or PDF from your Neo app.</li>
-          <li><strong>Stage in Obsidian.</strong> Put the original export in <code>Paideia/Inbox</code> in your current vault. Include the title, track, source locator, and target language when you want a translation.</li>
-          <li><strong>Transcribe or translate in Claude.</strong> Provide the exported page and the source and target languages. Keep the transcription and any translation in separate sections of the source note in <code>Paideia/Sources</code>.</li>
-          <li><strong>Verify and file.</strong> Compare the output with the original, check quotations and page references, and link any concept notes back to the verified capture.</li>
-        </ol>
-        <div class="flex flex-wrap items-center gap-3 text-sm">
-          <a href="https://claude.ai/" class="text-zinc-200 underline">Open Claude</a>
-          <button type="button" data-copy-target="core-claude-prompt" class="copy-prompt-btn px-2.5 py-1 rounded-md bg-zinc-200 text-zinc-950 text-xs font-semibold">Copy Prompt</button>
-        </div>
-        <pre id="core-claude-prompt" class="text-xs font-mono-code text-zinc-300 bg-[#0e0f11] border border-zinc-800 rounded-lg p-3.5 whitespace-pre-wrap leading-relaxed">Transcribe the attached handwritten notes in [source language], keeping headings, line breaks, and source markers. Mark unclear wording as [illegible] or [uncertain: …]. If the languages differ, provide a separate translation into [target language]. Keep quotations distinct from my commentary. Preserve page and passage references, flag missing or unclear references, and list anything I should verify against the original.</pre>
-      </section>
-      <div id="core-assignments-container" class="space-y-6"></div>
       <!-- Workspace Reference Links -->
       <section class="bg-[#16181c] border border-zinc-800 rounded-xl p-6">
         <h2 class="font-serif-display text-xl font-semibold text-zinc-100 mb-2">Reference Documents &amp; Portals</h2>
         <p class="text-sm text-zinc-400 mb-4">Curriculum references, manuscripts, and book inventory.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
-          <a href="https://drive.google.com/drive/folders/1J7ahEqSzyBYwduAJSrQme3iRyJkCU12J" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Personal Curriculum (Drive) →</a>
-          <a href="https://docs.google.com/document/d/1bieMa2OKNaBzM0xSxRkKadtzVhEF-EdjLFVIkSk1-9s/edit?usp=drivesdk&ouid=105231484633061774104" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Google Doc Tracker →</a>
-          <a href="https://docs.google.com/document/d/1TYo-n0WGquugvDz8y9YAXb8VO7oTFZA_u26-nnE0Ut8/edit?usp=drivesdk&ouid=105231484633061774104" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Book &amp; Edition Checklist →</a>
           <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 text-zinc-200 font-medium transition-colors">Philosophy Publics →</a>
         </div>
       </section>
@@ -271,6 +262,7 @@
         <button type="button" data-stage="part2" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Part II</button>
         <button type="button" data-stage="part3" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Part III</button>
         <button type="button" data-stage="part4" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Part IV</button>
+        <button type="button" data-stage="creative-writing" class="stage-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Creative Writing</button>
       </div>
 
       <div id="assignments-container" class="space-y-6"></div>
@@ -419,13 +411,15 @@
 
   <script src="./literature-courses.js"></script>
   <script src="./track-courses.js"></script>
+  <script src="./creative-writing.js"></script>
   <script src="./reading-plan.js"></script>
   <script>
     const TRACKS = [
       { key: 'open_lit_degree_v1', pctId: 'lit-pct', barId: 'lit-bar', countId: 'lit-count' },
       { key: 'open_gnosticism_degree_v1', pctId: 'gno-pct', barId: 'gno-bar', countId: 'gno-count' },
       { key: 'open_philosophy_degree_v1', pctId: 'phi-pct', barId: 'phi-bar', countId: 'phi-count' },
-      { key: 'open_french_degree_v1', pctId: 'fre-pct', barId: 'fre-bar', countId: 'fre-count' }
+      { key: 'open_french_degree_v1', pctId: 'fre-pct', barId: 'fre-bar', countId: 'fre-count' },
+      { key: 'open_creative_writing_degree_v1', pctId: 'cw-pct', barId: 'cw-bar', countId: 'cw-count' }
     ];
 
     const ASSIGNMENT_GROUPS = [
@@ -433,23 +427,9 @@
         id: 'prelaunch',
         title: 'Setup & Infrastructure',
         items: [
-          { id: 'a-pre-1', unit: 'Setup', track: 'Core', title: 'NYPL Library Card & Remote Database Access', readings: 'NYPL online portal', words: 0, url: 'https://www.nypl.org/help/library-card', defaultDone: true },
-          { id: 'a-pre-2', unit: 'Setup', track: 'Core', title: 'Register Persistent Researcher Identifier (ORCID iD)', readings: 'ORCID registry', words: 0, url: 'https://orcid.org/', defaultDone: true },
           { id: 'a-pre-3', unit: 'Setup', track: 'Gnosticism', title: 'Enroll in Johannite School', readings: 'Apostolic Johannite Church', words: 0, url: 'https://www.johannite.org/learn/', defaultDone: true },
           { id: 'a-pre-4', unit: 'Setup', track: 'French', title: 'Start Lingvist French Vocabulary Drills', readings: 'Daily French vocabulary bridge', words: 0, url: 'https://lingvist.com/course/learn-french-online/', defaultDone: true },
           { id: 'a-pre-5', unit: 'Setup', track: 'French', title: 'Select & acquire A1/A2 French textbook', readings: 'Complete French All-in-One, Grammaire progressive (A1), or French for Reading', words: 0, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
-          { id: 'a-pre-6', unit: 'Setup', track: 'Core', title: 'Test-print 1 sheet of 4-up 3×5 Ncode cards', readings: 'Test at 100% Actual Size before bulk printing', words: 0, url: 'https://drive.google.com/drive/folders/1J7ahEqSzyBYwduAJSrQme3iRyJkCU12J', defaultDone: false },
-          { id: 'a-core-claude', unit: 'Test capture', track: 'Core', title: 'Process one Neo smartpen page end to end', readings: 'Stage it in Paideia/Inbox, transcribe or translate it in Claude, then verify against the original before filing the source note.', words: 0, url: 'https://claude.ai/', defaultDone: false }
-        ]
-      },
-      {
-        id: 'gate0',
-        title: 'Foundations: Academic Writing & Reading Craft',
-        items: [
-          { id: 'a-g0-1', unit: 'Sprint I', track: 'Core', title: '10 standalone concept notes in your own words', readings: 'How to Take Smart Notes (Intro, Chs. 1–4, 10–12); How to Read a Book (Chs. 6–11). Link each Obsidian concept note to its verified source note and exact source locator.', words: 0, url: 'https://tofu-gh.github.io/paideia/literature-degree.html', defaultDone: false },
-          { id: 'a-g0-2', unit: 'Sprint II', track: 'Core', title: '600-word critical précis (fair summary + focused claim + 2 unpacked quotes)', readings: 'They Say / I Say (Chs. 1–7); John 1:1–18 or Thunder, Perfect Mind', words: 600, url: 'https://drive.google.com/file/d/14pZBaVbivn37LDQHqMZyMnV21vDseZS6/view?usp=drivesdk', defaultDone: false },
-          { id: 'a-g0-3', unit: 'Sprint III', track: 'Core', title: '1,200-word mini-research essay with 6–8 SBL footnotes & bibliography', readings: 'The Craft of Research (Parts II–III); SBL Student Supplement', words: 1200, url: 'https://drive.google.com/file/d/1YkiegoO9BXpOdNSw-xfBubAJX3NAAxrG/view?usp=drivesdk', defaultDone: false },
-          { id: 'a-g0-4', unit: 'Sprint IV', track: 'Core', title: '1,500-word polished comparative practice essay (SBL cited)', readings: 'Short comparative pairing (e.g., Gen 1–3 vs. Hypostasis of the Archons, or Barry lens on Borges)', words: 1500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
         ]
       },
       {
@@ -493,7 +473,8 @@
           { id: 'a-y4-4', unit: 'Section IV.4', track: 'French', title: '3,100-word BCNH Critical Commentary Comparison', readings: 'Université Laval BCNH Textes 5, 21, 32', words: 3100, url: 'https://tofu-gh.github.io/paideia/french-degree.html', defaultDone: false },
           { id: 'a-y4-5', unit: 'Section IV.5', track: 'Gnosticism', title: 'Two 750-word Synthesis Notes (1,500 words — Complete Bible Sweep)', readings: 'Psalms, Eccl, Song of Solomon, General NT; Deuterocanonicals & 1 Enoch', words: 1500, url: 'https://tofu-gh.github.io/paideia/gnosticism-degree.html', defaultDone: false }
         ]
-      }
+      },
+      { id: 'creative-writing', title: 'Creative Writing Studio', items: creativeWritingAssignments }
     ];
 
     const ASSIGN_STORAGE_KEY = 'paideia_assignments_v1';
@@ -525,10 +506,11 @@
         Literature: 'bg-[#1a2620] text-[#97bfa9] border-[#2f4539]',
         Gnosticism: 'bg-[#1c2030] text-[#a3aed9] border-[#303752]',
         Philosophy: 'bg-[#262018] text-[#d1b892] border-[#453928]',
-        French: 'bg-[#291a1a] text-[#d6a6a3] border-[#472e2e]',
-        Core: 'bg-zinc-800/80 text-zinc-300 border-zinc-700'
+        'Creative Writing': 'bg-[#192a30] text-[#8bc8d0] border-[#385a63]',
+      French: 'bg-[#291a1a] text-[#d6a6a3] border-[#472e2e]',
+        default: 'bg-zinc-800/80 text-zinc-300 border-zinc-700'
       };
-      return map[track] || map.Core;
+      return map[track] || map.default;
     }
 
     function syncHubProgress() {
@@ -555,7 +537,7 @@
 
     function updateAssignmentStats() {
       const items = ASSIGNMENT_GROUPS.flatMap(group => group.items);
-      for (const [prefix, list] of [['ov', items], ['as', items.filter(item => item.track !== 'Core')]]) {
+      for (const [prefix, list] of [['ov', items], ['as', items]]) {
         const done = list.filter(item => hubState.completed[item.id]);
         const words = rows => rows.reduce((sum, item) => sum + item.words, 0).toLocaleString();
         const countPrefix = prefix === 'ov' ? 'ov-assign' : 'as';
@@ -591,12 +573,9 @@
     }
 
     function renderAssignments() {
-      const filteredGroups = (isCore, stage) => ASSIGNMENT_GROUPS
-        .filter(group => stage === 'all' || group.id === stage)
-        .map(group => ({ ...group, items: group.items.filter(item => (item.track === 'Core') === isCore) }))
-        .filter(group => group.items.length);
-      document.getElementById('core-assignments-container').innerHTML = renderAssignmentGroups(filteredGroups(true, 'all'));
-      document.getElementById('assignments-container').innerHTML = renderAssignmentGroups(filteredGroups(false, hubState.stageFilter));
+      const groups = ASSIGNMENT_GROUPS.filter(group =>
+        hubState.stageFilter === 'all' || group.id === hubState.stageFilter);
+      document.getElementById('assignments-container').innerHTML = renderAssignmentGroups(groups);
     }
 
     function renderAssignmentGroups(groups) {
@@ -618,7 +597,7 @@
                       <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
                           <span class="font-mono-code text-xs text-zinc-400">${it.unit}</span>
-                          <a href="${it.url}" target="${it.url.startsWith('https://tofu-gh.github.io') ? '_self' : '_blank'}" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-zinc-300'} underline decoration-zinc-700 underline-offset-2">${it.title}</a>
+                          <a href="${it.url}" target="${(it.url.startsWith('https://tofu-gh.github.io') || it.url.startsWith('./')) ? '_self' : '_blank'}" rel="noopener noreferrer" class="text-sm font-medium ${checked ? 'line-through text-zinc-500' : 'text-zinc-100 hover:text-zinc-300'} underline decoration-zinc-700 underline-offset-2">${it.title}</a>
                           <span class="text-[11px] font-medium px-2 py-0.5 rounded border ${trackBadge(it.track)}">${it.track}</span>
                           ${it.words > 0 ? `<span class="font-mono-code text-[11px] text-zinc-400">${it.words.toLocaleString()}w</span>` : ''}
                         </div>
@@ -645,7 +624,6 @@
       if (e.target.closest('#assign-reset-cancel')) { document.getElementById('assign-reset-box').classList.add('hidden'); return; }
       if (e.target.closest('#assign-reset-confirm')) {
         for (const item of ASSIGNMENT_GROUPS.flatMap(group => group.items)) {
-          if (item.track === 'Core') continue;
           if (item.defaultDone) hubState.completed[item.id] = true;
           else delete hubState.completed[item.id];
         }
@@ -684,10 +662,10 @@
           { id: 'r00-7', title: 'ENGL 300 Lecture 1: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300/lecture-1', note: 'Filmed Yale lecture on what literature is and how to read critically' },
           { id: 'r00-8', title: 'Crash Course Literature (45 videos)', creator: 'CrashCourse (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=MSYw502dJNY&list=PL8dPuuaLjXtOeEc9ME62zTfqc0h6Pe8vb', note: 'Four seasons, starting with How and Why We Read' },
           { id: 'r00-2', title: 'Free Online English Literature & Creative Writing Courses', creator: 'The Open University (OpenLearn)', type: 'mooc', url: 'https://www.open.edu/openlearn/education-development/university-ready/free-online-english-literature-creative-writing-courses', note: 'Critical reading & creative writing refresher modules' },
-          { id: 'r00-3', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'drive', url: 'https://drive.google.com/file/d/1NNDPwIoO0B3HDmq8fP7UrAhi8GI0kHu9/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r00-4', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'drive', url: 'https://drive.google.com/file/d/1MKaC9YQr2NdmkNiD5wbGXJQQq5RJRHdC/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r00-5', title: '"They Say / I Say": The Moves That Matter in Academic Writing', creator: 'Gerald Graff & Cathy Birkenstein', type: 'drive', url: 'https://drive.google.com/file/d/14pZBaVbivn37LDQHqMZyMnV21vDseZS6/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r00-6', title: 'The Craft of Research (5th ed.)', creator: 'Wayne C. Booth et al.', type: 'drive', url: 'https://drive.google.com/file/d/1YkiegoO9BXpOdNSw-xfBubAJX3NAAxrG/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' }
+          { id: 'r00-3', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Read%20a%20Book', note: 'Public catalog search' },
+          { id: 'r00-4', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Take%20Smart%20Notes', note: 'Public catalog search' },
+          { id: 'r00-5', title: '"They Say / I Say": The Moves That Matter in Academic Writing', creator: 'Gerald Graff & Cathy Birkenstein', type: 'book', url: 'https://search.worldcat.org/search?q=%22They%20Say%20/%20I%20Say%22%3A%20The%20Moves%20That%20Matter%20in%20Academic%20Writing', note: 'Public catalog search' },
+          { id: 'r00-6', title: 'The Craft of Research (5th ed.)', creator: 'Wayne C. Booth et al.', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Craft%20of%20Research%20%285th%20ed.%29', note: 'Public catalog search' }
         ]
       },
       {
@@ -698,11 +676,11 @@
         deliverable: '3,000-word Narratology & Craft Portfolio (2,000w formalist essay + 1,000w original prose scene)',
         resources: [
           { id: 'r01-1', title: '21L.003: Introduction to Fiction', creator: 'MIT OpenCourseWare (Dr. Wyn Kelley)', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/', note: 'Undergraduate seminar syllabus on narrative structure and comparative fiction' },
-          { id: 'r01-2', title: 'The Art of Fiction', creator: 'David Lodge', type: 'drive', url: 'https://drive.google.com/file/d/1QUWkRJUGMgQj8z34nsOaRlybCbWCM6jd/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r01-3', title: 'Aspects of the Novel', creator: 'E.M. Forster', type: 'drive', url: 'https://drive.google.com/file/d/1PQ9IOmv0qX7JqQ2n3YO3geRkdGA08hd1/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r01-4', title: 'Steering the Craft', creator: 'Ursula K. Le Guin', type: 'drive', url: 'https://drive.google.com/file/d/1cX5ke08e8aFTAm3A2zaWVukW0sG1Hryu/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r01-5', title: 'How to Read Literature Like a Professor', creator: 'Thomas C. Foster', type: 'drive', url: 'https://drive.google.com/file/d/1ABAO_HgOQ7nLhxthBd-krgaSGLEqq2Pq/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r01-6', title: 'How Fiction Works', creator: 'James Wood', type: 'drive', url: 'https://drive.google.com/file/d/1UDXIbhxIIHrZfsntw03PyMflhHtCjswc/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r01-2', title: 'The Art of Fiction', creator: 'David Lodge', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Art%20of%20Fiction', note: 'Public catalog search' },
+          { id: 'r01-3', title: 'Aspects of the Novel', creator: 'E.M. Forster', type: 'book', url: 'https://search.worldcat.org/search?q=Aspects%20of%20the%20Novel', note: 'Public catalog search' },
+          { id: 'r01-4', title: 'Steering the Craft', creator: 'Ursula K. Le Guin', type: 'book', url: 'https://search.worldcat.org/search?q=Steering%20the%20Craft', note: 'Public catalog search' },
+          { id: 'r01-5', title: 'How to Read Literature Like a Professor', creator: 'Thomas C. Foster', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Read%20Literature%20Like%20a%20Professor', note: 'Public catalog search' },
+          { id: 'r01-6', title: 'How Fiction Works', creator: 'James Wood', type: 'book', url: 'https://search.worldcat.org/search?q=How%20Fiction%20Works', note: 'Public catalog search' },
           { id: 'r01-7', title: 'Mimesis: The Representation of Reality in Western Literature', creator: 'Erich Auerbach', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Princeton 50th anniversary ed.)' }
         ]
       },
@@ -716,8 +694,8 @@
           { id: 'r02-1', title: 'Ancient Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/ancient-masterpieces-world-literature', note: 'Free audit: Gilgamesh, Homer, and world epics' },
           { id: 'r02-7', title: '21L.422: Tragedy (Sophocles, Euripides, Nietzsche, Ibsen)', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-422-tragedy-fall-2002/pages/readings/', note: 'Full reading sequence: Antigone, Oedipus Rex, Hippolytus, Birth of Tragedy' },
           { id: 'r02-2', title: 'Literature and History Podcast (Ancient Sequence)', creator: 'Doug Metzger', type: 'podcast', url: 'https://literatureandhistory.com/', note: 'Chronological scholarly audio history with full transcripts' },
-          { id: 'r02-4', title: 'The Iliad (trans. Richmond Lattimore)', creator: 'Homer', type: 'drive', url: 'https://drive.google.com/file/d/1klsfbQ1frT8Ke4toB4od6QpPjF1zKkTE/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r02-5', title: 'A Companion to the Iliad', creator: 'Malcolm M. Willcock', type: 'drive', url: 'https://drive.google.com/file/d/1c-_ICV99TuKupcZRUSusvrTjqYj4m3vl/view?usp=drivesdk', note: 'Currently in [Duplicates to Delete] — move to Literary Criticism' },
+          { id: 'r02-4', title: 'The Iliad (trans. Richmond Lattimore)', creator: 'Homer', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Iliad%20%28trans.%20Richmond%20Lattimore%29', note: 'Public catalog search' },
+          { id: 'r02-5', title: 'A Companion to the Iliad', creator: 'Malcolm M. Willcock', type: 'book', url: 'https://search.worldcat.org/search?q=A%20Companion%20to%20the%20Iliad', note: 'Public catalog search' },
           { id: 'r02-6', title: 'Anatomy of Criticism & The Great Code', creator: 'Northrop Frye', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Princeton / Harcourt)' }
         ]
       },
@@ -770,10 +748,10 @@
         deliverable: '3,500-word Romantic Monstrosity & Realist Voice Essay',
         resources: [
           { id: 'r04-1', title: '21L.471: Major English Novels', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-471-major-english-novels-spring-2009/', note: 'Syllabus & readings on the arc of the English novel' },
-          { id: 'r04-3', title: 'Pride and Prejudice', creator: 'Jane Austen', type: 'drive', url: 'https://drive.google.com/file/d/1QxXug0CwzonKWQUMDSN2oMlEGKjbJPYR/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r04-4', title: 'Madame Bovary (trans. Lydia Davis)', creator: 'Gustave Flaubert', type: 'drive', url: 'https://drive.google.com/file/d/1v2c3y84FgybnOT75AgKFpnWoGlZpyDq8/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r04-5', title: 'Jane Eyre', creator: 'Charlotte Brontë', type: 'drive', url: 'https://drive.google.com/file/d/1pJGr8bLYuv1Yz3zY00U9DdMxdxqC_i-O/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r04-6', title: 'Frankenstein (1831 Delphi Classics)', creator: 'Mary Shelley', type: 'drive', url: 'https://drive.google.com/file/d/1uVsN_7b0HF7gk_wh7pn-xlyMU8ZElp8v/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r04-3', title: 'Pride and Prejudice', creator: 'Jane Austen', type: 'book', url: 'https://search.worldcat.org/search?q=Pride%20and%20Prejudice', note: 'Public catalog search' },
+          { id: 'r04-4', title: 'Madame Bovary (trans. Lydia Davis)', creator: 'Gustave Flaubert', type: 'book', url: 'https://search.worldcat.org/search?q=Madame%20Bovary%20%28trans.%20Lydia%20Davis%29', note: 'Public catalog search' },
+          { id: 'r04-5', title: 'Jane Eyre', creator: 'Charlotte Brontë', type: 'book', url: 'https://search.worldcat.org/search?q=Jane%20Eyre', note: 'Public catalog search' },
+          { id: 'r04-6', title: 'Frankenstein (1831 Delphi Classics)', creator: 'Mary Shelley', type: 'book', url: 'https://search.worldcat.org/search?q=Frankenstein%20%281831%20Delphi%20Classics%29', note: 'Public catalog search' },
           { id: 'r04-7', title: 'The Complete Poetry and Prose of William Blake', creator: 'David V. Erdman (ed.)', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (University of California Press rev. ed.)' }
         ]
       },
@@ -786,9 +764,9 @@
         resources: [
           { id: 'r05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: '26 full Yale lectures: New Criticism, Semiotics, Deconstruction, Feminism' },
           { id: 'r05-2', title: '21L.451: Introduction to Literary Theory', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-451-introduction-to-literary-theory-fall-2014/', note: 'MIT undergraduate theory syllabus & readings' },
-          { id: 'r05-3', title: 'Beginning Theory', creator: 'Peter Barry', type: 'drive', url: 'https://drive.google.com/file/d/1wK_o3CJztPYOmaASbmC7Qp4fmlljWIId/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r05-4', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1Ciz_Eq0dROkTwYl2c4737uCjjlOjafHL/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r05-5', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'drive', url: 'https://drive.google.com/file/d/1StQ8M-xPcrNVUWxKsGd7zJkcWqro6oVp/view?usp=drivesdk', note: 'Library / Non-Fiction / Philosophy & Stoicism' },
+          { id: 'r05-3', title: 'Beginning Theory', creator: 'Peter Barry', type: 'book', url: 'https://search.worldcat.org/search?q=Beginning%20Theory', note: 'Public catalog search' },
+          { id: 'r05-4', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'book', url: 'https://search.worldcat.org/search?q=A%20Room%20of%20One%27s%20Own', note: 'Public catalog search' },
+          { id: 'r05-5', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'book', url: 'https://search.worldcat.org/search?q=Simulacra%20and%20Simulation', note: 'Public catalog search' },
           { id: 'r05-6', title: 'The Madwoman in the Attic', creator: 'Sandra M. Gilbert & Susan Gubar', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Yale University Press, 2nd ed.)' }
         ]
       },
@@ -802,12 +780,12 @@
           { id: 'r06-1', title: 'AMST 246: Hemingway, Fitzgerald, Faulkner', creator: 'Open Yale Courses (Prof. Wai Chee Dimock)', type: 'video', url: 'https://oyc.yale.edu/american-studies/amst-246', note: 'Includes full Yale lectures on Faulkner and The Sound and the Fury' },
           { id: 'r06-2', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Modernism, Flaubert, Baudelaire, Nietzsche, and cultural crisis' },
           { id: 'r06-10', title: 'The Modern and the Postmodern (Part 2)', creator: 'Wesleyan University', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-2', note: 'Continuation of Part 1' },
-          { id: 'r06-3', title: 'Crime and Punishment', creator: 'Fyodor Dostoevsky', type: 'drive', url: 'https://drive.google.com/file/d/1lbC9iUnhtoKmB3r68nDDsH-PGoTI_FJ6/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-4', title: 'Heart of Darkness', creator: 'Joseph Conrad', type: 'drive', url: 'https://drive.google.com/file/d/1WZJ44lDRLcWeb5QiytBDG5hOuWCZrTAa/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-5', title: 'Things Fall Apart', creator: 'Chinua Achebe', type: 'drive', url: 'https://drive.google.com/file/d/1nlSWKjItoErn4Oru402644n1_Va6yuFi/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-6', title: 'The Metamorphosis', creator: 'Franz Kafka', type: 'drive', url: 'https://drive.google.com/file/d/1oCKhXHTNEU8ihPHJ1YcDqlnajcU5ycYN/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-7', title: 'Mrs. Dalloway', creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1SnRfN8wpSCh4pP835cQZ0Tt2b3TFKoZb/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-8', title: 'The Sound and the Fury', creator: 'William Faulkner', type: 'drive', url: 'https://drive.google.com/file/d/1yvflcNLmrEQj5yvGDnYYDmzgI-U-XtTs/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r06-3', title: 'Crime and Punishment', creator: 'Fyodor Dostoevsky', type: 'book', url: 'https://search.worldcat.org/search?q=Crime%20and%20Punishment', note: 'Public catalog search' },
+          { id: 'r06-4', title: 'Heart of Darkness', creator: 'Joseph Conrad', type: 'book', url: 'https://search.worldcat.org/search?q=Heart%20of%20Darkness', note: 'Public catalog search' },
+          { id: 'r06-5', title: 'Things Fall Apart', creator: 'Chinua Achebe', type: 'book', url: 'https://search.worldcat.org/search?q=Things%20Fall%20Apart', note: 'Public catalog search' },
+          { id: 'r06-6', title: 'The Metamorphosis', creator: 'Franz Kafka', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Metamorphosis', note: 'Public catalog search' },
+          { id: 'r06-7', title: 'Mrs. Dalloway', creator: 'Virginia Woolf', type: 'book', url: 'https://search.worldcat.org/search?q=Mrs.%20Dalloway', note: 'Public catalog search' },
+          { id: 'r06-8', title: 'The Sound and the Fury', creator: 'William Faulkner', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Sound%20and%20the%20Fury', note: 'Public catalog search' },
           { id: 'r06-9', title: "Problems of Dostoevsky's Poetics & Culture and Imperialism", creator: 'Mikhail Bakhtin & Edward Said', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
         ]
       },
@@ -832,9 +810,9 @@
         resources: [
           { id: 'r08-1', title: 'Modern Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/modern-masterpieces-world-literature', note: 'Free audit: Enlightenment to global contemporary literature' },
           { id: 'r08-2', title: 'ENGL 291: The American Novel Since 1945', creator: 'Open Yale Courses (Prof. Amy Hungerford)', type: 'video', url: 'https://oyc.yale.edu/english/engl-291', note: '26 full Yale lectures on O\'Connor, Nabokov, Pynchon, Morrison, McCarthy' },
-          { id: 'r08-3', title: 'One Hundred Years of Solitude', creator: 'Gabriel García Márquez', type: 'drive', url: 'https://drive.google.com/file/d/1iyryn_zEQ4MUgXfIDwTvyzyrpdLvInm3/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r08-4', title: 'Ficciones', creator: 'Jorge Luis Borges', type: 'drive', url: 'https://drive.google.com/file/d/1s_gCt17rJhellnzU4cPiJGWtcOLgwlMp/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r08-5', title: 'VALIS', creator: 'Philip K. Dick', type: 'drive', url: 'https://drive.google.com/file/d/17TfmffG8XMlo7fJg-WuhEdOZnvX6Sg5O/view?usp=drivesdk', note: 'Library / Fiction / Science Fiction' },
+          { id: 'r08-3', title: 'One Hundred Years of Solitude', creator: 'Gabriel García Márquez', type: 'book', url: 'https://search.worldcat.org/search?q=One%20Hundred%20Years%20of%20Solitude', note: 'Public catalog search' },
+          { id: 'r08-4', title: 'Ficciones', creator: 'Jorge Luis Borges', type: 'book', url: 'https://search.worldcat.org/search?q=Ficciones', note: 'Public catalog search' },
+          { id: 'r08-5', title: 'VALIS', creator: 'Philip K. Dick', type: 'book', url: 'https://search.worldcat.org/search?q=VALIS', note: 'Public catalog search' },
           { id: 'r08-7', title: 'The Divine Invasion', creator: 'Philip K. Dick', type: 'book', url: 'https://www.loa.org/books/305-valis-amp-later-novels/', note: 'VALIS trilogy, book 2' },
           { id: 'r08-8', title: 'The Transmigration of Timothy Archer', creator: 'Philip K. Dick', type: 'book', url: 'https://www.loa.org/books/305-valis-amp-later-novels/', note: 'VALIS trilogy, book 3' },
           { id: 'r08-6', title: 'Myth and Archive, Borges and the Kabbalah & High Weirdness', creator: 'Echevarría, Alazraki & Erik Davis', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
@@ -872,11 +850,11 @@
         resources: [
           { id: 'g00-1', title: 'Johannite School (3 Core Courses)', creator: 'Apostolic Johannite Church', type: 'mooc', url: 'https://www.johannite.org/learn/', note: 'Foundational seminary preparation coursework' },
           { id: 'g00-2', title: 'Student Supplement for The SBL Handbook of Style', creator: 'Society of Biblical Literature', type: 'archive', url: 'https://www.svots.edu/sites/default/files/sblhsrevised2_09.pdf', note: 'Free PDF citation standard for all papers' },
-          { id: 'g00-3', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'drive', url: 'https://drive.google.com/file/d/1MKaC9YQr2NdmkNiD5wbGXJQQq5RJRHdC/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'g00-4', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'drive', url: 'https://drive.google.com/file/d/1NNDPwIoO0B3HDmq8fP7UrAhi8GI0kHu9/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'g00-5', title: '"They Say / I Say" & The Craft of Research', creator: 'Graff/Birkenstein & Booth et al.', type: 'drive', url: 'https://drive.google.com/file/d/14pZBaVbivn37LDQHqMZyMnV21vDseZS6/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'g00-6', title: 'Gnosticism: New Light on the Ancient Tradition of Inner Knowing', creator: 'Stephan A. Hoeller', type: 'drive', url: 'https://drive.google.com/file/d/1WU0oJEjb3Pq3SEMpNvh5m6AL0a_J5Yfy/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' },
-          { id: 'g00-7', title: 'Gnostic Religion in Antiquity', creator: 'Roelof van den Broek', type: 'drive', url: 'https://drive.google.com/file/d/1ddL3vheZ8eLoybgqWQeedZkkSxwjjZcS/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' }
+          { id: 'g00-3', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Take%20Smart%20Notes', note: 'Public catalog search' },
+          { id: 'g00-4', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Read%20a%20Book', note: 'Public catalog search' },
+          { id: 'g00-5', title: '"They Say / I Say" & The Craft of Research', creator: 'Graff/Birkenstein & Booth et al.', type: 'book', url: 'https://search.worldcat.org/search?q=%22They%20Say%20/%20I%20Say%22%20%26%20The%20Craft%20of%20Research', note: 'Public catalog search' },
+          { id: 'g00-6', title: 'Gnosticism: New Light on the Ancient Tradition of Inner Knowing', creator: 'Stephan A. Hoeller', type: 'book', url: 'https://search.worldcat.org/search?q=Gnosticism%3A%20New%20Light%20on%20the%20Ancient%20Tradition%20of%20Inner%20Knowing', note: 'Public catalog search' },
+          { id: 'g00-7', title: 'Gnostic Religion in Antiquity', creator: 'Roelof van den Broek', type: 'book', url: 'https://search.worldcat.org/search?q=Gnostic%20Religion%20in%20Antiquity', note: 'Public catalog search' }
         ]
       },
       {
@@ -887,7 +865,7 @@
         deliverable: 'Two 1,000w Exegesis Dossiers (Creation/Wisdom & Theodicy/Isaiah) + canonical synthesis notes',
         resources: [
           { id: 'g01-1', title: 'RLST 145: Introduction to the Old Testament (Hebrew Bible)', creator: 'Open Yale Courses (Prof. Christine Hayes)', type: 'video', url: 'https://oyc.yale.edu/religious-studies/rlst-145', note: '24 full Yale lectures on Genesis, Wisdom, Prophecy, and Apocalypticism' },
-          { id: 'g01-2', title: 'The SBL Study Bible (NRSVue)', creator: 'Society of Biblical Literature', type: 'drive', url: 'https://drive.google.com/file/d/1y2SHk6_kpAL9pYw0852bce5m2QACXTfE/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' }
+          { id: 'g01-2', title: 'The SBL Study Bible (NRSVue)', creator: 'Society of Biblical Literature', type: 'book', url: 'https://search.worldcat.org/search?q=The%20SBL%20Study%20Bible%20%28NRSVue%29', note: 'Public catalog search' }
         ]
       },
       {
@@ -897,7 +875,7 @@
         description: 'Bridge the Hebrew Bible and Nag Hammadi through 1 Enoch, Philo of Alexandria, and the Dead Sea Scrolls.',
         deliverable: '1,000w Apocalyptic & Enochic Ascent Dossier',
         resources: [
-          { id: 'g01-3', title: '1 Enoch: The Hermeneia Translation', creator: 'George W.E. Nickelsburg & James C. VanderKam', type: 'drive', url: 'https://drive.google.com/file/d/1aHmrGE3wEiWRDh8camBoDt1dSh7G9Mf4/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' },
+          { id: 'g01-3', title: '1 Enoch: The Hermeneia Translation', creator: 'George W.E. Nickelsburg & James C. VanderKam', type: 'book', url: 'https://search.worldcat.org/search?q=1%20Enoch%3A%20The%20Hermeneia%20Translation', note: 'Public catalog search' },
           { id: 'g02a-1', title: 'The Dead Sea Scrolls & Nag Hammadi Library (with Prof. Dylan Burns)', creator: 'ESOTERICA (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=DA1ShMHbjzU', note: 'Scholarly comparison of Qumran apocalypticism and Nag Hammadi' },
           { id: 'g02a-2', title: 'SHWEP Episode 57: The Esoteric Philo', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/the-esoteric-philo/', note: 'Philo of Alexandria, Middle Platonism, and Logos theology' }
         ]
@@ -923,9 +901,9 @@
         resources: [
           { id: 'g03-1', title: 'ESOTERICA: Gnosticism & Nag Hammadi Series', creator: 'Dr. Justin Sledge (YouTube)', type: 'video', url: 'https://www.youtube.com/@TheEsotericaChannel/videos', note: 'Scholarly lectures on Sethianism, Valentinianism, Gospel of Judas, and Hermetica' },
           { id: 'g04n-1', title: 'SHWEP Episode 118: Dylan Burns on Sethian Gnosticism', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/dylan-burns-on-sethian-gnosticism/', note: 'Deep dive into Sethian Platonizing treatises and ritual' },
-          { id: 'g03-2', title: 'The Nag Hammadi Scriptures (Revised ed.)', creator: 'Marvin Meyer (ed.)', type: 'drive', url: 'https://drive.google.com/file/d/1bDJXiCqfZ00OMvsLysLyzAuFldy1Cgp0/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' },
-          { id: 'g03-3', title: 'The Nag Hammadi Library (EPUB)', creator: 'James M. Robinson (ed.)', type: 'drive', url: 'https://drive.google.com/file/d/1KX3dC_Pbo6hjsjoCKPIt6UxmeSyzVMpx/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' },
-          { id: 'g03-4', title: 'The Gnostic Scriptures', creator: 'Bentley Layton & David Brakke', type: 'drive', url: 'https://drive.google.com/file/d/1SEssGsHBlagC_L1TbhvBvrxLYJYAzaBj/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' },
+          { id: 'g03-2', title: 'The Nag Hammadi Scriptures (Revised ed.)', creator: 'Marvin Meyer (ed.)', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Nag%20Hammadi%20Scriptures%20%28Revised%20ed.%29', note: 'Public catalog search' },
+          { id: 'g03-3', title: 'The Nag Hammadi Library (EPUB)', creator: 'James M. Robinson (ed.)', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Nag%20Hammadi%20Library%20%28EPUB%29', note: 'Public catalog search' },
+          { id: 'g03-4', title: 'The Gnostic Scriptures', creator: 'Bentley Layton & David Brakke', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Gnostic%20Scriptures', note: 'Public catalog search' },
           { id: 'g03-5', title: 'The Gnosis Archive (Nag Hammadi Library)', creator: 'Gnosis.org', type: 'archive', url: 'http://www.gnosis.org/naghamm/nhl.html', note: 'Free online cross-reference archive' }
         ]
       },
@@ -937,7 +915,7 @@
         deliverable: '3,500-word Polemical-Rhetorical Analysis Essay (shared with Part VII)',
         resources: [
           { id: 'g04-1', title: 'SHWEP: Secret History of Western Esotericism Podcast', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Selected episodes on Gnosticism and second-century Christian debates' },
-          { id: 'g04-2', title: 'Refutation of All Heresies', creator: 'Hippolytus of Rome (trans. M. David Litwa)', type: 'drive', url: 'https://drive.google.com/file/d/1oMyNSpkdN0bgeiCuuqvjBULbDG8n1-Iz/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' },
+          { id: 'g04-2', title: 'Refutation of All Heresies', creator: 'Hippolytus of Rome (trans. M. David Litwa)', type: 'book', url: 'https://search.worldcat.org/search?q=Refutation%20of%20All%20Heresies', note: 'Public catalog search' },
           { id: 'g04-3', title: 'Against Heresies (Books I–II)', creator: 'Irenaeus of Lyons (trans. Dominic J. Unger)', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (ACW 55/64)' }
         ]
       },
@@ -950,7 +928,7 @@
         resources: [
           { id: 'g06p-1', title: 'SHWEP: Jean-Marc Narbonne on Plotinus in Dialogue with the Gnostics', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/jean-marc-narbonne-on-plotinus-in-dialogue-with-the-gnostics/', note: 'Detailed analysis of Enneads II.9 (Against the Gnostics) and Sethian ascent' },
           { id: 'g06p-2', title: 'SHWEP Episode 111: Introducing Plotinus', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/the-philosopher-of-our-time-introducing-plotinus/', note: 'Neoplatonic metaphysics of the One, Intellect, and Soul' },
-          { id: 'g05-1', title: 'Pistis Sophia', creator: 'Schmidt/MacDermot & Mead', type: 'drive', url: 'https://drive.google.com/file/d/1ik-EvJ2qU4cylDopnG_4BiIwxkOYkbrJ/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' },
+          { id: 'g05-1', title: 'Pistis Sophia', creator: 'Schmidt/MacDermot & Mead', type: 'book', url: 'https://search.worldcat.org/search?q=Pistis%20Sophia', note: 'Public catalog search' },
           { id: 'g05-2', title: 'Hermetica: Greek Corpus Hermeticum & Latin Asclepius', creator: 'Brian P. Copenhaver', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Cambridge University Press)' },
           { id: 'g05-3', title: 'The Odes of Solomon, The Egyptian Hermes & Hermetic Spirituality', creator: 'Charlesworth/Lattke, Fowden & Hanegraaff', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
         ]
@@ -964,7 +942,7 @@
         resources: [
           { id: 'g06-1', title: 'The Gnostic Religion, Gnosis & The Gnostic Gospels', creator: 'Hans Jonas, Kurt Rudolph & Elaine Pagels', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Classic historiography)' },
           { id: 'g06-2', title: 'Rethinking "Gnosticism", What Is Gnosticism? & The Gnostics', creator: 'Michael A. Williams, Karen L. King & David Brakke', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Deconstruction & reconstruction of the category)' },
-          { id: 'g08-1', title: 'The Exegesis of Philip K. Dick', creator: 'Philip K. Dick', type: 'drive', url: 'https://drive.google.com/file/d/12psV5-DxrQT0O2kLl-WpEbSvMN4YtkNw/view?usp=drivesdk', note: 'Library / Non-Fiction / Religion, Gnosticism & Esotericism' }
+          { id: 'g08-1', title: 'The Exegesis of Philip K. Dick', creator: 'Philip K. Dick', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Exegesis%20of%20Philip%20K.%20Dick', note: 'Public catalog search' }
         ]
       },
       {
@@ -1060,7 +1038,7 @@
         resources: [
           { id: "p05-b1", title: "Discipline and Punish", creator: "Michel Foucault", type: "book", url: "https://www.penguinrandomhouse.com/books/55026/discipline-and-punish-by-michel-foucault-and-alan-sheridan/", note: "Selected reading assignments in My Path" },
           { id: 'p05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: 'Full Yale lectures on Saussure, Lacan, Derrida, de Man, and Foucault' },
-          { id: 'p05-2', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'drive', url: 'https://drive.google.com/file/d/1StQ8M-xPcrNVUWxKsGd7zJkcWqro6oVp/view?usp=drivesdk', note: 'Library / Non-Fiction / Philosophy & Stoicism' },
+          { id: 'p05-2', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'book', url: 'https://search.worldcat.org/search?q=Simulacra%20and%20Simulation', note: 'Public catalog search' },
           { id: 'p05-3', title: 'Philosophy Publics: Section 05 French Theory', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '8 curated core resources' }
         ]
       },
@@ -1084,7 +1062,7 @@
         deliverable: '2,000-word essay connecting Woolf or Beauvoir to contemporary feminist theory',
         resources: [
           { id: "p07-b1", title: "The Second Sex", creator: "Simone de Beauvoir", type: "book", url: "https://www.penguinrandomhouse.com/books/10379/the-second-sex-by-simone-de-beauvoir-newly-translated-by-constance-borde-and-sheila-malovany/", note: "Selected reading assignments in My Path" },
-          { id: 'p07-1', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1Ciz_Eq0dROkTwYl2c4737uCjjlOjafHL/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'p07-1', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'book', url: 'https://search.worldcat.org/search?q=A%20Room%20of%20One%27s%20Own', note: 'Public catalog search' },
           { id: 'p07-2', title: 'Philosophy Publics: Section 07 Feminist Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '9 curated core resources' }
         ]
       },
@@ -1126,6 +1104,7 @@
         ]
       }
     ] },
+      { key: 'creativeWriting', name: 'Creative Writing', storageKey: 'open_creative_writing_degree_v1', href: './creative-writing-degree.html', modules: creativeWritingModules },
       { key: 'french', name: 'French', storageKey: 'open_french_degree_v1', href: 'https://tofu-gh.github.io/paideia/french-degree.html', modules: [
       {
         id: 'I',
@@ -1241,12 +1220,12 @@
 
       const dueMasterWriting = [];
       ASSIGNMENT_GROUPS.forEach(g => g.items.forEach(it => {
-        if (it.track !== 'Core' && it.words > 0 && !hubState.completed[it.id] && dueMasterWriting.length < 3) dueMasterWriting.push(it);
+        if (it.words > 0 && !hubState.completed[it.id] && dueMasterWriting.length < 3) dueMasterWriting.push(it);
       }));
 
       const totalDue = topics.reduce((count, group) => count + group.items.length, 0) + dueMasterWriting.length;
       const badge = document.getElementById('due-count-badge');
-      if (badge) badge.textContent = `${totalDue} active items across all 4 tracks`;
+      if (badge) badge.textContent = `${totalDue} active items across all tracks`;
 
       topicsEl.innerHTML = topics.length ? topics.map(({ track, topic, modId, items }) => `
         <section class="bg-[#0e0f11] border border-zinc-800 rounded-lg p-4 space-y-3">
@@ -1271,7 +1250,7 @@
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input type="checkbox" data-assign-id="${it.id}" class="mt-0.5 h-4 w-4 rounded border-zinc-600 bg-zinc-900" />
             <div class="space-y-1">
-              <a href="${it.url}" target="${it.url.startsWith('https://tofu-gh.github.io') ? '_self' : '_blank'}" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-zinc-100 hover:text-zinc-300 underline decoration-zinc-700 underline-offset-2 leading-snug block">${it.title}</a>
+              <a href="${it.url}" target="${(it.url.startsWith('https://tofu-gh.github.io') || it.url.startsWith('./')) ? '_self' : '_blank'}" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-zinc-100 hover:text-zinc-300 underline decoration-zinc-700 underline-offset-2 leading-snug block">${it.title}</a>
               <div class="flex items-center gap-1.5">
                 <span class="font-mono-code text-[10px] text-zinc-400">${it.unit}</span>
                 <span class="inline-block text-[10px] font-medium px-1.5 py-0.5 rounded border ${trackBadge(it.track)}">${it.track}</span>
@@ -1357,6 +1336,7 @@
       }
     });
 
+    TRACK_CATALOG.forEach(track => PaideiaReading.addBooks(track.modules));
     loadAssignments();
     syncHubProgress();
     updateAssignmentStats();
@@ -1377,6 +1357,7 @@
         gnosticism: 'open_gnosticism_degree_v1',
         philosophy: 'open_philosophy_degree_v1',
         french: 'open_french_degree_v1',
+        creativeWriting: 'open_creative_writing_degree_v1',
         assignments: 'paideia_assignments_v1'
       };
       let syncTimer = null;
@@ -1391,7 +1372,7 @@
       }
       function readLocalAll() {
         const out = { updatedAt: new Date().toISOString() };
-        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french', 'creativeWriting'].forEach(k => {
           try { const raw = localStorage.getItem(KEYS[k]); out[k] = raw ? JSON.parse(raw) : { completed: {}, expanded: {} }; }
           catch (e) { out[k] = { completed: {}, expanded: {} }; }
         });
@@ -1401,7 +1382,7 @@
       }
       function applyRemoteAll(data) {
         if (!data || typeof data !== 'object') return;
-        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french', 'creativeWriting'].forEach(k => {
           if (data[k] && typeof data[k] === 'object') { try { localStorage.setItem(KEYS[k], JSON.stringify(data[k])); } catch (e) {} }
         });
         if (data.assignments && data.assignments.completed && typeof data.assignments.completed === 'object') {
@@ -1454,7 +1435,7 @@
           const merged = (remoteData && typeof remoteData === 'object') ? Object.assign({}, remoteData) : localAll;
           merged.updatedAt = new Date().toISOString();
           merged.assignments = localAll.assignments;
-          ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => { merged[k] = localAll[k]; });
+          ['literature', 'gnosticism', 'philosophy', 'french', 'creativeWriting'].forEach(k => { merged[k] = localAll[k]; });
           const body = { message: 'Sync Paideia progress (hub)', content: b64EncodeUnicode(JSON.stringify(merged, null, 2)) };
           if (sha) body.sha = sha;
           const res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH, {

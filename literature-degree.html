@@ -48,7 +48,7 @@
           <p class="font-mono-code text-xs uppercase tracking-wider text-[#97bfa9] font-medium mb-3">Paideia Track · 13 Parts</p>
           <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight mb-4">Literature</h1>
           <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-            Modeled on <em>Philosophy for Independent Scholars</em> and <em>The Open Grimoire</em>—pairing free courses from Yale, Harvard, MIT, Oxford, and UPenn with your 25-book Google Drive Library and deliverable-gated essays.
+            Modeled on <em>Philosophy for Independent Scholars</em> and <em>The Open Grimoire</em>—pairing free courses from Yale, Harvard, MIT, Oxford, and UPenn with 25 books and deliverable-gated essays.
           </p>
         </div>
         <div class="lg:col-span-4 bg-[#16181c] border border-zinc-800 rounded-xl p-5 shadow-sm">
@@ -76,8 +76,7 @@
           <button type="button" data-filter="mooc" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">MOOC / Open Course</button>
           <button type="button" data-filter="video" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Video / Lectures</button>
           <button type="button" data-filter="podcast" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Podcasts</button>
-          <button type="button" data-filter="drive" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">In Drive Library</button>
-          <button type="button" data-filter="book" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Books Needed</button>
+          <button type="button" data-filter="book" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Books</button>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="expand-all-btn" class="px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-medium text-zinc-300 hover:bg-zinc-800/60">Expand All</button>
@@ -121,8 +120,8 @@
           <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-mods-started">0</span> / 13</div>
         </div>
         <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
-          <div class="text-xs font-mono-code text-zinc-500 mb-1">DRIVE BOOKS READ</div>
-          <div class="text-2xl font-serif-display font-semibold text-[#97bfa9]"><span id="mp-drive-done">0</span> / <span id="mp-drive-total">0</span></div>
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">BOOKS READ</div>
+          <div class="text-2xl font-serif-display font-semibold text-[#97bfa9]"><span id="mp-books-done">0</span> / <span id="mp-books-total">0</span></div>
         </div>
       </div>
 
@@ -130,7 +129,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
         <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
-        <button type="button" data-mpfilter="drive" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">In Drive Library</button>
+        <button type="button" data-mpfilter="books" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Books</button>
         <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
       </div>
 
@@ -145,7 +144,7 @@
           <strong>Literature</strong> is a complete, tuition-free B.A.-equivalent course of study in literary craft, world canon, literary theory, and visionary poetics. It follows the 11-module architecture of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#97bfa9] underline">Philosophy for Independent Scholars</a> and the open-source humanities builds on <a href="https://www.reddit.com/r/personalcurriculum/comments/1y1cq9g/philosophy_open_source_curriculum/" target="_blank" rel="noopener noreferrer" class="text-[#97bfa9] underline">r/personalcurriculum</a>.
         </p>
         <p>
-          Every module pairs open university lectures and MOOCs (from Open Yale Courses, HarvardX, MIT OpenCourseWare, Oxford Podcasts, UPenn ModPo, and Wesleyan) with your primary texts in Google Drive and a concrete written deliverable.
+          Every module pairs open university lectures and MOOCs (from Open Yale Courses, HarvardX, MIT OpenCourseWare, Oxford Podcasts, UPenn ModPo, and Wesleyan) with primary texts and a concrete written deliverable.
         </p>
         <p>
           Your progress is stored only in your own browser via <code>localStorage</code>—nothing is sent to any external server. You can study this track at your own pace alongside your <strong>Gnosticism &amp; Early Christianity</strong> curriculum and <strong>Philosophy Publics</strong>.
@@ -176,10 +175,10 @@
           { id: 'r00-7', title: 'ENGL 300 Lecture 1: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300/lecture-1', note: 'Filmed Yale lecture on what literature is and how to read critically' },
           { id: 'r00-8', title: 'Crash Course Literature (45 videos)', creator: 'CrashCourse (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=MSYw502dJNY&list=PL8dPuuaLjXtOeEc9ME62zTfqc0h6Pe8vb', note: 'Four seasons, starting with How and Why We Read' },
           { id: 'r00-2', title: 'Free Online English Literature & Creative Writing Courses', creator: 'The Open University (OpenLearn)', type: 'mooc', url: 'https://www.open.edu/openlearn/education-development/university-ready/free-online-english-literature-creative-writing-courses', note: 'Critical reading & creative writing refresher modules' },
-          { id: 'r00-3', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'drive', url: 'https://drive.google.com/file/d/1NNDPwIoO0B3HDmq8fP7UrAhi8GI0kHu9/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r00-4', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'drive', url: 'https://drive.google.com/file/d/1MKaC9YQr2NdmkNiD5wbGXJQQq5RJRHdC/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r00-5', title: '"They Say / I Say": The Moves That Matter in Academic Writing', creator: 'Gerald Graff & Cathy Birkenstein', type: 'drive', url: 'https://drive.google.com/file/d/14pZBaVbivn37LDQHqMZyMnV21vDseZS6/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r00-6', title: 'The Craft of Research (5th ed.)', creator: 'Wayne C. Booth et al.', type: 'drive', url: 'https://drive.google.com/file/d/1YkiegoO9BXpOdNSw-xfBubAJX3NAAxrG/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' }
+          { id: 'r00-3', title: 'How to Read a Book', creator: 'Mortimer J. Adler & Charles Van Doren', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Read%20a%20Book', note: 'Public catalog search' },
+          { id: 'r00-4', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Take%20Smart%20Notes', note: 'Public catalog search' },
+          { id: 'r00-5', title: '"They Say / I Say": The Moves That Matter in Academic Writing', creator: 'Gerald Graff & Cathy Birkenstein', type: 'book', url: 'https://search.worldcat.org/search?q=%22They%20Say%20/%20I%20Say%22%3A%20The%20Moves%20That%20Matter%20in%20Academic%20Writing', note: 'Public catalog search' },
+          { id: 'r00-6', title: 'The Craft of Research (5th ed.)', creator: 'Wayne C. Booth et al.', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Craft%20of%20Research%20%285th%20ed.%29', note: 'Public catalog search' }
         ]
       },
       {
@@ -190,11 +189,11 @@
         deliverable: '3,000-word Narratology & Craft Portfolio (2,000w formalist essay + 1,000w original prose scene)',
         resources: [
           { id: 'r01-1', title: '21L.003: Introduction to Fiction', creator: 'MIT OpenCourseWare (Dr. Wyn Kelley)', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/', note: 'Undergraduate seminar syllabus on narrative structure and comparative fiction' },
-          { id: 'r01-2', title: 'The Art of Fiction', creator: 'David Lodge', type: 'drive', url: 'https://drive.google.com/file/d/1QUWkRJUGMgQj8z34nsOaRlybCbWCM6jd/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r01-3', title: 'Aspects of the Novel', creator: 'E.M. Forster', type: 'drive', url: 'https://drive.google.com/file/d/1PQ9IOmv0qX7JqQ2n3YO3geRkdGA08hd1/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r01-4', title: 'Steering the Craft', creator: 'Ursula K. Le Guin', type: 'drive', url: 'https://drive.google.com/file/d/1cX5ke08e8aFTAm3A2zaWVukW0sG1Hryu/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r01-5', title: 'How to Read Literature Like a Professor', creator: 'Thomas C. Foster', type: 'drive', url: 'https://drive.google.com/file/d/1ABAO_HgOQ7nLhxthBd-krgaSGLEqq2Pq/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r01-6', title: 'How Fiction Works', creator: 'James Wood', type: 'drive', url: 'https://drive.google.com/file/d/1UDXIbhxIIHrZfsntw03PyMflhHtCjswc/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'r01-2', title: 'The Art of Fiction', creator: 'David Lodge', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Art%20of%20Fiction', note: 'Public catalog search' },
+          { id: 'r01-3', title: 'Aspects of the Novel', creator: 'E.M. Forster', type: 'book', url: 'https://search.worldcat.org/search?q=Aspects%20of%20the%20Novel', note: 'Public catalog search' },
+          { id: 'r01-4', title: 'Steering the Craft', creator: 'Ursula K. Le Guin', type: 'book', url: 'https://search.worldcat.org/search?q=Steering%20the%20Craft', note: 'Public catalog search' },
+          { id: 'r01-5', title: 'How to Read Literature Like a Professor', creator: 'Thomas C. Foster', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Read%20Literature%20Like%20a%20Professor', note: 'Public catalog search' },
+          { id: 'r01-6', title: 'How Fiction Works', creator: 'James Wood', type: 'book', url: 'https://search.worldcat.org/search?q=How%20Fiction%20Works', note: 'Public catalog search' },
           { id: 'r01-7', title: 'Mimesis: The Representation of Reality in Western Literature', creator: 'Erich Auerbach', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Princeton 50th anniversary ed.)' }
         ]
       },
@@ -208,8 +207,8 @@
           { id: 'r02-1', title: 'Ancient Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/ancient-masterpieces-world-literature', note: 'Free audit: Gilgamesh, Homer, and world epics' },
           { id: 'r02-7', title: '21L.422: Tragedy (Sophocles, Euripides, Nietzsche, Ibsen)', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-422-tragedy-fall-2002/pages/readings/', note: 'Full reading sequence: Antigone, Oedipus Rex, Hippolytus, Birth of Tragedy' },
           { id: 'r02-2', title: 'Literature and History Podcast (Ancient Sequence)', creator: 'Doug Metzger', type: 'podcast', url: 'https://literatureandhistory.com/', note: 'Chronological scholarly audio history with full transcripts' },
-          { id: 'r02-4', title: 'The Iliad (trans. Richmond Lattimore)', creator: 'Homer', type: 'drive', url: 'https://drive.google.com/file/d/1klsfbQ1frT8Ke4toB4od6QpPjF1zKkTE/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r02-5', title: 'A Companion to the Iliad', creator: 'Malcolm M. Willcock', type: 'drive', url: 'https://drive.google.com/file/d/1c-_ICV99TuKupcZRUSusvrTjqYj4m3vl/view?usp=drivesdk', note: 'Currently in [Duplicates to Delete] — move to Literary Criticism' },
+          { id: 'r02-4', title: 'The Iliad (trans. Richmond Lattimore)', creator: 'Homer', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Iliad%20%28trans.%20Richmond%20Lattimore%29', note: 'Public catalog search' },
+          { id: 'r02-5', title: 'A Companion to the Iliad', creator: 'Malcolm M. Willcock', type: 'book', url: 'https://search.worldcat.org/search?q=A%20Companion%20to%20the%20Iliad', note: 'Public catalog search' },
           { id: 'r02-6', title: 'Anatomy of Criticism & The Great Code', creator: 'Northrop Frye', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Princeton / Harcourt)' }
         ]
       },
@@ -262,10 +261,10 @@
         deliverable: '3,500-word Romantic Monstrosity & Realist Voice Essay',
         resources: [
           { id: 'r04-1', title: '21L.471: Major English Novels', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-471-major-english-novels-spring-2009/', note: 'Syllabus & readings on the arc of the English novel' },
-          { id: 'r04-3', title: 'Pride and Prejudice', creator: 'Jane Austen', type: 'drive', url: 'https://drive.google.com/file/d/1QxXug0CwzonKWQUMDSN2oMlEGKjbJPYR/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r04-4', title: 'Madame Bovary (trans. Lydia Davis)', creator: 'Gustave Flaubert', type: 'drive', url: 'https://drive.google.com/file/d/1v2c3y84FgybnOT75AgKFpnWoGlZpyDq8/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r04-5', title: 'Jane Eyre', creator: 'Charlotte Brontë', type: 'drive', url: 'https://drive.google.com/file/d/1pJGr8bLYuv1Yz3zY00U9DdMxdxqC_i-O/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r04-6', title: 'Frankenstein (1831 Delphi Classics)', creator: 'Mary Shelley', type: 'drive', url: 'https://drive.google.com/file/d/1uVsN_7b0HF7gk_wh7pn-xlyMU8ZElp8v/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r04-3', title: 'Pride and Prejudice', creator: 'Jane Austen', type: 'book', url: 'https://search.worldcat.org/search?q=Pride%20and%20Prejudice', note: 'Public catalog search' },
+          { id: 'r04-4', title: 'Madame Bovary (trans. Lydia Davis)', creator: 'Gustave Flaubert', type: 'book', url: 'https://search.worldcat.org/search?q=Madame%20Bovary%20%28trans.%20Lydia%20Davis%29', note: 'Public catalog search' },
+          { id: 'r04-5', title: 'Jane Eyre', creator: 'Charlotte Brontë', type: 'book', url: 'https://search.worldcat.org/search?q=Jane%20Eyre', note: 'Public catalog search' },
+          { id: 'r04-6', title: 'Frankenstein (1831 Delphi Classics)', creator: 'Mary Shelley', type: 'book', url: 'https://search.worldcat.org/search?q=Frankenstein%20%281831%20Delphi%20Classics%29', note: 'Public catalog search' },
           { id: 'r04-7', title: 'The Complete Poetry and Prose of William Blake', creator: 'David V. Erdman (ed.)', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (University of California Press rev. ed.)' }
         ]
       },
@@ -278,9 +277,9 @@
         resources: [
           { id: 'r05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: '26 full Yale lectures: New Criticism, Semiotics, Deconstruction, Feminism' },
           { id: 'r05-2', title: '21L.451: Introduction to Literary Theory', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-451-introduction-to-literary-theory-fall-2014/', note: 'MIT undergraduate theory syllabus & readings' },
-          { id: 'r05-3', title: 'Beginning Theory', creator: 'Peter Barry', type: 'drive', url: 'https://drive.google.com/file/d/1wK_o3CJztPYOmaASbmC7Qp4fmlljWIId/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r05-4', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1Ciz_Eq0dROkTwYl2c4737uCjjlOjafHL/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
-          { id: 'r05-5', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'drive', url: 'https://drive.google.com/file/d/1StQ8M-xPcrNVUWxKsGd7zJkcWqro6oVp/view?usp=drivesdk', note: 'Library / Non-Fiction / Philosophy & Stoicism' },
+          { id: 'r05-3', title: 'Beginning Theory', creator: 'Peter Barry', type: 'book', url: 'https://search.worldcat.org/search?q=Beginning%20Theory', note: 'Public catalog search' },
+          { id: 'r05-4', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'book', url: 'https://search.worldcat.org/search?q=A%20Room%20of%20One%27s%20Own', note: 'Public catalog search' },
+          { id: 'r05-5', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'book', url: 'https://search.worldcat.org/search?q=Simulacra%20and%20Simulation', note: 'Public catalog search' },
           { id: 'r05-6', title: 'The Madwoman in the Attic', creator: 'Sandra M. Gilbert & Susan Gubar', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Yale University Press, 2nd ed.)' }
         ]
       },
@@ -294,12 +293,12 @@
           { id: 'r06-1', title: 'AMST 246: Hemingway, Fitzgerald, Faulkner', creator: 'Open Yale Courses (Prof. Wai Chee Dimock)', type: 'video', url: 'https://oyc.yale.edu/american-studies/amst-246', note: 'Includes full Yale lectures on Faulkner and The Sound and the Fury' },
           { id: 'r06-2', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Modernism, Flaubert, Baudelaire, Nietzsche, and cultural crisis' },
           { id: 'r06-10', title: 'The Modern and the Postmodern (Part 2)', creator: 'Wesleyan University', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-2', note: 'Continuation of Part 1' },
-          { id: 'r06-3', title: 'Crime and Punishment', creator: 'Fyodor Dostoevsky', type: 'drive', url: 'https://drive.google.com/file/d/1lbC9iUnhtoKmB3r68nDDsH-PGoTI_FJ6/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-4', title: 'Heart of Darkness', creator: 'Joseph Conrad', type: 'drive', url: 'https://drive.google.com/file/d/1WZJ44lDRLcWeb5QiytBDG5hOuWCZrTAa/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-5', title: 'Things Fall Apart', creator: 'Chinua Achebe', type: 'drive', url: 'https://drive.google.com/file/d/1nlSWKjItoErn4Oru402644n1_Va6yuFi/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-6', title: 'The Metamorphosis', creator: 'Franz Kafka', type: 'drive', url: 'https://drive.google.com/file/d/1oCKhXHTNEU8ihPHJ1YcDqlnajcU5ycYN/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-7', title: 'Mrs. Dalloway', creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1SnRfN8wpSCh4pP835cQZ0Tt2b3TFKoZb/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r06-8', title: 'The Sound and the Fury', creator: 'William Faulkner', type: 'drive', url: 'https://drive.google.com/file/d/1yvflcNLmrEQj5yvGDnYYDmzgI-U-XtTs/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
+          { id: 'r06-3', title: 'Crime and Punishment', creator: 'Fyodor Dostoevsky', type: 'book', url: 'https://search.worldcat.org/search?q=Crime%20and%20Punishment', note: 'Public catalog search' },
+          { id: 'r06-4', title: 'Heart of Darkness', creator: 'Joseph Conrad', type: 'book', url: 'https://search.worldcat.org/search?q=Heart%20of%20Darkness', note: 'Public catalog search' },
+          { id: 'r06-5', title: 'Things Fall Apart', creator: 'Chinua Achebe', type: 'book', url: 'https://search.worldcat.org/search?q=Things%20Fall%20Apart', note: 'Public catalog search' },
+          { id: 'r06-6', title: 'The Metamorphosis', creator: 'Franz Kafka', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Metamorphosis', note: 'Public catalog search' },
+          { id: 'r06-7', title: 'Mrs. Dalloway', creator: 'Virginia Woolf', type: 'book', url: 'https://search.worldcat.org/search?q=Mrs.%20Dalloway', note: 'Public catalog search' },
+          { id: 'r06-8', title: 'The Sound and the Fury', creator: 'William Faulkner', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Sound%20and%20the%20Fury', note: 'Public catalog search' },
           { id: 'r06-9', title: "Problems of Dostoevsky's Poetics & Culture and Imperialism", creator: 'Mikhail Bakhtin & Edward Said', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
         ]
       },
@@ -324,9 +323,9 @@
         resources: [
           { id: 'r08-1', title: 'Modern Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/modern-masterpieces-world-literature', note: 'Free audit: Enlightenment to global contemporary literature' },
           { id: 'r08-2', title: 'ENGL 291: The American Novel Since 1945', creator: 'Open Yale Courses (Prof. Amy Hungerford)', type: 'video', url: 'https://oyc.yale.edu/english/engl-291', note: '26 full Yale lectures on O\'Connor, Nabokov, Pynchon, Morrison, McCarthy' },
-          { id: 'r08-3', title: 'One Hundred Years of Solitude', creator: 'Gabriel García Márquez', type: 'drive', url: 'https://drive.google.com/file/d/1iyryn_zEQ4MUgXfIDwTvyzyrpdLvInm3/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r08-4', title: 'Ficciones', creator: 'Jorge Luis Borges', type: 'drive', url: 'https://drive.google.com/file/d/1s_gCt17rJhellnzU4cPiJGWtcOLgwlMp/view?usp=drivesdk', note: 'Library / Fiction / Classics & Literary Fiction' },
-          { id: 'r08-5', title: 'VALIS', creator: 'Philip K. Dick', type: 'drive', url: 'https://drive.google.com/file/d/17TfmffG8XMlo7fJg-WuhEdOZnvX6Sg5O/view?usp=drivesdk', note: 'Library / Fiction / Science Fiction' },
+          { id: 'r08-3', title: 'One Hundred Years of Solitude', creator: 'Gabriel García Márquez', type: 'book', url: 'https://search.worldcat.org/search?q=One%20Hundred%20Years%20of%20Solitude', note: 'Public catalog search' },
+          { id: 'r08-4', title: 'Ficciones', creator: 'Jorge Luis Borges', type: 'book', url: 'https://search.worldcat.org/search?q=Ficciones', note: 'Public catalog search' },
+          { id: 'r08-5', title: 'VALIS', creator: 'Philip K. Dick', type: 'book', url: 'https://search.worldcat.org/search?q=VALIS', note: 'Public catalog search' },
           { id: 'r08-7', title: 'The Divine Invasion', creator: 'Philip K. Dick', type: 'book', url: 'https://www.loa.org/books/305-valis-amp-later-novels/', note: 'VALIS trilogy, book 2' },
           { id: 'r08-8', title: 'The Transmigration of Timothy Archer', creator: 'Philip K. Dick', type: 'book', url: 'https://www.loa.org/books/305-valis-amp-later-novels/', note: 'VALIS trilogy, book 3' },
           { id: 'r08-6', title: 'Myth and Archive, Borges and the Kabbalah & High Weirdness', creator: 'Echevarría, Alazraki & Erik Davis', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL' }
@@ -405,7 +404,6 @@
         mooc: { label: 'MOOC / Open Course', cls: 'bg-[#1c2030] text-[#a3aed9] border-[#303752]' },
         video: { label: 'Video / Lecture', cls: 'bg-[#262018] text-[#d1b892] border-[#453928]' },
         podcast: { label: 'Podcast', cls: 'bg-[#241c29] text-[#b99ec9] border-[#3d2f47]' },
-        drive: { label: 'In Drive Library', cls: 'bg-[#1a2620] text-[#97bfa9] border-[#2f4539]' },
         book: { label: 'Book Needed', cls: 'bg-zinc-800/80 text-zinc-300 border-zinc-800' }
       };
       return map[type] || map.book;
@@ -422,15 +420,15 @@
       document.getElementById('hero-completed-count').textContent = String(done);
       document.getElementById('hero-total-count').textContent = String(total);
 
-      const driveAll = all.filter(r => r.type === 'drive');
-      const driveDone = driveAll.filter(r => state.completed[r.id]).length;
+      const books = all.filter(r => r.type === 'book');
+      const booksDone = books.filter(r => state.completed[r.id]).length;
       const startedMods = MODULES.filter(m => m.resources.some(r => state.completed[r.id])).length;
 
       document.getElementById('mp-done').textContent = String(done);
       document.getElementById('mp-total').textContent = String(total);
       document.getElementById('mp-mods-started').textContent = String(startedMods);
-      document.getElementById('mp-drive-done').textContent = String(driveDone);
-      document.getElementById('mp-drive-total').textContent = String(driveAll.length);
+      document.getElementById('mp-books-done').textContent = String(booksDone);
+      document.getElementById('mp-books-total').textContent = String(books.length);
     }
 
     function renderTabs() {
@@ -522,9 +520,9 @@
       const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
         group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
+        if (state.mpFilter === 'books') return r.type === 'book';
         if (state.mpFilter === 'completed') return PaideiaReading.isDone(state.completed, r.id);
         if (state.mpFilter === 'remaining') return !PaideiaReading.isDone(state.completed, r.id);
-        if (state.mpFilter === 'drive') return r.type === 'drive';
         return true;
       });
 
@@ -660,6 +658,7 @@
       }
     });
 
+    PaideiaReading.addBooks(MODULES);
     loadState();
     renderAll();
   </script>
@@ -712,6 +711,7 @@
         gnosticism: 'open_gnosticism_degree_v1',
         philosophy: 'open_philosophy_degree_v1',
         french: 'open_french_degree_v1',
+        creativeWriting: 'open_creative_writing_degree_v1',
         assignments: 'paideia_assignments_v1'
       };
 
@@ -735,7 +735,7 @@
 
       function readLocalAll() {
         const out = { updatedAt: new Date().toISOString() };
-        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french', 'creativeWriting'].forEach(k => {
           try {
             const raw = localStorage.getItem(KEYS[k]);
             out[k] = raw ? JSON.parse(raw) : { completed: {}, expanded: { 'I': true, 'II': true } };
@@ -754,7 +754,7 @@
 
       function applyRemoteAll(data) {
         if (!data || typeof data !== 'object') return;
-        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french', 'creativeWriting'].forEach(k => {
           if (data[k] && typeof data[k] === 'object') {
             try { localStorage.setItem(KEYS[k], JSON.stringify(data[k])); } catch (e) {}
           }

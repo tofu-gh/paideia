@@ -48,7 +48,7 @@
           <p class="font-mono-code text-xs uppercase tracking-wider text-[#d1b892] font-medium mb-3">Paideia Track · 11 Parts</p>
           <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold text-zinc-100 tracking-tight leading-tight mb-4">Philosophy</h1>
           <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-            Your personal Drive-hosted companion to <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#d1b892] underline">Philosophy Publics</a>—covering all 11 modules from the Presocratics to Poststructuralism, paired with free university lectures, podcasts, and your Drive Library texts.
+            A reading and study companion to <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#d1b892] underline">Philosophy Publics</a>—covering all 11 modules from the Presocratics to Poststructuralism, paired with free university lectures, podcasts, and assigned readings.
           </p>
         </div>
         <div class="lg:col-span-4 bg-[#16181c] border border-zinc-800 rounded-xl p-5 shadow-sm">
@@ -75,7 +75,7 @@
           <button type="button" data-filter="mooc" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Open Courses</button>
           <button type="button" data-filter="video" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Video / Lectures</button>
           <button type="button" data-filter="podcast" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Podcasts</button>
-          <button type="button" data-filter="drive" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">In Drive Library</button>
+          <button type="button" data-filter="book" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Books</button>
           <button type="button" data-filter="portal" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Official Portal</button>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -117,15 +117,15 @@
           <div class="text-2xl font-serif-display font-semibold text-zinc-100"><span id="mp-mods-started">0</span> / 11</div>
         </div>
         <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-5">
-          <div class="text-xs font-mono-code text-zinc-500 mb-1">DRIVE BOOKS LINKED</div>
-          <div class="text-2xl font-serif-display font-semibold text-[#d1b892]"><span id="mp-drive-done">0</span> / <span id="mp-drive-total">0</span></div>
+          <div class="text-xs font-mono-code text-zinc-500 mb-1">BOOKS READ</div>
+          <div class="text-2xl font-serif-display font-semibold text-[#d1b892]"><span id="mp-books-done">0</span> / <span id="mp-books-total">0</span></div>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
         <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
-        <button type="button" data-mpfilter="drive" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">In Drive Library</button>
+        <button type="button" data-mpfilter="books" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Books</button>
         <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
       </div>
 
@@ -137,10 +137,10 @@
       <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100">About This Personal Mirror</h2>
       <div class="bg-[#16181c] border border-zinc-800 rounded-xl p-6 space-y-4 text-zinc-300 leading-relaxed text-sm sm:text-base">
         <p>
-          This Drive-hosted tracker mirrors the 11-section structure of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#d1b892] underline">Philosophy</a> (CC BY-NC-SA 4.0) so you have a unified, self-contained reference alongside your <strong>Literature</strong> and <strong>Gnosticism</strong> curriculums.
+          This tracker mirrors the 11-section structure of <a href="https://study.philosophypublics.com/" target="_blank" rel="noopener noreferrer" class="text-[#d1b892] underline">Philosophy</a> (CC BY-NC-SA 4.0) so you have a unified, self-contained reference alongside your <strong>Literature</strong> and <strong>Gnosticism</strong> curriculums.
         </p>
         <p>
-          Each module links directly to the Philosophy Publics portal, vetted free university courses (HarvardX, Coursera/Wesleyan, Open Yale, MIT OCW), long-running scholar podcasts (<em>History of Philosophy Without Any Gaps</em>, <em>Philosophize This!</em>, <em>SHWEP</em>), and relevant books already in your Google Drive Library.
+          Each module links directly to the Philosophy Publics portal, vetted free university courses (HarvardX, Coursera/Wesleyan, Open Yale, MIT OCW), long-running scholar podcasts (<em>History of Philosophy Without Any Gaps</em>, <em>Philosophize This!</em>, <em>SHWEP</em>), and relevant books.
         </p>
       </div>
     </section>
@@ -148,7 +148,7 @@
 
   <footer class="border-t border-zinc-800 bg-[#16181c] mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <span>Philosophy · Personal Drive Companion</span>
+      <span>Philosophy · Curriculum</span>
       <span>Progress saved locally in browser</span>
     </div>
   </footer>
@@ -238,7 +238,7 @@
         resources: [
           { id: "p05-b1", title: "Discipline and Punish", creator: "Michel Foucault", type: "book", url: "https://www.penguinrandomhouse.com/books/55026/discipline-and-punish-by-michel-foucault-and-alan-sheridan/", note: "Selected reading assignments in My Path" },
           { id: 'p05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: 'Full Yale lectures on Saussure, Lacan, Derrida, de Man, and Foucault' },
-          { id: 'p05-2', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'drive', url: 'https://drive.google.com/file/d/1StQ8M-xPcrNVUWxKsGd7zJkcWqro6oVp/view?usp=drivesdk', note: 'Library / Non-Fiction / Philosophy & Stoicism' },
+          { id: 'p05-2', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'book', url: 'https://search.worldcat.org/search?q=Simulacra%20and%20Simulation', note: 'Public catalog search' },
           { id: 'p05-3', title: 'Philosophy Publics: Section 05 French Theory', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '8 curated core resources' }
         ]
       },
@@ -262,7 +262,7 @@
         deliverable: '2,000-word essay connecting Woolf or Beauvoir to contemporary feminist theory',
         resources: [
           { id: "p07-b1", title: "The Second Sex", creator: "Simone de Beauvoir", type: "book", url: "https://www.penguinrandomhouse.com/books/10379/the-second-sex-by-simone-de-beauvoir-newly-translated-by-constance-borde-and-sheila-malovany/", note: "Selected reading assignments in My Path" },
-          { id: 'p07-1', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'drive', url: 'https://drive.google.com/file/d/1Ciz_Eq0dROkTwYl2c4737uCjjlOjafHL/view?usp=drivesdk', note: 'Library / Non-Fiction / Literary Criticism & Writing Craft' },
+          { id: 'p07-1', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'book', url: 'https://search.worldcat.org/search?q=A%20Room%20of%20One%27s%20Own', note: 'Public catalog search' },
           { id: 'p07-2', title: 'Philosophy Publics: Section 07 Feminist Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '9 curated core resources' }
         ]
       },
@@ -351,7 +351,6 @@
         mooc: { label: 'Open Course', cls: 'bg-[#1c2030] text-[#a3aed9] border-[#303752]' },
         video: { label: 'Video / Lecture', cls: 'bg-[#262018] text-[#d1b892] border-[#453928]' },
         podcast: { label: 'Podcast', cls: 'bg-[#241c29] text-[#b99ec9] border-[#3d2f47]' },
-        drive: { label: 'In Drive Library', cls: 'bg-[#1a2620] text-[#97bfa9] border-[#2f4539]' },
         portal: { label: 'Official Portal', cls: 'bg-zinc-800/80 text-zinc-200 border-zinc-700' }
       };
       return map[type] || map.portal;
@@ -368,15 +367,15 @@
       document.getElementById('hero-completed-count').textContent = String(done);
       document.getElementById('hero-total-count').textContent = String(total);
 
-      const driveAll = all.filter(r => r.type === 'drive');
-      const driveDone = driveAll.filter(r => state.completed[r.id]).length;
+      const books = all.filter(r => r.type === 'book');
+      const booksDone = books.filter(r => state.completed[r.id]).length;
       const startedMods = MODULES.filter(m => m.resources.some(r => state.completed[r.id])).length;
 
       document.getElementById('mp-done').textContent = String(done);
       document.getElementById('mp-total').textContent = String(total);
       document.getElementById('mp-mods-started').textContent = String(startedMods);
-      document.getElementById('mp-drive-done').textContent = String(driveDone);
-      document.getElementById('mp-drive-total').textContent = String(driveAll.length);
+      document.getElementById('mp-books-done').textContent = String(booksDone);
+      document.getElementById('mp-books-total').textContent = String(books.length);
     }
 
     function renderTabs() {
@@ -468,9 +467,9 @@
       const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
         group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
+        if (state.mpFilter === 'books') return r.type === 'book';
         if (state.mpFilter === 'completed') return PaideiaReading.isDone(state.completed, r.id);
         if (state.mpFilter === 'remaining') return !PaideiaReading.isDone(state.completed, r.id);
-        if (state.mpFilter === 'drive') return r.type === 'drive';
         return true;
       });
 
@@ -605,6 +604,7 @@
       }
     });
 
+    PaideiaReading.addBooks(MODULES);
     loadState();
     renderAll();
   </script>
@@ -657,6 +657,7 @@
         gnosticism: 'open_gnosticism_degree_v1',
         philosophy: 'open_philosophy_degree_v1',
         french: 'open_french_degree_v1',
+        creativeWriting: 'open_creative_writing_degree_v1',
         assignments: 'paideia_assignments_v1'
       };
 
@@ -680,7 +681,7 @@
 
       function readLocalAll() {
         const out = { updatedAt: new Date().toISOString() };
-        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french', 'creativeWriting'].forEach(k => {
           try {
             const raw = localStorage.getItem(KEYS[k]);
             out[k] = raw ? JSON.parse(raw) : { completed: {}, expanded: { 'I': true, 'II': true } };
@@ -699,7 +700,7 @@
 
       function applyRemoteAll(data) {
         if (!data || typeof data !== 'object') return;
-        ['literature', 'gnosticism', 'philosophy', 'french'].forEach(k => {
+        ['literature', 'gnosticism', 'philosophy', 'french', 'creativeWriting'].forEach(k => {
           if (data[k] && typeof data[k] === 'object') {
             try { localStorage.setItem(KEYS[k], JSON.stringify(data[k])); } catch (e) {}
           }
