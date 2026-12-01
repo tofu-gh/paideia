@@ -3,9 +3,9 @@ const creativeWritingModules = [
   {
     "id": "I",
     "title": "Close Reading and the Sentence",
-    "subtitle": "Sound, rhythm, and concrete detail",
-    "description": "Sound, rhythm, and concrete detail.",
-    "deliverable": "A 500-word scene and a brief account of two sentence-level choices",
+    "subtitle": "Observation, scene, summary, and rhythm",
+    "description": "Turn a small observation into a scene. Study what writers choose to show, what they report quickly, and how sentence rhythm changes the reader’s pace.",
+    "deliverable": "A revised 500-word scene and a note on two sentence-level choices",
     "resources": [
       {
         "id": "cw-lamott",
@@ -27,10 +27,10 @@ const creativeWritingModules = [
   },
   {
     "id": "II",
-    "title": "Fiction and Point of View",
-    "subtitle": "Character, perspective, and distance",
-    "description": "Character, perspective, and distance.",
-    "deliverable": "A 1,000-word short story draft",
+    "title": "Short Fiction",
+    "subtitle": "Character, setting, point of view, dialogue, and endings",
+    "description": "Build a story from choices and consequences. Use setting, viewpoint, and speech to shape what the reader can infer.",
+    "deliverable": "A revised 1,000–1,500 word short story with feedback and a revision note",
     "resources": [
       {
         "id": "cw-pov",
@@ -53,15 +53,15 @@ const creativeWritingModules = [
   {
     "id": "III",
     "title": "Creative Nonfiction",
-    "subtitle": "Memory, evidence, and the narrator on the page",
-    "description": "Memory, evidence, and the narrator on the page.",
-    "deliverable": "A 1,000-word personal essay with a source and memory note",
+    "subtitle": "Memory, evidence, scene, and reflection",
+    "description": "Turn a remembered event into an essay with a question worth pursuing. Track sources and uncertainty while developing the narrator’s perspective.",
+    "deliverable": "A revised 1,000–1,500 word personal essay with a source and memory note",
     "resources": [
       {
         "id": "cw-situation",
         "title": "The Situation and the Story",
         "creator": "Vivian Gornick",
-        "url": "https://search.worldcat.org/search?q=The+Situation+and+the+Story+Vivian+Gornick",
+        "url": "https://us.macmillan.com/books/9780374528584/thesituationandthestory/",
         "type": "book",
         "note": "Assigned readings and writing practice are in My Path."
       }
@@ -70,9 +70,9 @@ const creativeWritingModules = [
   {
     "id": "IV",
     "title": "Poetry",
-    "subtitle": "Image, line, and form",
-    "description": "Image, line, and form.",
-    "deliverable": "A portfolio of three revised poems with a short craft note",
+    "subtitle": "Image, line, sound, turns, and form",
+    "description": "Draft three poems with different craft aims. Use a concrete image, a change in perspective, and a formal constraint.",
+    "deliverable": "Three revised poems with drafts, feedback, and a short craft note",
     "resources": [
       {
         "id": "cw-oliver",
@@ -95,15 +95,15 @@ const creativeWritingModules = [
   {
     "id": "V",
     "title": "Long-Form Narrative",
-    "subtitle": "Scene, summary, and chapter structure",
-    "description": "Scene, summary, and chapter structure.",
-    "deliverable": "A chapter outline and a 1,500-word chapter or sequence of linked scenes",
+    "subtitle": "Causality, scene sequence, time, and chapter transitions",
+    "description": "Connect a series of scenes through choices, transitions, and changes in pace. Test an outline by drafting a substantial piece of it.",
+    "deliverable": "A revised 1,500–2,000 word chapter or linked scene sequence with an outline",
     "resources": [
       {
         "id": "cw-structure",
         "title": "Aspects of the Novel",
         "creator": "E. M. Forster",
-        "url": "https://search.worldcat.org/search?q=Aspects+of+the+Novel+E+M+Forster",
+        "url": "https://www.gutenberg.org/ebooks/70492",
         "type": "book",
         "note": "Assigned readings and writing practice are in My Path."
       },
@@ -120,9 +120,9 @@ const creativeWritingModules = [
   {
     "id": "VI",
     "title": "Revision and Portfolio",
-    "subtitle": "Feedback, structural revision, and line editing",
-    "description": "Feedback, structural revision, and line editing.",
-    "deliverable": "A revised portfolio with earlier drafts and a revision memo",
+    "subtitle": "Workshop responses, structural revision, line editing, and proofreading",
+    "description": "Gather work from three genres and use evidence from readers or a fresh reread to revise it. Document how each piece changed.",
+    "deliverable": "A revised fiction, nonfiction, and poetry portfolio with earlier drafts, feedback, and a revision memo",
     "resources": [
       {
         "id": "cw-revision",
@@ -137,7 +137,11 @@ const creativeWritingModules = [
         "title": "Creative Writing Portfolio",
         "creator": "Paideia",
         "type": "exercise",
-        "note": "Select a fiction piece, a nonfiction piece, and one or more poems. Save a draft and a revision of each."
+        "note": "Select a fiction piece, a nonfiction piece, and one or more poems. Save a draft and a revision of each.",
+        "instructions": [
+          "Create a folder or document for the portfolio. Locate the most recent version and an earlier draft of your fiction, personal essay, and poems.",
+          "Label each file or draft with its title and version. Save a short inventory identifying any missing draft, source note, or feedback record."
+        ]
       }
     ]
   }
@@ -273,7 +277,7 @@ const creativeWritingAssignments = [
     "id": "a-cw-i",
     "unit": "Part I",
     "track": "Creative Writing",
-    "title": "A 500-word scene and a brief account of two sentence-level choices",
+    "title": "A revised 500-word scene and a note on two sentence-level choices",
     "readings": "Close Reading and the Sentence",
     "words": 500,
     "url": "./creative-writing-degree.html",
@@ -283,8 +287,8 @@ const creativeWritingAssignments = [
     "id": "a-cw-ii",
     "unit": "Part II",
     "track": "Creative Writing",
-    "title": "A 1,000-word short story draft",
-    "readings": "Fiction and Point of View",
+    "title": "A revised 1,000–1,500 word short story with feedback and a revision note",
+    "readings": "Short Fiction",
     "words": 1000,
     "url": "./creative-writing-degree.html",
     "defaultDone": false
@@ -293,7 +297,7 @@ const creativeWritingAssignments = [
     "id": "a-cw-iii",
     "unit": "Part III",
     "track": "Creative Writing",
-    "title": "A 1,000-word personal essay with a source and memory note",
+    "title": "A revised 1,000–1,500 word personal essay with a source and memory note",
     "readings": "Creative Nonfiction",
     "words": 1000,
     "url": "./creative-writing-degree.html",
@@ -303,7 +307,7 @@ const creativeWritingAssignments = [
     "id": "a-cw-iv",
     "unit": "Part IV",
     "track": "Creative Writing",
-    "title": "A portfolio of three revised poems with a short craft note",
+    "title": "Three revised poems with drafts, feedback, and a short craft note",
     "readings": "Poetry",
     "words": 0,
     "url": "./creative-writing-degree.html",
@@ -313,7 +317,7 @@ const creativeWritingAssignments = [
     "id": "a-cw-v",
     "unit": "Part V",
     "track": "Creative Writing",
-    "title": "A chapter outline and a 1,500-word chapter or sequence of linked scenes",
+    "title": "A revised 1,500–2,000 word chapter or linked scene sequence with an outline",
     "readings": "Long-Form Narrative",
     "words": 1500,
     "url": "./creative-writing-degree.html",
@@ -323,7 +327,7 @@ const creativeWritingAssignments = [
     "id": "a-cw-vi",
     "unit": "Part VI",
     "track": "Creative Writing",
-    "title": "A revised portfolio with earlier drafts and a revision memo",
+    "title": "A revised fiction, nonfiction, and poetry portfolio with earlier drafts, feedback, and a revision memo",
     "readings": "Revision and Portfolio",
     "words": 0,
     "url": "./creative-writing-degree.html",

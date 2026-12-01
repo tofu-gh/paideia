@@ -111,7 +111,10 @@ const PaideiaReading = (() => {
     'g06-1': ['The Gnostic Religion, Introduction', 'Gnosis, Introduction', 'The Gnostic Gospels, Introduction and Chapter 1', 'The Gnostic Gospels, Chapters 2–3', 'The Gnostic Gospels, Chapters 4–6'],
     'g06-2': ['Rethinking “Gnosticism,” Introduction', 'What Is Gnosticism?, Introduction', 'The Gnostics, Introduction and Chapter 1'],
     'g08-1': ['First dated 1974 entry and the next two entries', 'Next three dated entries; trace one recurring idea', 'Next three dated entries; compare them with VALIS'],
-    'g10-1': ['Review SBL formatting for one primary and one secondary citation', 'Check the manuscript’s bibliography and review the ORCID author identifier guidance'],
+    'g10-1': [
+      { portion: 'Use the SBL Student Supplement for the second edition. Compare its Biblical Citations section with a book citation in its notes and bibliography examples.', url: 'https://www.sbl-site.org/sbl-press/browse-books/sbl-handbook-of-style/' },
+      { portion: 'Publication preparation. Review what an ORCID researcher identifier is and verify the manuscript bibliography.', url: 'https://info.orcid.org/what-is-orcid/' }
+    ],
     'p00-4': [
       'William Paley, Natural Theology, Chapter 1',
       'William Paley, Natural Theology, Chapter 2',
@@ -152,7 +155,7 @@ const PaideiaReading = (() => {
     'p04-b1': ["Preface, Attunement, and Speech in Praise of Abraham","Preamble from the Heart","Problema I","Problema II","Problema III"],
     'p04-b2': ["Introduction, §§1–4","Introduction, §§5–8","Division I, §§9–13","Division I, §§14–18","Division I, §§25–27","Division I, §§39–41","Division II, §§46–53"],
     'p05-b1': ["Part I, The Body of the Condemned","Part I, The Spectacle of the Scaffold","Part II, Generalized Punishment","Part III, Docile Bodies","Part III, The Means of Correct Training","Part III, Panopticism","Part IV, The Carceral"],
-    'p06-b1': ["On Violence, opening half","On Violence, remaining half","Grandeur and Weakness of Spontaneity","The Pitfalls of National Consciousness","On National Culture","Colonial War and Mental Disorders"],
+    'p06-b1': ["Chapter 1, On Violence, from the start to the subheading On Violence in the International Context","Chapter 1, On Violence in the International Context, from that subheading to the end of Chapter 1","Grandeur and Weakness of Spontaneity","The Pitfalls of National Consciousness","On National Culture","Colonial War and Mental Disorders"],
     'p07-b1': ["Volume I, Introduction","Volume I, Biological Data","Volume I, The Point of View of Historical Materialism","Volume II, Introduction","Volume II, Childhood","Volume II, The Independent Woman","Volume II, Conclusion"],
     'p08-b1': ["Chapter I, §§1–4","Chapter I, §§5–9","Chapter II, §§10–14","Chapter II, §§15–19","Chapter III, §§20–26","Chapter III, §§27–30"],
     'p09-b1': ["Book I","Book II","Book III","Book IV","Book V","Book VI","Book VII","Book VIII","Book IX","Book X"],
@@ -192,7 +195,7 @@ const PaideiaReading = (() => {
     ["p03-1", "p03-books-1", "Ethics", "Baruch Spinoza", "https://search.worldcat.org/search?q=Ethics%20Baruch%20Spinoza", ["Part I, definitions and propositions 1–15", "Part I, appendix", "Part III, preface and propositions 1–9", "Part V, propositions 1–10"]],
     ["p03-1", "p03-books-2", "An Enquiry Concerning Human Understanding", "David Hume", "https://search.worldcat.org/search?q=An%20Enquiry%20Concerning%20Human%20Understanding%20David%20Hume", ["Sections I–III", "Sections IV–V", "Section VII", "Section X", "Section XII"]],
     ["p03-1", "p03-books-3", "On the Genealogy of Morality", "Friedrich Nietzsche", "https://search.worldcat.org/search?q=On%20the%20Genealogy%20of%20Morality%20Friedrich%20Nietzsche", ["Preface", "First Essay, sections 1–10", "First Essay, sections 11–17", "Second Essay, sections 1–8", "Third Essay, sections 11–15"]],
-    ["p03-1", "p03-books-4", "Leviathan", "Thomas Hobbes", "https://search.worldcat.org/search?q=Leviathan%20Thomas%20Hobbes", ["Chapters 13–14", "Chapters 15–16", "Chapters 17–18"]],
+    ["p08-1", "p03-books-4", "Leviathan", "Thomas Hobbes", "https://www.gutenberg.org/ebooks/3207", ["Chapters 13–14", "Chapters 15–16", "Chapters 17–18"]],
     ["p04-1", "p04-books-1", "Existentialism Is a Humanism", "Jean-Paul Sartre", "https://search.worldcat.org/search?q=Existentialism%20Is%20a%20Humanism%20Jean-Paul%20Sartre", ["The lecture through the discussion of abandonment", "From the example of the student through the end of the lecture"]],
     ["p04-1", "p04-books-2", "Phenomenology of Perception", "Maurice Merleau-Ponty", "https://search.worldcat.org/search?q=Phenomenology%20of%20Perception%20Maurice%20Merleau-Ponty", ["Preface", "Part One, The Body, opening chapter", "Part One, The Spatiality of One’s Own Body and Motility"]],
     ["p05-1", "p05-books-1", "Of Grammatology", "Jacques Derrida", "https://search.worldcat.org/search?q=Of%20Grammatology%20Jacques%20Derrida", ["Part I, The End of the Book and the Beginning of Writing", "Part I, Linguistics and Grammatology"]],
@@ -217,16 +220,41 @@ const PaideiaReading = (() => {
     ["g06-1", "g06-books-1", "The Gnostic New Age", "April D. DeConick", "https://search.worldcat.org/search?q=The%20Gnostic%20New%20Age%20April%20D.%20DeConick", ["Introduction", "Read the first chapter and map its argument", "Read the next chapter and compare its framing with the introduction"]],
     ["f01-1", "f01-books-1", "Le Petit Nicolas", "René Goscinny and Jean-Jacques Sempé", "https://search.worldcat.org/search?q=Le%20Petit%20Nicolas%20Ren%C3%A9%20Goscinny%20and%20Jean-Jacques%20Semp%C3%A9", ["Un souvenir qu’on va chérir", "Les cow-boys", "Le Bouillon"]],
     ["f02-1", "f02-books-1", "Le Petit Prince", "Antoine de Saint-Exupéry", "https://search.worldcat.org/search?q=Le%20Petit%20Prince%20Antoine%20de%20Saint-Exup%C3%A9ry", ["Chapters 1–4", "Chapters 5–9", "Chapters 10–15", "Chapters 16–21", "Chapters 22–27"]],
-    ["f03-1", "f03-books-1", "Candide", "Voltaire", "https://search.worldcat.org/search?q=Candide%20Voltaire", ["Chapters 1–6", "Chapters 7–12", "Chapters 13–18", "Chapters 19–24", "Chapters 25–30"]],
+    ["f03-1", "f03-books-1", "Candide", "Voltaire", "https://fr.wikisource.org/wiki/Candide,_ou_l%E2%80%99Optimisme/Beuchot_1829", ["Chapters 1-6", "Chapters 7-12", "Chapters 13-18", "Chapters 19-24", "Chapters 25-30"]],
     ["f04-1", "f04-books-1", "L’Étranger", "Albert Camus", "https://search.worldcat.org/search?q=L%E2%80%99%C3%89tranger%20Albert%20Camus", ["Part I, chapters 1–3", "Part I, chapters 4–6", "Part II, chapters 1–3", "Part II, chapters 4–5"]],
     ["f05-1", "f05-books-1", "Trois contes", "Gustave Flaubert", "https://search.worldcat.org/search?q=Trois%20contes%20Gustave%20Flaubert", ["Un cœur simple, opening through Virginie’s departure", "Un cœur simple, from Virginie’s departure to the end", "La Légende de saint Julien l’Hospitalier", "Hérodias"]]
   ];
 
   for (const [, id, , , , portions] of additionalBooks) plans[id] = portions;
 
+  function curatedPart(module) {
+    const resourceId = module.resources[0]?.id || '';
+    if (resourceId.startsWith('cw-') && typeof paideiaCreativeWritingPath !== 'undefined') {
+      return paideiaCreativeWritingPath[module.id];
+    }
+    if (/^r\d/.test(resourceId) && typeof paideiaLiteraturePath !== 'undefined') {
+      return paideiaLiteraturePath[module.id];
+    }
+    if (/^g\d/.test(resourceId) && typeof paideiaGnosticismPath !== 'undefined') {
+      return paideiaGnosticismPath[module.id];
+    }
+    if (/^p\d/.test(resourceId) && typeof paideiaPhilosophyPath !== 'undefined') {
+      return paideiaPhilosophyPath[module.id];
+    }
+    if (/^f\d/.test(resourceId) && typeof paideiaFrenchPath !== 'undefined') {
+      return paideiaFrenchPath[module.id];
+    }
+    return null;
+  }
+
   function addBooks(modules) {
     for (const module of modules) {
       const ids = new Set(module.resources.map(resource => resource.id));
+      for (const resource of curatedPart(module)?.resources || []) {
+        const { parts, ...catalogEntry } = resource;
+        plans[resource.id] = parts;
+        if (!ids.has(resource.id)) module.resources.push(catalogEntry);
+      }
       for (const [anchor, id, title, creator, url] of additionalBooks) {
         if (ids.has(anchor) && !ids.has(id)) {
           module.resources.push({ id, title, creator, url, type: ['cw-brooks-audio', 'f-restaurant', 'p-medieval-series'].includes(id) ? 'podcast' : 'book', note: 'Assigned portions are in My Path.' });
@@ -340,8 +368,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Choose one paragraph from Frankenstein. Mark a repeated word, a change in tone, and a detail you initially missed. Use them to draft a claim and choose one question for a short report.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       },
       {
         "number": 6,
@@ -350,8 +377,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Find one scholarly source relevant to your report question. Record its author, title, and a useful page. Finish the close-reading paper described in MIT’s assignments.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       },
       {
         "number": 14,
@@ -360,8 +386,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Reread the passage from Shelley and the source you compared it with. Revise one paragraph to explain what Shelley changes and why. Save both versions.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       },
       {
         "number": 19,
@@ -370,8 +395,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Pick a scene in Benito Cereno and chart the differences between what a character says, what they do, and what Delano assumes. Use the chart to plan the character-study essay.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       },
       {
         "number": 25,
@@ -380,8 +404,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Choose a theme that appears in both Wilde and Bechdel. Put one passage or panel from each in your notes and draft a thesis about how the two works handle that theme differently.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       }
     ],
     "r01-1": [
@@ -392,8 +415,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Open the provider’s Assignments page and find Essay 1. Use one passage from the assigned reading to build a claim and draft the three-page essay.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": true
+        ]
       },
       {
         "number": 7,
@@ -402,8 +424,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Revisit the first essay. Choose one paragraph where the evidence or reasoning is thin, revise it, and save both versions.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": true
+        ]
       },
       {
         "number": 10,
@@ -412,8 +433,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Use MIT’s Essay 2 prompt. Outline a claim and the passages that support it, then draft the five-page response. The calendar repeats this session number for a registration deadline, which you can ignore.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": true
+        ]
       },
       {
         "number": 16,
@@ -422,8 +442,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Open the Essay 3 prompt on the provider’s Assignments page. Identify each requirement before drafting and save the response with the passages you cite.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": true
+        ]
       },
       {
         "number": 26,
@@ -432,8 +451,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Open the Essay 4 prompt on the provider’s Assignments page. Outline the argument, collect passage references, and draft the seven-page response.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": true
+        ]
       }
     ],
     "r04s-5": [
@@ -444,8 +462,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Use the calendar row for sessions 6–7 to locate the named critics. Note one claim and one Hamlet passage you can use to test it.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       },
       {
         "number": 13,
@@ -454,8 +471,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Locate the Castiglione and Jardine selections in the calendar row. Compare one rule of courtly behavior with one scene in the play.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       },
       {
         "number": 18,
@@ -464,8 +480,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Use the calendar to identify the source materials and the critical selections. Choose a detail in a source and trace how the play changes it.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       },
       {
         "number": 25,
@@ -474,8 +489,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Use the calendar to locate the assigned historical accounts and criticism. Compare one claim about trade or empire with a scene, then finish the paper if you’re following MIT’s writing schedule.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       }
     ],
     "p01-3": [
@@ -486,8 +500,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Read the course syllabus and scan the readings table. Identify the first text and the edition or reference system the course uses. No reading is assigned for the opening meeting.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       },
       {
         "number": 20,
@@ -496,8 +509,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Reopen the passage from Kant assigned in Session 19. Write an example of a conditional instruction and an example of a command Kant would regard as unconditional. Explain the difference.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       },
       {
         "number": 26,
@@ -506,8 +518,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Look back at your notes. Choose two authors who give different answers to one question, state each answer, and write one objection. MIT lists no new reading for the final meeting.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       }
     ],
     "p00-4": [
@@ -518,8 +529,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Read the course description and scan the calendar. Pick one question you want to investigate. Then locate the design argument readings for Session 2.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
-        ],
-        "elective": false
+        ]
       }
     ],
     "r04-1": [
@@ -530,8 +540,7 @@ const PaideiaReading = (() => {
         "instructions": [
           "Read the syllabus and preview the reading list. The Spring 2009 reading table starts at Session 2, with Moll Flanders. This Paideia orientation prepares you for that reading.",
           "Record the edition you’ll use and mark where you intend to stop for the first third."
-        ],
-        "elective": false
+        ]
       }
     ]
   };
@@ -632,8 +641,6 @@ const PaideiaReading = (() => {
 
   // These sequential lecture courses keep their provider order when a lesson is paired with a reading.
   const orderedCourses = new Set(['r05e-1', 'r05e-2', 'r06-1', 'g01-1', 'g02-1', 'p01-3', 'p03-2', 'p08-2']);
-  const electiveIds = new Set(paideiaCurriculum.electives);
-  const requiredIds = new Set(paideiaCurriculum.required);
   const revisedTopics = new Set(paideiaCurriculum.groups.map(([topic]) => topic));
   const referenceFor = id => id.replace(/:(?:reading|lesson):/, ':').replace('.part-', '.');
   const orderedFirst = [
@@ -646,15 +653,74 @@ const PaideiaReading = (() => {
     'The Gospel of Thomas', 'Who gets to describe Barbelo?'
   ];
 
-  function moduleTopics(module, includeElectives) {
+  function curatedTopics(part, groups, assessments) {
+    const items = new Map(groups.flatMap(group => group.items.map(item => [item.id, item])));
+    const used = new Set();
+    const customize = (item, useSourceLink = false) => {
+      const url = part.linkOverrides?.[item.id] || (useSourceLink && part.sourceLinks?.[parentId(item.id)]);
+      const notes = part.notes?.[item.id];
+      if (!notes) return url ? { ...item, url } : item;
+      const { instructions, ...reading } = notes;
+      return {
+        ...item,
+        ...(url ? { url } : {}),
+        ...(instructions ? { instructions } : {}),
+        reading: { portion: item.portion, scope: 'Complete only the assigned portion.', ...reading }
+      };
+    };
+    const units = part.units.flatMap(unit => {
+      const assigned = unit.refs.map(id => {
+        const item = items.get(id);
+        if (!item || used.has(id)) throw new Error('Invalid curated assignment: ' + id);
+        used.add(id);
+        return customize(item, true);
+      });
+      const sequence = [];
+      let pending = [];
+      for (const item of assigned) {
+        if (pending.length && ['video', 'podcast', 'mooc'].includes(item.type)) {
+          sequence.push({ topic: unit.title, items: pending });
+          pending = [];
+        }
+        pending.push(item);
+      }
+      if (pending.length) sequence.push({
+        topic: sequence.length ? unit.title + ' · Commentary' : unit.title,
+        items: pending
+      });
+      if (unit.practice) {
+        const { id, instructions } = unit.practice;
+        used.add(id);
+        sequence.push({
+          topic: 'Practice: ' + unit.title,
+          items: [{ id, title: unit.title, type: 'exercise', instructions }]
+        });
+      }
+      return sequence;
+    });
+
+    const milestones = assessments.map((group, index) => {
+      const replacement = part.assessment?.[index];
+      return {
+        ...group,
+        items: group.items.map(item => replacement ? { ...item, ...replacement } : item)
+      };
+    });
+    const remainingGroups = groups.map(group => ({
+      ...group,
+      items: group.items.filter(item => !used.has(item.id))
+        .map(item => customize(item, !!part.notes?.[item.id]))
+    })).filter(group => group.items.length);
+    return [...units, ...remainingGroups, ...milestones];
+  }
+
+  function moduleTopics(module) {
     const firstId = module.resources.some(resource => resource.id === 'g00-2')
       ? 'g00-1' : module.resources[0]?.id;
     const all = module.resources.flatMap(steps);
     const remaining = new Map(all.map(item => [referenceFor(item.id), item]));
     const positions = new Map([...remaining.keys()].map((key, index) => [key, index]));
     const groups = [];
-    const optional = item => (item.elective || electiveIds.has(parentId(item.id)) || electiveIds.has(referenceFor(item.id))) &&
-      !requiredIds.has(referenceFor(item.id));
     const definitions = [
       ...paideiaCurriculum.groups,
       ...topicGroups.filter(([topic]) => !revisedTopics.has(topic) &&
@@ -667,18 +733,17 @@ const PaideiaReading = (() => {
         ? ['cw-poems:1.1', 'cw-poems:1.2', 'cw-poems:1.3'] : [id]);
       if (!references.every(reference => remaining.has(reference))) continue;
       const items = references.map(reference => remaining.get(reference));
-      const elective = items.every(optional);
       references.forEach(reference => remaining.delete(reference));
       if (exercise) items.push({ id: 'exercise:' + references[0], title: exercise, type: 'exercise' });
       const priority = orderedFirst.indexOf(topic);
       const courseReference = references.find(reference => orderedCourses.has(parentId(reference)));
       const position = priority < 0 ? positions.get(courseReference || references[0]) : priority - orderedFirst.length;
-      groups.push({ topic, items, position, elective });
+      groups.push({ topic, items, position });
     }
 
     for (const [reference, item] of remaining) {
       groups.push({ topic: item.portion || item.title, items: [item],
-        position: positions.get(reference), elective: optional(item) });
+        position: positions.get(reference) });
     }
     groups.sort((a, b) => a.position - b.position);
 
@@ -699,9 +764,9 @@ const PaideiaReading = (() => {
       topic: topic + ' · ' + module.title,
       items: [{ id: 'assessment:' + firstId + ':' + (i + 1), title, type: 'exercise' }]
     })) : [];
-    return [...groups.filter(group => !group.elective), ...assessments,
-      ...(includeElectives ? groups.filter(group => group.elective) : [])]
-      .map(group => ({
+    const part = curatedPart(module);
+    const path = part ? curatedTopics(part, groups, assessments) : [...groups, ...assessments];
+    return path.map(group => ({
         ...group,
         modId: module.id,
         items: group.items.map(item => ({
@@ -711,8 +776,8 @@ const PaideiaReading = (() => {
       }));
   }
 
-  function studyTopics(modules, includeElectives = false) {
-    return modules.flatMap(module => moduleTopics(module, includeElectives));
+  function studyTopics(modules) {
+    return modules.flatMap(moduleTopics);
   }
 
   function currentTopic(modules, completed) {

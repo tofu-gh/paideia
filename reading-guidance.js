@@ -220,6 +220,7 @@ const PaideiaReadingGuidance = (() => {
   };
 
   function describe(item) {
+    if (item.reading) return item.reading;
     if (courseReading[item.id]) return courseReading[item.id];
     const source = item.id.split(":")[0];
     const objective = readingObjectives[source];
@@ -347,6 +348,16 @@ const PaideiaReadingGuidance = (() => {
     if (item.type === "exercise") return [
       "Use the source or example named in the prompt. If it doesn’t name one, start with the materials in this topic. Write or record a response that covers each requested part.",
       check + " Keep the response with your topic notes."
+    ];
+    if (reading && track === "cw") return [
+      item.type === "podcast"
+        ? "Play the assigned reading. Keep the poem in front of you and mark where the voice pauses or stresses a word."
+        : "Open the linked text or find the named selection in your copy. Use the craft question above to mark a particular line, paragraph, or example.",
+      "Save the reference and a short note on what the writer’s choice does for the reader. Keep it with your workshop notes."
+    ];
+    if (reading && ["video", "podcast"].includes(item.type)) return [
+      "Use the assigned timestamp or transcript section. Pause to summarize the example, using the focus above.",
+      notes.save
     ];
     if (reading) return [
       "Open the resource or find the named section in your copy. Complete the assigned portion using the focus above.",

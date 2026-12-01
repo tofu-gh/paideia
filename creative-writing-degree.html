@@ -37,14 +37,14 @@
         </div>
         <div class="lg:col-span-4 bg-[#16181c] border border-zinc-800 rounded-xl p-5 shadow-sm">
           <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500 mb-2">
-            <span>MY CREATIVE WRITING PROGRESS</span>
+            <span>REQUIRED CREATIVE WRITING PROGRESS</span>
             <span id="hero-progress-pct" class="text-[#8bc8d0] font-semibold">0%</span>
           </div>
           <div class="w-full h-2.5 bg-zinc-800/80 rounded-full overflow-hidden mb-3">
             <div id="hero-progress-bar" class="h-full bg-[#69a9b3] transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="flex items-center justify-between text-sm text-zinc-300">
-            <span><strong id="hero-completed-count">0</strong> of <strong id="hero-total-count">0</strong> resources</span>
+            <span><strong id="hero-completed-count">0</strong> of <strong id="hero-total-count">0</strong> required steps</span>
 
           </div>
         </div>
@@ -86,7 +86,7 @@
         <div>
           <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-zinc-100 mb-1">My Path &amp; Progress</h2>
         <p class="mt-2 text-sm"><a href="./index.html#mypath" class="text-zinc-300 underline">All assignments</a><span class="mx-2 text-zinc-500" aria-hidden="true">·</span><a href="./index.html#assessments" class="text-zinc-300 underline">Assessments</a></p>
-          <p class="text-zinc-400 text-sm">Synced via GitHub Cloud Sync when connected, and saved locally in your browser.</p>
+          <p class="text-zinc-400 text-sm">Follow the required workshop sequence.</p>
         </div>
         <button type="button" id="reset-trigger-btn" class="px-3.5 py-2 rounded-lg border border-[#4a2b30] text-[#d4969e] text-xs font-medium hover:bg-[#29181b]">Reset Progress</button>
       </div>
@@ -114,7 +114,6 @@
         <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
         <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
         <button type="button" data-mpfilter="books" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Books</button>
-        <button type="button" data-mpfilter="electives" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Electives</button>
         <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
       </div>
 
@@ -165,10 +164,11 @@
     </div>
   </div>
 
-  <script src="./creative-writing.js?v=eff3c97930c2"></script>
-  <script src="./curriculum-path.js?v=2d4c91f82a9d"></script>
-  <script src="./reading-guidance.js?v=77685760bbf9"></script>
-  <script src="./reading-plan.js?v=1f24b8bb1348"></script>
+  <script src="./creative-writing.js?v=881eb74a1703"></script>
+  <script src="./curriculum-path.js?v=feb255ede878"></script>
+  <script src="./reading-guidance.js?v=3f5d5c2571fd"></script>
+  <script src="./creative-writing-path.js?v=9a2c25bfb2f4"></script>
+  <script src="./reading-plan.js?v=0e007b194742"></script>
   <script src="./navigation.js?v=5f98b6d8cab4"></script>
   <script>
     const MODULES = creativeWritingModules;
@@ -216,6 +216,7 @@
         exercise: { label: 'Practice', cls: 'bg-zinc-800 text-zinc-300' },
         mooc: { label: 'Open Course', cls: 'bg-[#1c2030] text-[#a3aed9] border-[#303752]' },
         archive: { label: 'Free Archive', cls: 'bg-[#19232b] text-[#8db4cf] border-[#2b3c4a]' },
+        podcast: { label: 'Audio', cls: 'bg-[#19232b] text-[#8db4cf] border-[#2b3c4a]' },
         book: { label: 'Reading', cls: 'bg-zinc-800/80 text-zinc-300 border-zinc-700' }
       };
       return map[type] || map.book;
@@ -225,11 +226,18 @@
       const all = getAllResources();
       const total = all.length;
       const done = all.filter(r => state.completed[r.id]).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById('hero-progress-pct').textContent = `${pct}%`;
-      document.getElementById('hero-progress-bar').style.width = `${pct}%`;
-      document.getElementById('hero-completed-count').textContent = String(done);
-      document.getElementById('hero-total-count').textContent = String(total);
+
+      const required = PaideiaReading.studyTopics(MODULES).flatMap(group => group.items);
+      const requiredDone = required.filter(item => PaideiaReading.isDone(state.completed, item.id)).length;
+      const requiredPercent = required.length ? requiredDone / required.length * 100 : 0;
+      const rounded = Math.round(requiredPercent * 10) / 10;
+      document.getElementById('hero-progress-pct').textContent =
+        requiredPercent > 0 && rounded === 0 ? '<0.1%'
+        : requiredPercent < 100 && rounded === 100 ? '>99.9%' : rounded + '%';
+      document.getElementById('hero-progress-bar').style.width = requiredPercent + '%';
+      document.getElementById('hero-completed-count').textContent = String(requiredDone);
+      document.getElementById('hero-total-count').textContent = String(required.length);
+
       const startedMods = MODULES.filter(m => m.resources.some(r => state.completed[r.id])).length;
       document.getElementById('mp-done').textContent = String(done);
       document.getElementById('mp-total').textContent = String(total);
@@ -327,7 +335,7 @@
         ' of ' + required.length + ' required steps complete';
       const current = PaideiaReading.currentTopic(MODULES, state.completed);
       const currentIds = new Set(current?.items.map(item => item.id));
-      const all = PaideiaReading.studyTopics(MODULES, true).flatMap(group =>
+      const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
         group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
         if (state.mpFilter === 'books') return r.type === 'book' || r.type === 'drive';
@@ -344,7 +352,7 @@
         const checked = PaideiaReading.isDone(state.completed, r.id);
         const badge = r.type === "exercise" ? { label: "Practice", cls: "bg-zinc-800 text-zinc-300" } : typeBadge(r.type);
         return `
-          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}${r.group.elective ? " (elective)" : ""}</h3>` : ''}
+          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}</h3>` : ''}
           <div class="px-4 py-3.5 flex items-start justify-between gap-4">
             <label class="flex items-start gap-3 cursor-pointer flex-1">
               <input type="checkbox" data-res-id="${r.id}" ${r.id.startsWith("assessment:") && !checked && !currentIds.has(r.id) ? "disabled" : ""} ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-zinc-600 text-[#69a9b3]" />

@@ -39,14 +39,14 @@
         </div>
         <div class="lg:col-span-4 bg-[#16181c] border border-zinc-800 rounded-xl p-5 shadow-sm">
           <div class="flex items-center justify-between text-xs font-mono-code text-zinc-500 mb-2">
-            <span>MY TRACK PROGRESS</span>
+            <span>REQUIRED PATH PROGRESS</span>
             <span id="hero-progress-pct" class="text-[#a3aed9] font-semibold">0%</span>
           </div>
           <div class="w-full h-2.5 bg-zinc-800/80 rounded-full overflow-hidden mb-3">
             <div id="hero-progress-bar" class="h-full bg-[#7380ad] transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="flex items-center justify-between text-sm text-zinc-300">
-            <span><strong id="hero-completed-count">0</strong> of <strong id="hero-total-count">0</strong> resources</span>
+            <span><strong id="hero-completed-count">0</strong> of <strong id="hero-total-count">0</strong> required steps</span>
 
           </div>
         </div>
@@ -137,7 +137,6 @@
         <button type="button" data-mpfilter="remaining" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Remaining</button>
         <button type="button" data-mpfilter="completed" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Completed</button>
         <button type="button" data-mpfilter="books" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Books</button>
-        <button type="button" data-mpfilter="electives" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">Electives</button>
         <button type="button" data-mpfilter="all" class="mp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium">All Items</button>
       </div>
 
@@ -156,11 +155,12 @@
   </footer>
 
   <script src="./track-courses.js?v=e7abae0de836"></script>
-  <script src="./creative-writing.js?v=eff3c97930c2"></script>
-  <script src="./track-catalog.js?v=499838ee751a"></script>
-  <script src="./curriculum-path.js?v=2d4c91f82a9d"></script>
-  <script src="./reading-guidance.js?v=77685760bbf9"></script>
-  <script src="./reading-plan.js?v=1f24b8bb1348"></script>
+  <script src="./creative-writing.js?v=881eb74a1703"></script>
+  <script src="./track-catalog.js?v=876510a98504"></script>
+  <script src="./curriculum-path.js?v=feb255ede878"></script>
+  <script src="./reading-guidance.js?v=3f5d5c2571fd"></script>
+  <script src="./gnosticism-path.js?v=afd806d9f4c9"></script>
+  <script src="./reading-plan.js?v=0e007b194742"></script>
   <script src="./navigation.js?v=5f98b6d8cab4"></script>
   <script>
     const MODULES = TRACK_CATALOG.find(track => track.key === 'gnosticism').modules;
@@ -221,12 +221,16 @@
       const all = getAllResources();
       const total = all.length;
       const done = all.filter(r => state.completed[r.id]).length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-
-      document.getElementById('hero-progress-pct').textContent = `${pct}%`;
-      document.getElementById('hero-progress-bar').style.width = `${pct}%`;
-      document.getElementById('hero-completed-count').textContent = String(done);
-      document.getElementById('hero-total-count').textContent = String(total);
+      const required = PaideiaReading.studyTopics(MODULES).flatMap(group => group.items);
+      const requiredDone = required.filter(item => PaideiaReading.isDone(state.completed, item.id)).length;
+      const requiredPercent = required.length ? requiredDone / required.length * 100 : 0;
+      const rounded = Math.round(requiredPercent * 10) / 10;
+      document.getElementById('hero-progress-pct').textContent =
+        requiredPercent > 0 && rounded === 0 ? '<0.1%'
+        : requiredPercent < 100 && rounded === 100 ? '>99.9%' : rounded + '%';
+      document.getElementById('hero-progress-bar').style.width = requiredPercent + '%';
+      document.getElementById('hero-completed-count').textContent = String(requiredDone);
+      document.getElementById('hero-total-count').textContent = String(required.length);
 
       const books = all.filter(r => r.type === 'book');
       const booksDone = books.filter(r => state.completed[r.id]).length;
@@ -330,11 +334,9 @@
         ' of ' + required.length + ' required steps complete';
       const current = PaideiaReading.currentTopic(MODULES, state.completed);
       const currentIds = new Set(current?.items.map(item => item.id));
-      const all = PaideiaReading.studyTopics(MODULES, true).flatMap(group =>
+      const all = PaideiaReading.studyTopics(MODULES).flatMap(group =>
         group.items.map(item => ({ ...item, group })));
       const filtered = all.filter(r => {
-        if (state.mpFilter === 'electives') return !!r.group.elective;
-        if (r.group.elective && state.mpFilter === 'remaining') return false;
         if (state.mpFilter === 'books') return r.type === 'book';
         if (state.mpFilter === 'completed') return PaideiaReading.isDone(state.completed, r.id);
         if (state.mpFilter === 'remaining') return !PaideiaReading.isDone(state.completed, r.id);
@@ -351,7 +353,7 @@
         const checked = PaideiaReading.isDone(state.completed, r.id);
         const badge = r.type === "exercise" ? { label: "Practice", cls: "bg-zinc-800 text-zinc-300" } : typeBadge(r.type);
         return `
-          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}${r.group.elective ? " (elective)" : ""}</h3>` : ''}
+          ${startsTopic ? `<h3 class="px-4 py-3 text-sm font-semibold bg-zinc-800/50 text-zinc-100">Part ${r.group.modId} &middot; ${r.group.topic}</h3>` : ''}
           <div class="px-4 py-3.5 flex items-start justify-between gap-4">
             <label class="flex items-start gap-3 cursor-pointer flex-1">
               <input type="checkbox" data-res-id="${r.id}" ${r.id.startsWith("assessment:") && !checked && !currentIds.has(r.id) ? "disabled" : ""} ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-700 focus:ring-indigo-600" />

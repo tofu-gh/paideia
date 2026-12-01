@@ -54,7 +54,7 @@ const TRACK_CATALOG = [
     title: 'Medieval Romance & Dante',
     subtitle: 'University Equivalent: Medieval Literature & The Divine Comedy',
     description: 'Explore Arthurian Grail romances and Dante\'s theological-poetic synthesis of medieval ethics, exile, and visionary cosmos.',
-    deliverable: '2,500-word Allegory & Grail Typology Essay',
+    deliverable: '2,500-word Dante or Romance Essay',
     resources: [
       { id: 'r03-1', title: 'ITAL 310: Dante in Translation', creator: 'Open Yale Courses (Prof. Giuseppe Mazzotta)', type: 'video', url: 'https://oyc.yale.edu/italian-language-and-literature/ital-310', note: 'Full 24-lecture Yale course on the Divine Comedy & Vita Nuova' },
       { id: 'r03-5', title: 'Perceval, the Story of the Grail', creator: 'Chrétien de Troyes', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire (trans. Burton Raffel or William W. Kibler)' },
@@ -67,7 +67,7 @@ const TRACK_CATALOG = [
     title: 'Shakespeare & Early Modern Drama',
     subtitle: 'University Equivalent: Shakespeare & English Renaissance Theatre',
     description: 'Study Shakespearean dramaturgy, metatheatricality, historical contexts of the afterlife, and performance across tragedy, comedy, and romance.',
-    deliverable: '2,500-word Dramaturgical & Close-Reading Essay on 2–3 Plays',
+    deliverable: '2,500-word Comparative Close Reading of Hamlet and Othello',
     resources: [
       { id: 'r04s-1', title: 'Approaching Shakespeare (32 Lectures)', creator: 'University of Oxford (Prof. Emma Smith)', type: 'podcast', url: 'https://podcasts.ox.ac.uk/series/approaching-shakespeare', note: 'Free Oxford audio lecture series covering 32 plays' },
       { id: 'r04s-6', title: 'Shakespeare?s Life and Work', creator: 'HarvardX', type: 'mooc', url: 'https://www.edx.org/learn/shakespeare/harvard-university-shakespeare-s-life-and-work', note: 'HarvardX Shakespeare XSeries' },
@@ -95,7 +95,7 @@ const TRACK_CATALOG = [
     title: 'Romanticism, Gothic & the 19th-Century Novel',
     subtitle: 'University Equivalent: 19th-Century British & Continental Fiction',
     description: 'Analyze social realism, Gothic monstrosity, free indirect style, and Romantic prophecy from Austen, Shelley, and Brontë to Flaubert and William Blake.',
-    deliverable: '3,500-word Romantic Monstrosity & Realist Voice Essay',
+    deliverable: '3,500-word Essay on Gothic or Realist Narration',
     resources: [
       { id: 'r04-1', title: '21L.471: Major English Novels', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-471-major-english-novels-spring-2009/', note: 'Syllabus & readings on the arc of the English novel' },
       { id: 'r04-3', title: 'Pride and Prejudice', creator: 'Jane Austen', type: 'book', url: 'https://search.worldcat.org/search?q=Pride%20and%20Prejudice', note: 'Public catalog search' },
@@ -110,7 +110,7 @@ const TRACK_CATALOG = [
     title: 'Literary Theory & Cultural Criticism',
     subtitle: 'University Equivalent: 20th-Century Literary Theory & Hermeneutics',
     description: 'Survey formalism, structuralism, deconstruction, feminist criticism, and postmodern hyperreality—connecting directly to Philosophy Publics.',
-    deliverable: '3,500-word Theoretical Monograph Essay',
+    deliverable: '3,500-word Essay Comparing Two Critical Methods',
     resources: [
       { id: 'r05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: '26 full Yale lectures: New Criticism, Semiotics, Deconstruction, Feminism' },
       { id: 'r05-2', title: '21L.451: Introduction to Literary Theory', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-451-introduction-to-literary-theory-fall-2014/', note: 'MIT undergraduate theory syllabus & readings' },
@@ -125,7 +125,7 @@ const TRACK_CATALOG = [
     title: 'Modernism, Polyphony & Empire',
     subtitle: 'University Equivalent: Comparative Modernist Fiction & Postcolonial Studies',
     description: 'Analyze stream of consciousness, polyphonic dialogue, alienation, and anti-colonial counter-narratives across Russian, European, American, and African novels.',
-    deliverable: '4,500-word Comparative Modernist Poetics Paper',
+    deliverable: '4,500-word Comparison on Narrative Knowledge or Empire',
     resources: [
       { id: 'r06-1', title: 'AMST 246: Hemingway, Fitzgerald, Faulkner', creator: 'Open Yale Courses (Prof. Wai Chee Dimock)', type: 'video', url: 'https://oyc.yale.edu/american-studies/amst-246', note: 'Includes full Yale lectures on Faulkner and The Sound and the Fury' },
       { id: 'r06-2', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Modernism, Flaubert, Baudelaire, Nietzsche, and cultural crisis' },
@@ -156,7 +156,7 @@ const TRACK_CATALOG = [
     title: 'Post-1945, Latin American Boom & Speculative Fiction',
     subtitle: 'University Equivalent: Postwar American, Latin American & Speculative Novels',
     description: 'Explore archival fiction, Borgesian labyrinths, magical realism, post-1945 American fiction, and Philip K. Dick\'s Gnostic science fiction.',
-    deliverable: '3,500-word Epistemological & Intertextual Essay',
+    deliverable: '3,500-word Essay on How Fiction Asks Us to Judge Truth',
     resources: [
       { id: 'r08-1', title: 'Modern Masterpieces of World Literature', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/modern-masterpieces-world-literature', note: 'Free audit: Enlightenment to global contemporary literature' },
       { id: 'r08-2', title: 'ENGL 291: The American Novel Since 1945', creator: 'Open Yale Courses (Prof. Amy Hungerford)', type: 'video', url: 'https://oyc.yale.edu/english/engl-291', note: '26 full Yale lectures on O\'Connor, Nabokov, Pynchon, Morrison, McCarthy' },
@@ -170,10 +170,10 @@ const TRACK_CATALOG = [
   },
   {
     id: 'XII',
-    title: 'Electives: World Canon, Ethics & Creative Studio',
-    subtitle: 'University Equivalent: Comparative Electives & Fiction Workshop',
+    title: 'World Literature & Literary Ethics',
+    subtitle: 'University Equivalent: Comparative Literature & Fiction Workshop',
     description: 'Broaden your global range with Harvard\'s full World Literature survey, ethical criticism, and applied fiction drafting in NEO.',
-    deliverable: 'Iterative original fiction chapters tested against Lodge, Le Guin, and Wood',
+    deliverable: 'Comparative reading and analysis project in world literature and literary ethics',
     resources: [
       { id: 'r09-1', title: 'Masterpieces of World Literature (Full Course)', creator: 'HarvardX (Prof. Martin Puchner)', type: 'mooc', url: 'https://pll.harvard.edu/course/masterpieces-of-world-literature', note: 'Gilgamesh, Odyssey, 1001 Nights, Candide, Pamuk' },
       { id: 'r09-2', title: '21L.450: Literature and Ethical Values', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-450-literature-and-ethical-values-fall-2002/', note: 'Ethics and narrative judgment across periods' }
@@ -184,7 +184,7 @@ const TRACK_CATALOG = [
     title: 'Senior Capstone: Comparative Humanities Manuscript',
     subtitle: 'University Equivalent: Senior Honors Thesis / Journal Submission',
     description: 'Synthesize primary literary texts, critical theory, and visionary/Gnostic motifs into a publishable academic manuscript.',
-    deliverable: '5,000-word Peer-Review-Ready Comparative Humanities Manuscript (35+ scholarly citations)',
+    deliverable: '5,000-word Comparative Humanities Manuscript, with proposal, annotated bibliography and revision memo',
     resources: [
       { id: 'r10-1', title: 'Fearful Symmetry, The Holy Grail & The Alternative Trinity', creator: 'Northrop Frye, Richard Barber & A.D. Nuttall', type: 'book', url: 'https://www.nypl.org/', note: 'Capstone secondary apparatus for Blake, Grail, and Milton' }
     ]
@@ -198,7 +198,7 @@ const TRACK_CATALOG = [
     description: 'Read short ancient passages, then practice source criticism and SBL citation.',
     deliverable: 'Write a 600-word source comparison with two passage references and one limit on the evidence',
     resources: [
-      { id: 'g00-2', title: 'Student Supplement for The SBL Handbook of Style', creator: 'Society of Biblical Literature', type: 'archive', url: 'https://www.svots.edu/sites/default/files/sblhsrevised2_09.pdf', note: 'Free PDF citation standard for all papers' },
+      { id: 'g00-2', title: 'Student Supplement for The SBL Handbook of Style', creator: 'Society of Biblical Literature', type: 'archive', url: 'https://www.sbl-site.org/sbl-press/browse-books/sbl-handbook-of-style/', note: 'Free PDF citation standard for all papers' },
       { id: 'g00-3', title: 'How to Take Smart Notes', creator: 'Sönke Ahrens', type: 'book', url: 'https://search.worldcat.org/search?q=How%20to%20Take%20Smart%20Notes', note: 'Public catalog search' },
       { id: 'g00-5', title: '"They Say / I Say" & The Craft of Research', creator: 'Graff/Birkenstein & Booth et al.', type: 'book', url: 'https://search.worldcat.org/search?q=%22They%20Say%20/%20I%20Say%22%20%26%20The%20Craft%20of%20Research', note: 'Public catalog search' },
       { id: 'g00-6', title: 'Gnosticism: New Light on the Ancient Tradition of Inner Knowing', creator: 'Stephan A. Hoeller', type: 'book', url: 'https://search.worldcat.org/search?q=Gnosticism%3A%20New%20Light%20on%20the%20Ancient%20Tradition%20of%20Inner%20Knowing', note: 'Public catalog search' },
@@ -210,7 +210,7 @@ const TRACK_CATALOG = [
     title: 'Hebrew Bible & Ancient Near Eastern Matrix',
     subtitle: 'Creation, Wisdom, Prophecy & Theodicy',
     description: 'Read Genesis 1–11, Exodus, Wisdom literature (Proverbs, Job), Isaiah, Ezekiel, and Daniel in their Ancient Near Eastern historical setting.',
-    deliverable: 'Two 1,000w Exegesis Dossiers (Creation/Wisdom & Theodicy/Isaiah) + canonical synthesis notes',
+    deliverable: 'Two 1,000-word passage dossiers on creation and suffering or restoration',
     resources: [
       { id: 'g01-1', title: 'RLST 145: Introduction to the Old Testament (Hebrew Bible)', creator: 'Open Yale Courses (Prof. Christine Hayes)', type: 'video', url: 'https://oyc.yale.edu/religious-studies/rlst-145', note: '24 full Yale lectures on Genesis, Wisdom, Prophecy, and Apocalypticism' },
       { id: 'g01-2', title: 'The SBL Study Bible (NRSVue)', creator: 'Society of Biblical Literature', type: 'book', url: 'https://search.worldcat.org/search?q=The%20SBL%20Study%20Bible%20%28NRSVue%29', note: 'Public catalog search' }
@@ -221,7 +221,7 @@ const TRACK_CATALOG = [
     title: 'Second Temple Apocalypticism & Dead Sea Scrolls',
     subtitle: 'Enochic Judaism & Early Mystical Ascent',
     description: 'Bridge the Hebrew Bible and Nag Hammadi through 1 Enoch, Philo of Alexandria, and the Dead Sea Scrolls.',
-    deliverable: '1,000w Apocalyptic & Enochic Ascent Dossier',
+    deliverable: '1,000-word dossier on ancient revelation',
     resources: [
       { id: 'g01-3', title: '1 Enoch: The Hermeneia Translation', creator: 'George W.E. Nickelsburg & James C. VanderKam', type: 'book', url: 'https://search.worldcat.org/search?q=1%20Enoch%3A%20The%20Hermeneia%20Translation', note: 'Public catalog search' },
       { id: 'g02a-1', title: 'The Dead Sea Scrolls & Nag Hammadi Library (with Prof. Dylan Burns)', creator: 'ESOTERICA (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=DA1ShMHbjzU', note: 'Scholarly comparison of Qumran apocalypticism and Nag Hammadi' },
@@ -245,7 +245,7 @@ const TRACK_CATALOG = [
     title: 'Nag Hammadi & Classical Gnosticism',
     subtitle: 'Sethian, Valentinian & Thomasine Tractates',
     description: 'Engage primary Nag Hammadi codices alongside specialist scholarship on Sethian and Valentinian systems.',
-    deliverable: '4,000-word Intertextual Exegesis Paper (15+ scholarly citations)',
+    deliverable: '4,000-word comparison of two ancient texts',
     resources: [
       { id: 'g03-1', title: 'ESOTERICA: Gnosticism & Nag Hammadi Series', creator: 'Dr. Justin Sledge (YouTube)', type: 'video', url: 'https://www.youtube.com/@TheEsotericaChannel/videos', note: 'Scholarly lectures on Sethianism, Valentinianism, Gospel of Judas, and Hermetica' },
       { id: 'g04n-1', title: 'SHWEP Episode 118: Dylan Burns on Sethian Gnosticism', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/dylan-burns-on-sethian-gnosticism/', note: 'Deep dive into Sethian Platonizing treatises and ritual' },
@@ -260,7 +260,7 @@ const TRACK_CATALOG = [
     title: 'Heresiology & Patristic Polemics',
     subtitle: 'Irenaeus & Hippolytus',
     description: 'Read Irenaeus and Hippolytus critically to separate heresiological rhetoric from underlying Gnostic myth and ritual.',
-    deliverable: '3,500-word Polemical-Rhetorical Analysis Essay (shared with Part VII)',
+    deliverable: 'One-page polemic evidence memo for the shared essay in Part VII',
     resources: [
       { id: 'g04-1', title: 'SHWEP: Secret History of Western Esotericism Podcast', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Selected episodes on Gnosticism and second-century Christian debates' },
       { id: 'g04-2', title: 'Refutation of All Heresies', creator: 'Hippolytus of Rome (trans. M. David Litwa)', type: 'book', url: 'https://search.worldcat.org/search?q=Refutation%20of%20All%20Heresies', note: 'Public catalog search' },
@@ -272,7 +272,7 @@ const TRACK_CATALOG = [
     title: 'Plotinus, Hermeticism & Late Antique Ascent',
     subtitle: 'Neoplatonism, Theurgy & Pistis Sophia',
     description: 'Examine Plotinus\'s philosophical critique of the Gnostics alongside Pistis Sophia, the Corpus Hermeticum, and the Odes of Solomon.',
-    deliverable: 'Integrated into Part VI\'s 3,500w Polemical & Ascent Analysis Essay',
+    deliverable: '3,500-word shared essay on polemic and ascent, using the Part VI evidence memo',
     resources: [
       { id: 'g06p-1', title: 'SHWEP: Jean-Marc Narbonne on Plotinus in Dialogue with the Gnostics', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/jean-marc-narbonne-on-plotinus-in-dialogue-with-the-gnostics/', note: 'Detailed analysis of Enneads II.9 (Against the Gnostics) and Sethian ascent' },
       { id: 'g06p-2', title: 'SHWEP Episode 111: Introducing Plotinus', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/the-philosopher-of-our-time-introducing-plotinus/', note: 'Neoplatonic metaphysics of the One, Intellect, and Soul' },
@@ -289,29 +289,29 @@ const TRACK_CATALOG = [
     deliverable: 'Historiography review feeding directly into Part IX Capstone Manuscript',
     resources: [
       { id: 'g06-1', title: 'The Gnostic Religion, Gnosis & The Gnostic Gospels', creator: 'Hans Jonas, Kurt Rudolph & Elaine Pagels', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Classic historiography)' },
-      { id: 'g00-1', title: 'Johannite School (3 Core Courses)', creator: 'Apostolic Johannite Church', type: 'mooc', url: 'https://www.johannite.org/learn/', note: 'Optional modern reception and practitioner study' },
+      { id: 'g00-1', title: 'Johannite School (3 Core Courses)', creator: 'Apostolic Johannite Church', type: 'mooc', url: 'https://www.johannite.org/learn/', note: 'Modern reception and practitioner study' },
       { id: 'g06-2', title: 'Rethinking "Gnosticism", What Is Gnosticism? & The Gnostics', creator: 'Michael A. Williams, Karen L. King & David Brakke', type: 'book', url: 'https://www.nypl.org/', note: 'Acquire / NYPL (Deconstruction & reconstruction of the category)' },
       { id: 'g08-1', title: 'The Exegesis of Philip K. Dick', creator: 'Philip K. Dick', type: 'book', url: 'https://search.worldcat.org/search?q=The%20Exegesis%20of%20Philip%20K.%20Dick', note: 'Public catalog search' }
     ]
   },
   {
     id: 'IX',
-    title: 'Capstone: Peer-Review-Ready Journal Manuscript',
+    title: 'Capstone: Comparative Research Article',
     subtitle: 'Original Primary-Source Scholarship',
     description: 'Produce a publication-grade religious studies article integrating primary texts in translation with modern historiography.',
-    deliverable: '5,000-word Peer-Review-Ready Religious Studies Article Draft (35+ SBL citations)',
+    deliverable: '5,000-word research article with a proposal, source dossier, annotated bibliography and revision memo',
     resources: [
-      { id: 'g10-1', title: 'SBL Style & ORCID Submission Checklist', creator: 'ORCID & SBL', type: 'archive', url: 'https://orcid.org/', note: 'Final manuscript formatting and journal submission prep' }
+      { id: 'g10-1', title: 'SBL style and ORCID guidance', creator: 'Society of Biblical Literature and ORCID', type: 'archive', url: 'https://www.sbl-site.org/sbl-press/browse-books/sbl-handbook-of-style/', note: 'Final manuscript formatting and journal submission prep' }
     ]
   }
 ] },
   { key: 'philosophy', name: 'Philosophy', storageKey: 'open_philosophy_degree_v1', href: './philosophy-degree.html', modules: [
   {
     id: 'I',
-    title: 'Start Here',
-    subtitle: 'Orientation, Method & Fast Tour of Philosophy',
-    description: 'What philosophy is, what Continental philosophy is, and a fast tour of the whole history before you begin.',
-    deliverable: '600-word synthesis note mapping Ancient, Modern, and Continental traditions in your Zettelkasten',
+    title: "Arguments & Formal Logic",
+    subtitle: "Premises, Validity, Symbolization & Proof",
+    description: "Learn to reconstruct an argument, test it with a counterexample or truth table, and explain your reasoning in prose.",
+    deliverable: "600-word argument analysis with a response to an objection",
     resources: [
       { id: 'p00-1', title: 'Philosophy — Start Here', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official 11-section syllabus & 112-resource portal' },
       { id: "p00-b1", title: "What Does It All Mean?", creator: "Thomas Nagel", type: "book", url: "https://gretchen.law.nyu.edu/fac-books-edited-works/526/", note: "Selected reading assignments in My Path" },
@@ -322,38 +322,38 @@ const TRACK_CATALOG = [
   },
   {
     id: 'II',
-    title: 'Ancient Philosophy',
-    subtitle: 'Presocratics, Plato, Aristotle, Hellenistic Schools & Plotinus',
-    description: 'The Presocratics, Socrates, Plato, Aristotle, the Hellenistic schools (Stoicism, Epicureanism, Skepticism), and Neoplatonism.',
-    deliverable: '1,500-word essay comparing Platonic/Neoplatonic ontology or Stoic ethics with early Christian thought',
+    title: "Ancient Philosophy",
+    subtitle: "Socrates, Aristotle, Mengzi, Nāgasena & Epictetus",
+    description: "Practice reading dialogues and arguments about character, agency, and the self across distinct ancient traditions.",
+    deliverable: "1,500-word comparative essay on virtue or the self",
     resources: [
       { id: "p01-b1", title: "Apology, Crito, and Phaedo", creator: "Plato", type: "book", url: "https://www.gutenberg.org/ebooks/13726", note: "Selected reading assignments in My Path" },
       { id: "p01-b2", title: "Nicomachean Ethics", creator: "Aristotle", type: "book", url: "https://www.gutenberg.org/ebooks/8438", note: "Selected reading assignments in My Path" },
       { id: 'p01-3', title: '24.01: Classics of Western Philosophy', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/syllabus/', note: 'Plato, Aristotle, Descartes, Cavendish, Hume, and Kant' },
       { id: 'p01-4', title: 'SHWEP Episode 111: Introducing Plotinus', creator: 'SHWEP Podcast', type: 'podcast', url: 'https://shwep.net/podcast/the-philosopher-of-our-time-introducing-plotinus/', note: 'Bridge from Plato to Late Antique Neoplatonism and Gnosticism' },
       { id: 'p01-1', title: 'History of Philosophy Without Any Gaps: Classical & Hellenistic', creator: 'Prof. Peter Adamson', type: 'podcast', url: 'https://historyofphilosophy.net/', note: 'Episodes covering Presocratics, Plato, Aristotle, and Stoicism' },
-      { id: 'p01-2', title: 'Philosophy Publics: Section 01 Ancient Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '4 curated core university seminar resources' }
+      { id: 'p01-2', title: 'Philosophy Publics: Section 01 Ancient Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '4 curated supplementary university seminar resources' }
     ]
   },
   {
     id: 'III',
-    title: 'Medieval Philosophy',
-    subtitle: 'Christian, Islamic & Jewish Philosophy (Augustine to Scotus)',
-    description: 'Christian, Islamic, and Jewish philosophy from Augustine, Avicenna, and Maimonides to Aquinas and Duns Scotus.',
-    deliverable: '1,500-word comparative note on medieval metaphysics, negative theology, or universals',
+    title: "Late Antique & Medieval Philosophy",
+    subtitle: "Plotinus, Augustine, Aquinas, Averroes & Maimonides",
+    description: "Trace late antique ideas into medieval debates about reason, scripture, demonstration, and divine attributes.",
+    deliverable: "1,500-word comparative essay evaluating arguments from two authors",
     resources: [
       { id: "p02-b1", title: "Enneads", creator: "Plotinus", type: "book", url: "https://classics.mit.edu/Plotinus/enneads.html", note: "Selected reading assignments in My Path" },
       { id: "p02-b2", title: "Confessions", creator: "Augustine of Hippo", type: "book", url: "https://www.gutenberg.org/ebooks/3296", note: "Selected reading assignments in My Path" },
       { id: 'p02-1', title: 'SHWEP: Neoplatonism & Medieval Esotericism', creator: 'Earl Fontainelle', type: 'podcast', url: 'https://shwep.net/podcast/', note: 'Plotinus, Proclus, Pseudo-Dionysius, and medieval philosophical mysticism' },
-      { id: 'p02-2', title: 'Philosophy Publics: Section 02 Medieval Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '4 curated core resources on Christian, Islamic & Jewish thought' }
+      { id: 'p02-2', title: 'Philosophy Publics: Section 02 Medieval Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '4 curated supplementary resources on Christian, Islamic & Jewish thought' }
     ]
   },
   {
     id: 'IV',
-    title: 'Modern Philosophy',
-    subtitle: 'Descartes to Nietzsche · Rationalism, Kant, Hegel & Marx',
-    description: 'The new science, rationalism & empiricism, Kant\'s critical revolution, Hegel, Marx, and Nietzsche\'s death of God.',
-    deliverable: '2,500-word essay on Kantian critique, Hegelian dialectic, or Nietzschean genealogy',
+    title: "Modern Philosophy, Knowledge & Ethics",
+    subtitle: "Descartes, Hume, Gettier, Kant & Mill",
+    description: "Examine certainty, induction, evidence, and epistemic luck. Apply competing approaches to the same moral decision.",
+    deliverable: "2,500-word essay on evidence or moral reasoning",
     resources: [
       { id: "p03-b1", title: "Meditations on First Philosophy", creator: "René Descartes", type: "book", url: "https://www.earlymoderntexts.com/authors/descartes", note: "Selected reading assignments in My Path" },
       { id: "p03-b2", title: "Groundwork of the Metaphysics of Morals", creator: "Immanuel Kant", type: "book", url: "https://www.gutenberg.org/ebooks/5682", note: "Selected reading assignments in My Path" },
@@ -361,95 +361,95 @@ const TRACK_CATALOG = [
       { id: 'p03-1', title: 'The Modern and the Postmodern (Part 1)', creator: 'Coursera / Wesleyan (Prof. Michael Roth)', type: 'mooc', url: 'https://www.coursera.org/learn/modern-postmodern-1', note: 'Free audit: Enlightenment, Kant, Hegel, Marx, and Nietzsche' },
       { id: "p03-4", title: "The Modern and the Postmodern (Part 2)", creator: "Wesleyan University", type: "mooc", url: "https://www.coursera.org/learn/modern-postmodern-2", note: "Continuation of Part 1" },
       { id: 'p03-2', title: 'Justice (Aristotle, Locke, Kant, Mill, Rawls)', creator: 'HarvardX (Prof. Michael Sandel)', type: 'mooc', url: 'https://pll.harvard.edu/course/justice', note: 'Free Harvard course on modern moral & political philosophy' },
-      { id: 'p03-3', title: 'Philosophy Publics: Section 03 Modern Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated core seminar & lecture resources' }
+      { id: 'p03-3', title: 'Philosophy Publics: Section 03 Modern Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated supplementary seminar & lecture resources' }
     ]
   },
   {
     id: 'V',
-    title: 'Phenomenology & Existentialism',
-    subtitle: 'Husserl, Heidegger, Merleau-Ponty, Sartre, Beauvoir & Fanon',
-    description: 'Consciousness, intentionality, being-in-the-world, anxiety, and freedom across twentieth-century Continental phenomenology.',
-    deliverable: '2,500-word phenomenological or existentialist analysis essay',
+    title: "Phenomenology & Existentialism",
+    subtitle: "Kierkegaard, Heidegger & Sartre",
+    description: "Use concrete cases to study faith, equipment and practical activity, choice, and responsibility.",
+    deliverable: "1,200–1,600 word analysis of a concrete experience or decision",
     resources: [
       { id: "p04-b1", title: "Fear and Trembling", creator: "Søren Kierkegaard", type: "book", url: "https://press.princeton.edu/books/paperback/9780691020266/fear-and-tremblingrepetition", note: "Selected reading assignments in My Path" },
       { id: "p04-b2", title: "Being and Time", creator: "Martin Heidegger", type: "book", url: "https://search.worldcat.org/search?q=isbn%3A9781438432762", note: "Selected reading assignments in My Path" },
       { id: 'p04-1', title: 'Hubert Dreyfus on Husserl & Heidegger (Bryan Magee)', creator: 'UC Berkeley / BBC', type: 'video', url: 'https://www.youtube.com/watch?v=H4_Tsjmqxak', note: 'Clear breakdown of intentionality, Being and Time, and phenomenology' },
       { id: 'p04-2', title: 'Hubert Dreyfus on Kierkegaard (Fear and Trembling)', creator: 'UC Berkeley Lectures', type: 'video', url: 'https://www.youtube.com/watch?v=dKIWraaouu4', note: 'Existentialism in philosophy and literature' },
-      { id: 'p04-3', title: 'Philosophy Publics: Section 04 Phenomenology & Existentialism', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated core resources' }
+      { id: 'p04-3', title: 'Philosophy Publics: Section 04 Phenomenology & Existentialism', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '10 curated supplementary resources' }
     ]
   },
   {
     id: 'VI',
-    title: 'French Theory',
-    subtitle: 'Structuralism, Lacan, Foucault, Levinas, Derrida, Deleuze & Baudrillard',
-    description: 'Language, power, différance, desire, and hyperreality in postwar French philosophy.',
-    deliverable: '3,000-word theoretical essay (pairs directly with Literature Mod 07)',
+    title: "French Theory",
+    subtitle: "Foucault on Discipline & Derrida on Writing",
+    description: "Use close readings to explain how an institution exercises power or how a text constructs a hierarchy of concepts.",
+    deliverable: "1,400–1,800 word analysis of a rule, institution, or text",
     resources: [
       { id: "p05-b1", title: "Discipline and Punish", creator: "Michel Foucault", type: "book", url: "https://www.penguinrandomhouse.com/books/55026/discipline-and-punish-by-michel-foucault-and-alan-sheridan/", note: "Selected reading assignments in My Path" },
       { id: 'p05-1', title: 'ENGL 300: Introduction to Theory of Literature', creator: 'Open Yale Courses (Prof. Paul H. Fry)', type: 'video', url: 'https://oyc.yale.edu/english/engl-300', note: 'Full Yale lectures on Saussure, Lacan, Derrida, de Man, and Foucault' },
       { id: 'p05-2', title: 'Simulacra and Simulation', creator: 'Jean Baudrillard', type: 'book', url: 'https://search.worldcat.org/search?q=Simulacra%20and%20Simulation', note: 'Public catalog search' },
-      { id: 'p05-3', title: 'Philosophy Publics: Section 05 French Theory', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '8 curated core resources' }
+      { id: 'p05-3', title: 'Philosophy Publics: Section 05 French Theory', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '8 curated supplementary resources' }
     ]
   },
   {
     id: 'VII',
-    title: 'Critical Theory & Decolonial Thought',
-    subtitle: 'Frankfurt School, Benjamin, Psychoanalysis & Africana Philosophy',
-    description: 'The Frankfurt School, Walter Benjamin, psychoanalysis, and anticolonial and Africana philosophy.',
-    deliverable: '2,500-word critique bridging critical theory with your Modernism & Empire readings',
+    title: "Critical Theory & Decolonial Thought",
+    subtitle: "Hegel, Marx, Du Bois, Fanon & Wiredu",
+    description: "Compare accounts of recognition, labor, and domination. Test which concepts fit across historical and intellectual contexts.",
+    deliverable: "1,400–1,800 word comparative argument about power or recognition",
     resources: [
       { id: "p06-b1", title: "The Wretched of the Earth", creator: "Frantz Fanon", type: "book", url: "https://groveatlantic.com/book/the-wretched-of-the-earth/", note: "Selected reading assignments in My Path" },
       { id: 'p06-1', title: 'Dr. Justin Sledge on Marx, Hegel & Esoteric Modernity', creator: 'ESOTERICA / Varn Vlog', type: 'podcast', url: 'https://varnvlog.buzzsprout.com/1777565/episodes/15586291-unraveling-the-esoteric-threads-exploring-marx-hegel-and-modernity-with-dr-justin-sledge', note: 'Historical materialism, Hegel, and modernity' },
-      { id: 'p06-2', title: 'Philosophy Publics: Section 06 Critical Theory & Decolonial Thought', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '6 curated core resources' }
+      { id: 'p06-2', title: 'Philosophy Publics: Section 06 Critical Theory & Decolonial Thought', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '6 curated supplementary resources' }
     ]
   },
   {
     id: 'VIII',
-    title: 'Feminist Philosophy',
-    subtitle: 'Beauvoir & After · Sexual Difference, Embodiment & Critical Theory',
-    description: 'Sexual difference, gender, embodiment, oppression, and feminist critical theory.',
-    deliverable: '2,000-word essay connecting Woolf or Beauvoir to contemporary feminist theory',
+    title: "Feminist Philosophy",
+    subtitle: "Beauvoir, bell hooks & Miranda Fricker",
+    description: "Connect debates about oppression and representation to the ways institutions and social habits affect people as knowers.",
+    deliverable: "1,300–1,700 word case analysis about an identifiable injustice",
     resources: [
       { id: "p07-b1", title: "The Second Sex", creator: "Simone de Beauvoir", type: "book", url: "https://www.penguinrandomhouse.com/books/10379/the-second-sex-by-simone-de-beauvoir-newly-translated-by-constance-borde-and-sheila-malovany/", note: "Selected reading assignments in My Path" },
       { id: 'p07-1', title: "A Room of One's Own", creator: 'Virginia Woolf', type: 'book', url: 'https://search.worldcat.org/search?q=A%20Room%20of%20One%27s%20Own', note: 'Public catalog search' },
-      { id: 'p07-2', title: 'Philosophy Publics: Section 07 Feminist Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '9 curated core resources' }
+      { id: 'p07-2', title: 'Philosophy Publics: Section 07 Feminist Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '9 curated supplementary resources' }
     ]
   },
   {
     id: 'IX',
-    title: 'Electives: Death, Human Nature & Analytic Bridges',
-    subtitle: 'Philosophy Courses Outside the Core Continental Sequence',
-    description: 'Go deeper or sideways into metaphysics of death, philosophy of mind, and cognitive science.',
-    deliverable: 'Optional 1,500-word elective seminar paper',
+    title: "Political Authority & Personal Identity",
+    subtitle: "Hobbes, Rawls, Locke & Parfit",
+    description: "Compare accounts of political authority and fair rules, then test rival views of what makes someone the same person over time. The paired Yale courses extend these topics.",
+    deliverable: "Argument maps, case exercises, and a seminar paper",
     resources: [
       { id: "p08-b1", title: "A Theory of Justice", creator: "John Rawls", type: "book", url: "https://www.hup.harvard.edu/books/9780674000780", note: "Selected reading assignments in My Path" },
       { id: 'p08-2', title: 'PHIL 176: Death', creator: 'Open Yale Courses (Prof. Shelly Kagan)', type: 'video', url: 'https://oyc.yale.edu/death/phil-176', note: '26 full Yale lectures on personal identity, the soul, immortality, and mortality' },
       { id: 'p08-3', title: 'PHIL 181: Philosophy and the Science of Human Nature', creator: 'Open Yale Courses (Prof. Tamar Gendler)', type: 'video', url: 'https://oyc.yale.edu/philosophy/phil-181', note: '26 full Yale lectures pairing Plato, Aristotle, and Hume with cognitive science' },
-      { id: 'p08-1', title: 'Philosophy Publics: Section 08 Electives', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Curated elective courses outside the core sequence' }
+      { id: 'p08-1', title: 'Philosophy Publics: Section 08', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Further courses in analytic and applied philosophy' }
     ]
   },
   {
     id: 'X',
-    title: 'Interdisciplinary Electives',
-    subtitle: 'Philosophy with History, Science, Religion & Art',
-    description: 'Philosophy in conversation with history, science, religion, and art—your direct bridge to Literature and Gnosticism.',
-    deliverable: '2,000-word interdisciplinary synthesis linking philosophy with Gnosticism or literary ethics',
+    title: "Interdisciplinary Philosophy",
+    subtitle: "Philosophy with Literature & Gnosticism",
+    description: "Explore how literature can furnish evidence for an ethical argument, or compare a religious text with a philosophical account of the self or the good.",
+    deliverable: "1,200–1,600 word interdisciplinary interpretation",
     resources: [
       { id: "p09-b1", title: "The Republic", creator: "Plato", type: "book", url: "https://www.gutenberg.org/ebooks/1497", note: "Selected reading assignments in My Path" },
       { id: 'p09-1', title: '21L.450: Literature and Ethical Values', creator: 'MIT OpenCourseWare', type: 'mooc', url: 'https://ocw.mit.edu/courses/21l-450-literature-and-ethical-values-fall-2002/', note: 'History of ethical speculation in literature' },
       { id: 'p09-2', title: 'ESOTERICA: Philosophical Foundations of Western Esotericism', creator: 'Dr. Justin Sledge (YouTube)', type: 'video', url: 'https://www.youtube.com/watch?v=ULXb3h3nxnQ', note: 'Neoplatonism, Hermeticism, and philosophical mysticism' },
-      { id: 'p09-3', title: 'Philosophy Publics: Section 09 Interdisciplinary Electives', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Official interdisciplinary elective list' }
+      { id: 'p09-3', title: 'Philosophy Publics: Section 09 Interdisciplinary Philosophy', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: 'Interdisciplinary reading and course list' }
     ]
   },
   {
     id: 'XI',
-    title: 'Capstone',
-    subtitle: 'Write & Share a Philosophical Essay',
-    description: 'Write and share a rigorous philosophical essay synthesizing your reading across the curriculum.',
-    deliverable: '4,000–5,000 word Philosophical Essay (publishable or Zettelkasten-backed capstone)',
+    title: "Capstone",
+    subtitle: "Proposal, Evidence Map, Draft, Feedback & Revision",
+    description: "Develop a research question from your earlier work. Build and test an argument using primary passages and scholarly secondary sources.",
+    deliverable: "4,000–5,000 word philosophical essay with bibliography and revision memo",
     resources: [
-      { id: "p10-b1", title: "The Craft of Research, 5th edition", creator: "Wayne C. Booth et al.", type: "book", url: "https://www.chicagomanual.org/ucp/books/book/chicago/C/bo215874008.html", note: "Selected reading assignments in My Path" },
-      { id: 'p10-1', title: 'Philosophy Publics: Section 10 Capstone', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '2 core capstone resources & essay guidelines' }
+      { id: "p10-b1", title: "The Craft of Research, 5th edition", creator: "Wayne C. Booth et al.", type: "book", url: "https://press.uchicago.edu/ucp/books/book/chicago/C/bo215874008.html", note: "Selected reading assignments in My Path" },
+      { id: 'p10-1', title: 'Philosophy Publics: Section 10 Capstone', creator: 'Philosophy Publics', type: 'portal', url: 'https://study.philosophypublics.com/', note: '2 supplementary capstone resources & essay guidelines' }
     ]
   }
 ] },
@@ -457,23 +457,23 @@ const TRACK_CATALOG = [
   { key: 'french', name: 'French', storageKey: 'open_french_degree_v1', href: './french-degree.html', modules: [
   {
     id: 'I',
-    title: 'Foundations (A1)',
-    subtitle: 'Core Pronunciation, Vocabulary & First-Semester Grammar',
-    description: 'Build core French syntax, high-frequency vocabulary, and listening comprehension from scratch.',
-    deliverable: 'Submit your A1 checkpoint recording and short message. Include what you understood from the notice and audio.',
+    title: "Foundations (A1)",
+    subtitle: "Introductions, pronunciation, plans, and everyday requests",
+    description: "Follow exact sections of Français interactif and short video exercises. Hear and say greetings, read signs and menus, and write simple messages.",
+    deliverable: "A short introduction and meeting exchange, a written confirmation, and listening and reading notes",
     resources: [
       { id: 'f01-1', title: 'Lingvist French', creator: 'Lingvist', type: 'mooc', url: 'https://lingvist.com/course/learn-french-online/', note: 'Daily spaced-repetition vocabulary drills' },
-      { id: 'f01-2', title: 'Français interactif (Open University Course)', creator: 'University of Texas at Austin (COERLL)', type: 'mooc', url: 'https://www.laits.utexas.edu/fi/', note: '320 videos, phonetics audio, and free downloadable PDF textbook' },
+      { id: 'f01-2', title: "Français interactif", creator: 'University of Texas at Austin (COERLL)', type: 'mooc', url: "https://utexas.pressbooks.pub/francais-interactif/", note: "The required path uses named sections in the revised and original editions. Follow the links in My Path." },
       { id: 'f01-3', title: "Tex's French Grammar", creator: 'University of Texas at Austin', type: 'mooc', url: 'https://www.laits.utexas.edu/tex/', note: 'Comprehensive free grammar reference with self-correcting exercises' },
-      { id: 'f01-4', title: 'TV5MONDE Apprendre — Niveau A1 Débutant', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/a1-debutant', note: 'Free interactive video listening exercises' }
+      { id: 'f01-4', title: "TV5MONDE Première classe (A1)", creator: 'TV5MONDE', type: 'mooc', url: "https://apprendre.tv5monde.com/fr/exercices/premiere-classe", note: "Themed video activities with individually assigned exercise sets." }
     ]
   },
   {
     id: 'II',
-    title: 'Elementary Consolidation (A2)',
-    subtitle: 'Past Tenses, Pronouns & Structured Grammar',
-    description: 'Consolidate passé composé, imparfait, object pronouns, and everyday reading fluency.',
-    deliverable: 'Submit the A2 role-play and written confirmation, with a short French retelling of the listening passage.',
+    title: "Everyday French (A2)",
+    subtitle: "Past events, short narratives, and making arrangements",
+    description: "Listen to interviews and a graded story. Use the passé composé and imparfait to retell events, then handle a change of plan in speech and writing.",
+    deliverable: "A recorded past-tense retelling and role-play, with a 60–80 word written confirmation",
     resources: [
       { id: 'f02-1', title: 'TV5MONDE Apprendre — Niveau A2 Élémentaire', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/a2-elementaire', note: 'Free interactive A2 video & comprehension drills' },
       { id: 'f02-2', title: 'Practice Makes Perfect: Complete French All-in-One (3rd ed.)', creator: 'Annie Heminway', type: 'book', url: 'https://www.vitalsource.com/products/practice-makes-perfect-complete-french-annie-heminway-v9781260121049', note: 'Choose 1 structured grammar workbook' },
@@ -482,47 +482,47 @@ const TRACK_CATALOG = [
   },
   {
     id: 'III',
-    title: 'Academic Reading Bridge (B1)',
-    subtitle: 'Programmed Reading for Humanities Scholarship',
-    description: 'Transition from conversational French to decoding complex academic prose, literary tenses (passé simple), and scholarly syntax.',
-    deliverable: 'Complete French for Reading and translate 2 short humanities excerpts without machine translation',
+    title: "Independent French and Reading (B1)",
+    subtitle: "Chronology, point of view, and reported ideas",
+    description: "Use an illustrated reader, a public speech, a report, and a short literary passage to practice summarizing and distinguishing whose account you are hearing or reading.",
+    deliverable: "A two-minute French briefing and a 130–160 word response using two sources",
     resources: [
-      { id: 'f03-1', title: 'French for Reading', creator: 'Karl C. Sandberg & Eddison C. Tatham', type: 'book', url: 'https://www.biblio.com/9780133316032', note: 'Gold-standard programmed textbook for graduate reading exams' },
+      { id: 'f03-1', title: "French for Reading", creator: 'Karl C. Sandberg & Eddison C. Tatham', type: 'book', url: "https://openlibrary.org/works/OL5912804W/French_for_reading", note: "Programmed reading and translation practice." },
       { id: 'f03-2', title: 'TV5MONDE Apprendre — Niveau B1 Intermédiaire', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/b1-intermediaire', note: 'Free B1 news, history, and culture comprehension exercises' }
     ]
   },
   {
     id: 'IV',
-    title: 'Francophone Academic Journals (B2)',
-    subtitle: 'Independent Reading of Peer-Reviewed Scholarship',
-    description: 'Read and critique peer-reviewed French religious studies, literary criticism, and philosophy articles directly in French.',
-    deliverable: '2,400-word Francophone Journal Précis Dossier (3 × 800w critiques without machine translation)',
+    title: "Arguments and Francophone Scholarship (B2)",
+    subtitle: "Listening for nuance, defending a view, and writing a précis",
+    description: "Compare an interview with an institutional source, then practice attributing claims and evaluating evidence in scholarly French.",
+    deliverable: "A 300–450 word French précis, with listening notes and a recorded defense",
     resources: [
-      { id: 'f04-1', title: 'Érudit — Laval théologique et philosophique', creator: 'Érudit', type: 'archive', url: 'https://www.erudit.org/fr/revues/ltp/1994-v50-n2-ltp2149/400847ar.pdf', note: 'Open-access Francophone theology & philosophy articles' },
-      { id: 'f04-2', title: 'Persée Digital Humanities Portal', creator: 'Persée', type: 'archive', url: 'https://info.persee.fr/persee-portal/?lang=en', note: 'Open-access archive of French humanities journals' },
+      { id: 'f04-1', title: "Les textes de Nag Hammadi et le problème de leur classification", creator: "Catherine Barry", type: 'archive', url: "https://id.erudit.org/iderudit/400847ar", note: "Read two short selections from the conference report." },
+      { id: 'f04-2', title: "Le conteur dans Un cœur simple", creator: "Dominique Rabaté", type: 'archive', url: "https://www.persee.fr/doc/litt_0047-4800_2002_num_127_3_1767", note: "Read selected opening paragraphs on narrative voice." },
       { id: 'f04-3', title: 'TV5MONDE Apprendre — Niveau B2 Avancé', creator: 'TV5MONDE', type: 'mooc', url: 'https://apprendre.tv5monde.com/fr/exercices/b2-avance', note: 'Advanced comprehension & critical analysis exercises' }
     ]
   },
   {
     id: 'V',
-    title: 'Nineteenth-Century Archival Primary Texts',
-    subtitle: 'BnF Gallica & Neo-Gnostic / Literary Sources',
-    description: 'Work directly with nineteenth-century French digitized books and periodicals from the Bibliothèque nationale de France.',
-    deliverable: '3,500-word Archival Historiography Essay citing Gallica ARK permalinks',
+    title: "French in the Archives",
+    subtitle: "Gallica searches, editions, transcriptions, and stable links",
+    description: "Practice with a specific Flaubert scan and an earlier edition’s catalogue record. Learn to check extracted text against the image and to cite the page you actually used.",
+    deliverable: "A 450–650 word French archival dossier and a two-minute source walkthrough",
     resources: [
-      { id: 'f05-1', title: 'Gallica (BnF) — 19th-C French Gnostic & Literary Works', creator: 'Bibliothèque nationale de France', type: 'archive', url: 'https://gallica.bnf.fr/accueil/en/html/accueil-en', note: 'Free archival scans: Doinel, Fabré-Palaprat, Bricaud, Guénon, Flaubert' },
-      { id: 'f05-2', title: 'Gnostic Philosophy & Western Esotericism', creator: 'Tobias Churton; Faivre & Hanegraaff', type: 'book', url: 'https://www.nypl.org/', note: 'Secondary context for the French esoteric revival (NYPL / print)' }
+      { id: 'f05-1', title: "Trois contes (Gallica scan)", creator: "Gustave Flaubert, Bibliothèque nationale de France", type: 'archive', url: "https://gallica.bnf.fr/ark:/12148/bpt6k208219z", note: "Use the title page, contents, and opening of Un cœur simple." },
+      { id: 'f05-2', title: "Western Esotericism — Historical Background", creator: 'Tobias Churton; Faivre & Hanegraaff', type: 'book', url: 'https://www.nypl.org/', note: "Supplementary context from Churton, Faivre, and Hanegraaff. Some material is in English." }
     ]
   },
   {
     id: 'VI',
-    title: 'Critical Editions & Commentary',
-    subtitle: 'Université Laval BCNH & Pléiade Apparatus',
-    description: 'Engage the premier Francophone critical commentaries on Nag Hammadi and compare their philological choices against English translations.',
-    deliverable: '3,100-word BCNH Critical Commentary Comparison',
+    title: "French Critical Editions and Translation",
+    subtitle: "Commentary, text alignment, and editorial uncertainty",
+    description: "Read a French and English translation of the same passage, listen to a specialist interview, and distinguish choices about wording from claims about a manuscript.",
+    deliverable: "A 550–750 word French comparison, an annotated alignment table, and an oral explanation",
     resources: [
-      { id: 'f06-1', title: 'Université Laval BCNH Critical Editions', creator: 'Bibliothèque copte de Nag Hammadi', type: 'archive', url: 'https://www.naghammadi.org/en/bcnh', note: 'Textes 5, 21, 32 (pair with NYPL / Interlibrary Loan)' },
-      { id: 'f06-2', title: 'Écrits gnostiques (Bibliothèque de la Pléiade)', creator: 'Jean-Pierre Mahé & Paul-Hubert Poirier (eds.)', type: 'book', url: 'https://www.nypl.org/', note: 'Consult via NYPL / Interlibrary Loan' }
+      { id: 'f06-1', title: "Bibliothèque copte de Nag Hammadi — Critical Editions", creator: 'Bibliothèque copte de Nag Hammadi', type: 'archive', url: "https://www.pulaval.com/collections/bibliotheque-copte-de-nag-hammadi", note: "Textes 5, 21, and 32. My Path names each edition and links to its publisher." },
+      { id: 'f06-2', title: "Le Livre des secrets de Jean — French long recension", creator: "Bibliothèque copte de Nag Hammadi", type: 'book', url: "https://www.naghammadi.org/sites/naghammadi.org/files/contenu/traductions/NH-II-1-Livre-des-secrets-de-Jean.pdf", note: "Read the selected lines in the open French translation." }
     ]
   }
 ] }

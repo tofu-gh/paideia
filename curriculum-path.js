@@ -248,7 +248,7 @@ const paideiaCurriculum = {
       "cw-brooks",
       "We Real Cool",
       "Gwendolyn Brooks",
-      "https://www.poetryfoundation.org/poetrymagazine/poems/28112/we-real-cool",
+      "https://poets.org/poem/we-real-cool",
       [
         "Read the poem on the page. Mark the line endings."
       ]
@@ -268,9 +268,16 @@ const paideiaCurriculum = {
       "cw-alison",
       "Meander, Spiral, Explode",
       "Jane Alison",
-      "https://magazine.arts.virginia.edu/stories/jane-alison-and-meander-spiral-explode-design-and-pattern-in-narrative",
+      "https://books.catapult.co/books/meander-spiral-explode/",
       [
-        "Read the introduction and choose one pattern to apply to a scene sequence."
+        {
+          "portion": "Introduction",
+          "reading": {
+            "portion": "Introduction to Meander, Spiral, Explode",
+            "scope": "Read the introduction in the book. The link opens the publisher’s description.",
+            "objective": "Name one organizing pattern Alison proposes beyond the dramatic arc and sketch where it might change a sequence you have outlined."
+          }
+        }
       ]
     ],
     [
@@ -901,56 +908,5 @@ const paideiaCurriculum = {
         "Section V, Sceptical Solution"
       ]
     ]
-  },
-  "electives": [
-    "r00-2",
-    "r00-8",
-    "r09-1",
-    "r03-5",
-    "r03-6",
-    "r05-2",
-    "r06-2",
-    "r06-10",
-    "p00-2",
-    "p00-3",
-    "p01-1",
-    "p02-2",
-    "p03-1",
-    "p03-4",
-    "p09-2",
-    "f01-1",
-    "f01-3",
-    "f02-3",
-    "cw-alison",
-    "g00-1",
-    "g00-3",
-    "g00-5",
-    "g00-6",
-    "g03-3",
-    "g03-5",
-    "r00-1",
-    "r04s-5",
-    "r04s-4",
-    "r10-1",
-    "r09-2",
-    "p05-1",
-    "g03-2:4",
-    "g03-1",
-    "g06-1",
-    "g06-2",
-    "p00-1"
-  ],
-  "required": [
-    "g03-3:1",
-    "g03-3:2",
-    "g03-3:3",
-    "g03-5:1",
-    "r00-1:1",
-    "p05-1:10",
-    "p05-1:11",
-    "g03-1:1",
-    "g03-1:2",
-    "g03-1:10",
-    "p00-1:2"
-  ]
+  }
 };
