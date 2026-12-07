@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T03:14:55.211Z",
+  "updatedAt": "2026-12-07T04:26:35.654Z",
   "literature": {
     "completed": {
       "r00-mit-intro": true
@@ -39,7 +39,9 @@
     }
   },
   "creativeWriting": {
-    "completed": {},
+    "completed": {
+      "cw-lamott:reading:1": true
+    },
     "expanded": {}
   }
 }
