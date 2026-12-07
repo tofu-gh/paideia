@@ -266,7 +266,7 @@ const PaideiaReading = (() => {
   // Pair related resources by their stable installment IDs.
   const topicGroups = [
     ...(typeof creativeWritingTopics === 'undefined' ? [] : creativeWritingTopics),
-    ["Session 1 — Introduction to Writing About Literature", ["r00-mit-intro"]],
+    ["Session 1 - MIT syllabus orientation", ["r00-mit-intro"]],
     ["Levels of reading and close reading",["r00-3:1","r00-3:2","r00-8:1","r00-7"],"Annotate a paragraph and explain how one word shapes your interpretation."],
     ["Analytical reading in practice",["r00-3:3","r00-3:4"],"Apply the analytical reading questions to a course text. Identify its main argument and explain where you agree or disagree."],
     ["Deepening analytical reading",["r00-3:8","r00-3:5"]],
@@ -364,7 +364,7 @@ const PaideiaReading = (() => {
       {
         "number": 5,
         "portion": "Session 5 — Close-reading workshop",
-        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/assignments/#close-reading",
         "instructions": [
           "Choose one paragraph from Frankenstein. Mark a repeated word, a change in tone, and a detail you initially missed. Use them to draft a claim and choose one question for a short report.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -373,7 +373,7 @@ const PaideiaReading = (() => {
       {
         "number": 6,
         "portion": "Session 6 — Library research workshop",
-        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/assignments/#close-reading",
         "instructions": [
           "Find one scholarly source relevant to your report question. Record its author, title, and a useful page. Finish the close-reading paper described in MIT’s assignments.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -382,7 +382,7 @@ const PaideiaReading = (() => {
       {
         "number": 14,
         "portion": "Session 14 — Revising the source essay",
-        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/assignments/#revised-essay",
         "instructions": [
           "Reread the passage from Shelley and the source you compared it with. Revise one paragraph to explain what Shelley changes and why. Save both versions.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -391,7 +391,7 @@ const PaideiaReading = (() => {
       {
         "number": 19,
         "portion": "Session 19 — Character-study workshop",
-        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/assignments/#character-study",
         "instructions": [
           "Pick a scene in Benito Cereno and chart the differences between what a character says, what they do, and what Delano assumes. Use the chart to plan the character-study essay.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -400,7 +400,7 @@ const PaideiaReading = (() => {
       {
         "number": 25,
         "portion": "Session 25 — Comparison essay workshop",
-        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/syllabus/",
+        "url": "https://ocw.mit.edu/courses/21l-000j-writing-about-literature-fall-2010/pages/assignments/#comparison-essay",
         "instructions": [
           "Choose a theme that appears in both Wilde and Bechdel. Put one passage or panel from each in your notes and draft a thesis about how the two works handle that theme differently.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -411,7 +411,7 @@ const PaideiaReading = (() => {
       {
         "number": 4,
         "portion": "Session 4 — First essay",
-        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/assignments/#essays",
         "instructions": [
           "Open the provider’s Assignments page and find Essay 1. Use one passage from the assigned reading to build a claim and draft the three-page essay.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -420,7 +420,7 @@ const PaideiaReading = (() => {
       {
         "number": 7,
         "portion": "Session 7 — First revision",
-        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/assignments/#notes-on-essays",
         "instructions": [
           "Revisit the first essay. Choose one paragraph where the evidence or reasoning is thin, revise it, and save both versions.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -429,7 +429,7 @@ const PaideiaReading = (() => {
       {
         "number": 10,
         "portion": "Session 10 — Second essay",
-        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/assignments/#essays",
         "instructions": [
           "Use MIT’s Essay 2 prompt. Outline a claim and the passages that support it, then draft the five-page response. The calendar repeats this session number for a registration deadline, which you can ignore.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -438,7 +438,7 @@ const PaideiaReading = (() => {
       {
         "number": 16,
         "portion": "Session 16 — Third essay",
-        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/assignments/#essays",
         "instructions": [
           "Open the Essay 3 prompt on the provider’s Assignments page. Identify each requirement before drafting and save the response with the passages you cite.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -447,7 +447,7 @@ const PaideiaReading = (() => {
       {
         "number": 26,
         "portion": "Session 26 — Fourth essay",
-        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/calendar/",
+        "url": "https://ocw.mit.edu/courses/21l-003-introduction-to-fiction-fall-2003/pages/assignments/#essays",
         "instructions": [
           "Open the Essay 4 prompt on the provider’s Assignments page. Outline the argument, collect passage references, and draft the seven-page response.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
@@ -458,36 +458,36 @@ const PaideiaReading = (() => {
       {
         "number": 6,
         "portion": "Session 6–7 — Critical readings on Hamlet",
-        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/calendar/",
+        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/readings/",
         "instructions": [
-          "Use the calendar row for sessions 6–7 to locate the named critics. Note one claim and one Hamlet passage you can use to test it.",
+          "Use the Sessions 6–7 row in MIT Readings for Moretti, Dollimore, Derrida, Carruthers, and Goldberg. Where MIT gives only a book title, use the index to locate its discussion of Hamlet. State one critic’s claim and test it against a passage from the play.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
         ]
       },
       {
         "number": 13,
         "portion": "Session 13–14 — Court conduct and The Duchess of Malfi",
-        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/calendar/",
+        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/readings/",
         "instructions": [
-          "Locate the Castiglione and Jardine selections in the calendar row. Compare one rule of courtly behavior with one scene in the play.",
+          "Find Castiglione, Jardine, Whigham, and the courtesy manuals in the Sessions 13–14 row. Consult the cited material through a library where MIT gives only a citation. Compare one rule of courtly behavior with what happens in a specific scene.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
         ]
       },
       {
         "number": 18,
         "portion": "Session 18–19 — Sources and criticism for Arden of Faversham",
-        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/calendar/",
+        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/readings/",
         "instructions": [
-          "Use the calendar to identify the source materials and the critical selections. Choose a detail in a source and trace how the play changes it.",
+          "Start with the ballad, marriage homily, and Heywood PDFs in the Sessions 18–19 row. Use the same row for Holinshed, Bacon, Baker, and Belsey. Choose a detail in a source and trace how the play changes it.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
         ]
       },
       {
         "number": 25,
         "portion": "Session 25–26 — Sources and criticism for The Island Princess",
-        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/calendar/",
+        "url": "https://ocw.mit.edu/courses/21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003/pages/readings/",
         "instructions": [
-          "Use the calendar to locate the assigned historical accounts and criticism. Compare one claim about trade or empire with a scene, then finish the paper if you’re following MIT’s writing schedule.",
+          "Open the two Hakluyt PDFs in the Sessions 25–26 row, then use the citations for Argensola, Brenner, and Raman to find the remaining material. Compare one claim about trade or empire with a scene and use that comparison in your paper.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
         ]
       }
@@ -495,28 +495,28 @@ const PaideiaReading = (() => {
     "p01-3": [
       {
         "number": 1,
-        "portion": "Session 1 — First class orientation",
-        "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/readings/",
+        "portion": "Session 1 - Read MIT’s notes on the Apology and Crito",
+        "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/resources/mit24_01s16_ses1/",
         "instructions": [
-          "Read the course syllabus and scan the readings table. Identify the first text and the edition or reference system the course uses. No reading is assigned for the opening meeting.",
-          "Save your notes or draft with the session number so you can find it for the next assignment."
+          "Download and read The Apology and Crito, MIT’s Session 1 lecture notes. The separate readings table assigns Plato’s Apology in Session 2.",
+          "Write down one charge against Socrates and one question about his defense to carry into the dialogue."
         ]
       },
       {
         "number": 20,
         "portion": "Session 20 — Continuing Kant’s imperatives",
-        "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/readings/",
+        "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/resources/mit24_01s16_ses19/",
         "instructions": [
-          "Reopen the passage from Kant assigned in Session 19. Write an example of a conditional instruction and an example of a command Kant would regard as unconditional. Explain the difference.",
+          "Use the linked Session 19 lecture notes and reopen Kant’s Groundwork, Second Section. MIT lists no new reading or notes for Session 20. Write one conditional instruction and one command Kant would regard as unconditional. Explain the difference.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
         ]
       },
       {
         "number": 26,
         "portion": "Session 26 — Course review",
-        "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/readings/",
+        "url": "https://ocw.mit.edu/courses/24-01-classics-of-western-philosophy-spring-2016/pages/lecture-notes/",
         "instructions": [
-          "Look back at your notes. Choose two authors who give different answers to one question, state each answer, and write one objection. MIT lists no new reading for the final meeting.",
+          "Use your notes and MIT’s lecture-notes index to review. Choose two authors who give different answers to one question, state each answer, and write one objection. MIT lists no new reading or lecture notes for the final meeting.",
           "Save your notes or draft with the session number so you can find it for the next assignment."
         ]
       }
@@ -524,26 +524,314 @@ const PaideiaReading = (() => {
     "p00-4": [
       {
         "number": 1,
-        "portion": "Session 1 — Course introductions",
-        "url": "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/pages/calendar/",
+        "portion": "Session 1 - Read Basics of Analytic Philosophy",
+        "url": "https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/resources/mit24_00f19_lecturehandout1/",
         "instructions": [
-          "Read the course description and scan the calendar. Pick one question you want to investigate. Then locate the design argument readings for Session 2.",
-          "Save your notes or draft with the session number so you can find it for the next assignment."
+          "Download and read MIT’s first lecture handout, Basics of Analytic Philosophy. The readings table lists no separate text for Session 1.",
+          "Pick a question from the handout. Write a provisional answer and give one reason for it as a numbered premise."
         ]
       }
     ],
     "r04-1": [
       {
         "number": 1,
-        "portion": "Course orientation — Major English Novels",
-        "url": "https://ocw.mit.edu/courses/21l-471-major-english-novels-spring-2009/pages/syllabus/",
+        "portion": "Session 1 - Major English Novels syllabus orientation",
+        "url": "https://ocw.mit.edu/courses/21l-471-major-english-novels-spring-2009/pages/syllabus/#course-description",
         "instructions": [
-          "Read the syllabus and preview the reading list. The Spring 2009 reading table starts at Session 2, with Moll Flanders. This Paideia orientation prepares you for that reading.",
+          "Read Course Description and check Required Textbooks. MIT lists this meeting as introductions. The first assigned reading appears in Session 2.",
           "Record the edition you’ll use and mark where you intend to stop for the first third."
         ]
       }
     ]
   };
+
+  const ethicalValues = '21l-450-literature-and-ethical-values-fall-2002';
+  const mitCourses = {
+    'r00-1': '21l-000j-writing-about-literature-fall-2010',
+    'r01-1': '21l-003-introduction-to-fiction-fall-2003',
+    'r02-7': '21l-422-tragedy-fall-2002',
+    'r04s-4': '21l-009-shakespeare-spring-2004',
+    'r04s-5': '21l-703-english-renaissance-drama-theatre-and-society-in-the-age-of-shakespeare-fall-2003',
+    'r04-1': '21l-471-major-english-novels-spring-2009',
+    'r05-2': '21l-451-introduction-to-literary-theory-fall-2014',
+    'r07-3': '21l-315-prizewinners-spring-2007',
+    'r09-2': ethicalValues,
+    'p09-1': ethicalValues,
+    'p00-4': '24-00-problems-of-philosophy-fall-2019',
+    'p01-3': '24-01-classics-of-western-philosophy-spring-2016'
+  };
+
+  const genesisOpening = {
+    portion: 'Session 1 - Genesis 2–3',
+    page: 'readings',
+    instructions: [
+      'Read Genesis Chapters 2 and 3. MIT names Genesis in its Readings table without giving chapter numbers. Paideia assigns these two chapters to start.',
+      'Find the command in Chapter 2 and compare it with the way it is repeated in Chapter 3. Save the two verse references and explain one difference.'
+    ],
+    studyLinks: [{ label: 'Genesis online (Project Gutenberg)', url: 'https://www.gutenberg.org/ebooks/10' }]
+  };
+
+  const fictionReadingHeadings = [
+    '', 'jane-austen', 'jane-austen', 'mary-shelley', 'mary-shelley', 'herman-melville',
+    'herman-melville', 'herman-melville', 'leo-tolstoy', 'leo-tolstoy', 'nora-okja-keller',
+    'nora-okja-keller', 'oscar-wilde', 'oscar-wilde', 'kate-chopin', 'kate-chopin',
+    'virginia-woolf', 'virginia-woolf', 'virginia-woolf', 'virginia-woolf'
+  ];
+  const theoryHeadings = [
+    'new-criticism-and-american-reader-response-criticism', 'structuralism', 'deconstruction',
+    'psychoanalysis-freud', 'psychoanalysis-and-lacan', 'michel-foucault', 'latour-and-kittler'
+  ];
+  const silentFrankenstein = {
+    label: 'Watch the 1910 Frankenstein (Library of Congress on YouTube)',
+    url: 'https://www.youtube.com/watch?v=s2lYKCIAVoI'
+  };
+  const mitSessionDetails = {
+    'r00-1:12': {
+      portion: 'Session 12 - The 1910 and 1994 Frankenstein films',
+      page: 'readings',
+      studyLinks: [silentFrankenstein],
+      instructions: [
+        'Start with the linked 1910 Library of Congress film. MIT lists an early silent film without identifying the print. Paideia uses this restored version.',
+        'Find Kenneth Branagh’s Mary Shelley’s Frankenstein (1994) through a library, rental, or streaming service. Compare the creation scenes and record how one image or sound in each film shapes your judgment of Victor.'
+      ]
+    },
+    'r00-1:13': {
+      portion: 'Session 13 - Revisit the silent Frankenstein adaptation',
+      page: 'readings',
+      studyLinks: [silentFrankenstein],
+      instructions: [
+        'Rewatch the final mirror scene of the linked 1910 film.',
+        'Compare the ending with Volume III of Shelley’s novel. Cite a passage and note what the film’s ending changes about the creature’s fate.'
+      ]
+    },
+    'r00-1:22': {
+      portion: 'Session 22 - The Importance of Being Earnest in print and on screen',
+      page: 'readings',
+      instructions: [
+        'Finish Wilde’s The Importance of Being Earnest. Find Oliver Parker’s 2002 film through a library, rental, or streaming service. MIT’s Readings page lists the film.',
+        'Pick an exchange that appears in both versions. Compare what you infer from the dialogue alone with what the performers’ timing or expressions add. Save the act and timestamp.'
+      ]
+    },
+    'r01-1:1': {
+      portion: 'Session 1 - Introduction to Fiction syllabus orientation',
+      page: 'syllabus/#course-description',
+      instructions: [
+        'Read Course Description and Required Reading. MIT’s calendar lists an opening meeting without a posted lecture or reading for that session.',
+        'Locate the edition of Northanger Abbey you’ll use next. Write one question about how a storyteller might make an appearance misleading.'
+      ]
+    },
+    'r01-1:27': {
+      portion: 'Session 27 - Course conclusion and synthesis',
+      page: 'readings',
+      instructions: [
+        'MIT lists this as the final meeting. Use your reading notes for this Paideia review.',
+        'Pick two novels from the reading list. In a paragraph, compare one technique both use and cite one passage from each.'
+      ]
+    },
+    'r02-7:1': {
+      portion: 'Session 1 - Biblical passages and two English ballads',
+      resource: 'lec1leviticus',
+      instructions: [
+          'Download the MIT PDF and read its full packet: Leviticus 16, Matthew 26:30–35 and 26:48–75, and the ballads Edward and Sir Patrick Spens.',
+        'Note one detail from each reading about who bears the consequences of another person’s action. Record the verse or stanza for each example.'
+      ]
+    },
+    'r02-7:3': {
+      portion: 'Session 3 - Antigone and The Godfather',
+      page: 'readings',
+      instructions: [
+        'Read Sophocles’s Antigone. Use the Session 3 PDF under MIT Readings as a companion. View Francis Ford Coppola’s The Godfather (1972) through a library, rental, or streaming service. MIT describes a classroom screening.',
+        'Compare one choice in the play and one in the film where loyalty to family clashes with an obligation to others. Save the lines and timestamp you used.'
+      ]
+    },
+    'r04s-4:1': {
+      portion: 'Session 1 - Shakespeare syllabus orientation',
+      page: 'syllabus/#course-requirements',
+      instructions: [
+        'Read Course Requirements. The first meeting is listed as an introduction; OpenCourseWare provides the syllabus and assignments for independent study.',
+        'Find A Midsummer Night’s Dream in the Readings tab. Write down one choice a performer could change even if the words stay the same.'
+      ]
+    },
+    'r04s-4:13': {
+      portion: 'Session 13 - Choose a Hamlet scene to perform',
+      page: 'assignments',
+      instructions: [
+        'Use the performance component in MIT’s Assignments materials as context. For this Paideia exercise, choose 12–20 lines of Hamlet and mark where the speaker’s aim or mood changes.',
+        'Read the lines aloud and record two ways of handling that change. Save the lines and both delivery choices for rehearsal.'
+      ]
+    },
+    'r04s-4:15': {
+      portion: 'Session 15 - Plan the scene rehearsal',
+      page: 'assignments',
+      instructions: [
+        'Reopen the Hamlet passage from Session 13. Mark three cues for pause, movement, or emphasis and explain how each affects the audience.',
+        'Try the scene aloud. Record both parts yourself if needed, then note one change to test in Session 20.'
+      ]
+    },
+    'r04s-4:20': {
+      portion: 'Session 20 - Rehearse and record the scene',
+      page: 'assignments',
+      instructions: [
+        'Apply the change you planned in Session 15. Record a complete run of your selected lines.',
+        'Play it back and save one timestamp where the delivery clarified a relationship or conflict.'
+      ]
+    },
+    'r04s-5:1': {
+      portion: 'Session 1 - English Renaissance Drama syllabus orientation',
+      page: 'syllabus/#general-overview',
+      instructions: [
+        'Read General Overview and scan the titles in Readings. MIT lists an opening meeting without assigned material in the readings table.',
+        'Write one question about how the place or audience for a performance might affect the meaning of a play. Save it to revisit after reading The Spanish Tragedy.'
+      ]
+    },
+    'r04s-5:2': {
+      portion: 'Session 2 - Keith Wrightson, English Society, 1580–1680',
+      page: 'readings',
+      instructions: [
+        'Find the edition listed in the Session 2 row. Read pp. 17–118 and 149–182. MIT provides the book citation.',
+        'Choose one detail about English social hierarchy and one detail about household life. Save the page references for your reading of the plays.'
+      ]
+    },
+    'r04s-5:16': {
+      portion: 'Session 16 - Jonathan Sawday, The Body Emblazoned',
+      page: 'readings',
+      instructions: [
+        'Locate The Body Emblazoned in a library. The MIT row names the book without page numbers and leaves the other secondary readings unspecified. For Paideia, read the introduction.',
+        'Use one of Sawday’s ideas about representing the body to interpret an image or action in The Broken Heart. Save both page or line references.'
+      ]
+    }
+  };
+
+  const shakespeareScreenings = {
+    2: ["A Midsummer Night's Dream", 'Choose a filmed adaptation and record the director and year. The MIT calendar gives the play title.'],
+    6: ['Much Ado About Nothing', 'Choose a filmed adaptation and record the director and year. The MIT calendar gives the play title.'],
+    19: ['Henry V', 'Use Laurence Olivier’s 1944 film.'],
+    21: ['Henry V', 'Use Kenneth Branagh’s 1989 film.'],
+    25: ['Ran', 'Use Akira Kurosawa’s 1985 film and compare it with King Lear.'],
+    30: ["Prospero's Books", 'Use Peter Greenaway’s 1991 film and compare it with The Tempest.']
+  };
+  const shakespeareReports = {
+    18: 'Choose a scene in Henry IV, Part 1. Explain a tension between the public image and private motives of a character.',
+    22: 'Compare how Hal presents himself in Henry IV, Part 1 and as king in Henry V. Cite a passage from each play.',
+    23: 'Choose a speech in Henry V. Explain what the speech asks of its audience and how a performer might deliver that appeal.'
+  };
+
+  const classicsSelections = [
+    '', 'Plato, Apology', 'Plato, Euthyphro', 'Plato, Meno 70a–80d', 'Plato, Meno 80d–100b',
+    'Plato, Phaedo 57a–95b', 'Aristotle, On the Soul, Books II–III; Politics, Book I; On the Generation of Animals',
+    'Aristotle, Nicomachean Ethics, Book I, especially Chapters 1 and 7–8',
+    'Aristotle, Nicomachean Ethics, Book II, especially Chapter 6',
+    'Descartes, Meditation 1', 'Descartes, Meditation 2', 'Descartes, Meditations 3 and 5',
+    'Descartes, Meditation 6; Elisabeth of Bohemia’s correspondence with Descartes, selection in the MIT reading list',
+    'Margaret Cavendish, Observations upon Experimental Philosophy, pp. 125–149 in the Eileen O’Neill edition',
+    'Hume, An Enquiry Concerning Human Understanding, Sections 1–3',
+    'Hume, An Enquiry Concerning Human Understanding, Sections 4–5',
+    'Hume, An Enquiry Concerning Human Understanding, Section 7',
+    'Kant, Groundwork, First Section; “Of the Different Human Races”', 'Kant, Groundwork, Second Section',
+    '', 'Mill, Utilitarianism, Chapters 2 and 4', 'Mill, The Subjection of Women, Chapters 1–2',
+    'Mill, Principles of Political Economy, Book II, Chapter 5; Douglass, My Bondage and My Freedom, Chapters XIV–XVII',
+    'W. E. B. Du Bois, The Souls of Black Folk, Chapters 1–2',
+    'Simone de Beauvoir, The Second Sex, pp. 23–29 in the Borde and Malovany-Chevallier translation'
+  ];
+
+  function mitAssignment(resourceId, item) {
+    const course = mitCourses[resourceId];
+    if (!course) return item;
+    const base = 'https://ocw.mit.edu/courses/' + course + '/';
+    const number = item.number ?? Number(item.portion.match(/^Session (\d+)/)?.[1]);
+    const ordinal = Number(item.id.split(':').at(-1));
+    const details = course === ethicalValues && number === 1
+      ? genesisOpening : mitSessionDetails[resourceId + ':' + number];
+    if (details && !item.instructions) {
+      const { page, resource, ...fields } = details;
+      return { ...item, ...fields, url: base + (resource ? 'resources/' + resource + '/' : 'pages/' + (page.includes('#') ? page : page + '/')) };
+    }
+    if (item.instructions) return item;
+
+    const readings = base + 'pages/readings/';
+    if (resourceId === 'r01-1') return { ...item, url: readings + '#' + fictionReadingHeadings[ordinal - 1] };
+    if (resourceId === 'r05-2') return { ...item, url: readings + '#' + theoryHeadings[ordinal - 1] };
+    if (course === ethicalValues && number === 4) return {
+      ...item,
+      url: readings,
+      portion: 'Session 4 - Plato, Republic, 403d–445d (Stephanus numbers)',
+      instructions: [
+        'Read Republic 403d–445d. Use the standard Stephanus numbers printed in the margins or text to find the passage in your edition.',
+        'Mark where the discussion moves from educating the guardians to defining justice. Cite and explain one passage that connects the two questions.'
+      ]
+    };
+
+    if (resourceId === 'r04s-4' && shakespeareScreenings[number]) {
+      const [title, selection] = shakespeareScreenings[number];
+      return {
+        ...item,
+        instructions: [
+          'Find ' + title + ' through a library, rental, or streaming service. The linked MIT calendar identifies a classroom screening. ' + selection,
+          'Choose a moment to compare with the play. Save a timestamp and explain what a choice of delivery, framing, or staging does to the scene.'
+        ]
+      };
+    }
+    if (resourceId === 'r04s-4' && shakespeareReports[number]) return {
+      ...item,
+      url: readings,
+      instructions: [
+        'Use this Paideia solo exercise for the class reporting activity in the MIT calendar. ' + shakespeareReports[number],
+        'Save a one-paragraph report with line references or record a two-minute report and keep the references with it.'
+      ]
+    };
+    if (resourceId === 'r07-3') {
+      const pdf = number !== 3 && number !== 13;
+      const text = number === 1 ? 'Heaney’s introduction to his Beowulf translation, Beowulf lines 1–1250, and Heaney’s poem “The Settle Bed”.'
+        : number === 2 ? 'Heaney’s Beowulf, lines 1251–3182. Refer back to the translator’s introduction.'
+        : 'the selection named above in the edition listed under MIT reading editions.';
+      return {
+        ...item,
+        url: base + (pdf ? 'resources/lect' + number + '/' : 'pages/lecture-notes/'),
+        studyLinks: [{ label: 'MIT reading editions', url: readings }],
+        instructions: [
+          'Read ' + text + (number <= 2 ? ' The line break is Paideia’s division of the poem across MIT’s two sessions.' : '') +
+            (number <= 2 ? ' Then read the linked partial transcript of the discussion.' : pdf
+              ? ' Then download and read the linked lecture notes for this session.' : ' MIT lists the topic without a lecture-notes PDF for this session.'),
+          'Save a passage or line reference and explain one detail of the language, voice, or form that changed how you understood it.'
+        ]
+      };
+    }
+    if (resourceId === 'p01-3') {
+      const studyLinks = number === 14 ? [] : [{
+        label: 'MIT lecture notes for Session ' + number + ' (PDF)',
+        url: base + 'resources/mit24_01s16_ses' + number + '/'
+      }];
+      return {
+        ...item,
+        portion: 'Session ' + number + ' - ' + classicsSelections[number],
+        studyLinks,
+        instructions: [
+          'Find the named selection in the MIT Readings row for Session ' + number + '. Use the listed edition or reference numbers to identify the passage.' +
+            (studyLinks.length ? ' Then read the linked lecture notes alongside the text.' : ' MIT provides the citation for this session.'),
+          'State one claim in your own words and give the passage that led you to that interpretation. Save a question or objection to revisit.'
+        ]
+      };
+    }
+    if (resourceId === 'p00-4') {
+      const session = Number.isFinite(number) ? number : ordinal === 3 ? 3 : 2;
+      // The handout sequence omits Nagel’s “The Absurd.” Handout 19 goes with Session 20.
+      const handout = session <= 18 ? session : session >= 20 && session <= 23 ? session - 1 : null;
+      const studyLinks = handout ? [{
+        label: 'MIT lecture handout ' + handout + ' (PDF)',
+        url: base + 'resources/mit24_00f19_lecturehandout' + handout + '/'
+      }] : [];
+      return {
+        ...item,
+        studyLinks,
+        instructions: [
+          'Find this reading in the linked MIT Readings table under Session ' + session + '. Read the named chapter, excerpt, or article.' +
+            (handout ? ' Use the linked lecture handout to review the argument after reading.' : ' Use the article or book citation in the table.'),
+          'Write the author’s conclusion and one reason they give for it. Cite the passage and save a question about an assumption or inference.'
+        ]
+      };
+    }
+    return item.url.endsWith('/pages/calendar/') ? { ...item, url: readings } : item;
+  }
 
   function steps(resource) {
     const course = coursePlans[resource.id];
@@ -572,15 +860,16 @@ const PaideiaReading = (() => {
       });
     });
     const supplemental = supplementalSessions[resource.id];
-    if (!supplemental) return items;
+    const withMaterials = items.map(item => mitAssignment(resource.id, item));
+    if (!supplemental) return withMaterials;
     const extra = supplemental.map(session => ({
       ...resource,
       ...session,
       id: resource.id + ':session:' + session.number
     }));
-    if (resource.id === 'p00-4') return [...extra, ...items];
+    if (resource.id === 'p00-4') return [...extra, ...withMaterials];
     const sessionNumber = item => item.number ?? Number(item.portion.match(/^Session (\d+)/)?.[1]);
-    return [...items, ...extra].sort((a, b) => sessionNumber(a) - sessionNumber(b));
+    return [...withMaterials, ...extra].sort((a, b) => sessionNumber(a) - sessionNumber(b));
   }
 
   const literatureIntro = 'r05-1:lesson:1';
@@ -644,7 +933,7 @@ const PaideiaReading = (() => {
   const revisedTopics = new Set(paideiaCurriculum.groups.map(([topic]) => topic));
   const referenceFor = id => id.replace(/:(?:reading|lesson):/, ':').replace('.part-', '.');
   const orderedFirst = [
-    'Session 1 — Introduction to Writing About Literature',
+    'Session 1 - MIT syllabus orientation',
     'Dante’s departure and guides', 'Judgment and desire in the Inferno', 'Violence and fraud',
     'The last circles', 'Dante begins the ascent of Purgatory', 'The terraces and the Earthly Paradise',
     'The opening cantos of Paradiso', 'Justice and the heavens', 'Francis and Dominic',

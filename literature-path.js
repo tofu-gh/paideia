@@ -7,7 +7,7 @@ const paideiaLiteraturePath = {
       {"id":"lit-ghost","title":"Hamlet, the Ghost’s account","creator":"William Shakespeare","url":"https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/5/","type":"book","parts":["Act 1, Scene 5. Start at the Ghost’s first speech and stop when the Ghost leaves."]},
     ],
     units: [
-      {"title":"Session 1 — Introduction to Writing About Literature","refs":["r00-mit-intro"]},
+      {"title":"Session 1 - MIT syllabus orientation","refs":["r00-mit-intro"]},
       { title: "From a detail to a claim in Walton’s letter",
         refs: ["lit-walton:reading:1"],
         practice: {"id":"exercise:r00-3:1","instructions":["In a three-column note, copy a short phrase and label what you notice, what it suggests, and what else it might mean. Model: Walton describes the destination in terms of beauty. That favorable image tells you how he imagines the expedition before he can report what he finds.","Choose a different phrase and complete all three columns. Save the two observations with the letter number."]} },

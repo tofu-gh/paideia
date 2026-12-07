@@ -198,8 +198,8 @@ const PaideiaReadingGuidance = (() => {
 
   const courseReading = {
     "r00-mit-intro": {
-      portion: "Read the course description and skim the calendar in the MIT syllabus.",
-      scope: "Course orientation. MIT lists no assigned book reading for Session 1.",
+      portion: "In the linked MIT syllabus, read the two paragraphs under Course Description, then find Sessions 1 and 2 under Calendar.",
+      scope: "This syllabus orientation is the whole Paideia assignment for Session 1. MIT's public course materials contain no separate video, transcript, or assigned reading for that meeting.",
       objective: "Identify how the course connects close reading, literary sources, and adaptation before starting Frankenstein."
     },
     "r00-1:lesson:1": {
@@ -271,8 +271,8 @@ const PaideiaReadingGuidance = (() => {
 
   const reviewSteps = {
     "r00-mit-intro": [
-      "Open the MIT syllabus and read the course description. In the calendar, find Session 1 and the reading listed for Session 2.",
-      "Write down one question about how a work can adapt or reuse an earlier text. Save the question for your Frankenstein reading."
+      "Open the syllabus. Read the two paragraphs under Course Description and look at the first two rows under Calendar. The first row names the introductory meeting. The second gives the first Frankenstein reading.",
+      "Save one question about how a writer reuses an earlier work. For example, how might the story of Prometheus help explain why Shelley calls Frankenstein the Modern Prometheus? Then check off this orientation in My Path."
     ],
     "r00-1:lesson:1": [
       "Use the MIT reading list to locate the original preface and the 1831 introduction. For the novel reading, use the 1818 three-volume text and stop at the end of Volume I. Keep the two editions labeled in your notes.",
@@ -383,6 +383,9 @@ const PaideiaReadingGuidance = (() => {
         <p><strong>What to focus on</strong> ${escapeHtml(reading.objective)}</p>`
         : item.portion ? `<p><strong>Assigned material</strong> ${escapeHtml(item.portion)}</p>`
         : item.creator ? `<p class="text-xs text-zinc-400">${escapeHtml(item.creator)}</p>` : ""}
+      ${(item.studyLinks || []).map(({ label, url }) =>
+        `<p><a class="text-zinc-200 underline" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></p>`
+      ).join("")}
       <p class="font-semibold">How to complete it</p>
       <ol class="list-decimal space-y-1 pl-5">
         ${instructions.map(instruction => `<li>${escapeHtml(instruction)}</li>`).join("")}
