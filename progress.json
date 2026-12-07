@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T03:00:00Z",
+  "updatedAt": "2026-12-07T03:14:27.516Z",
   "literature": {
     "completed": {},
     "expanded": {
@@ -35,5 +35,9 @@
       "I": true,
       "II": true
     }
+  },
+  "creativeWriting": {
+    "completed": {},
+    "expanded": {}
   }
 }
