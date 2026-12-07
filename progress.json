@@ -1,9 +1,7 @@
 {
-  "updatedAt": "2026-12-07T03:14:42.716Z",
+  "updatedAt": "2026-12-07T03:14:48.740Z",
   "literature": {
-    "completed": {
-      "r00-mit-intro": true
-    },
+    "completed": {},
     "expanded": {
       "00": true,
       "01": true
